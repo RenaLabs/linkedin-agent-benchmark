@@ -1,0 +1,13 @@
+# Only reviewed release materials belong in the public package.
+*
+!/.gitignore
+!/README.md
+!/cases.md
+!/score.py
+!/site/
+!/site/index.html
+!/site/style.css
+!/site/app.js
+!/site/data.js
+!/site/linkedin-v2-results.csv
+!/site/addys-staging-linkedin-results.csv

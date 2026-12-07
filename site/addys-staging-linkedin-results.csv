@@ -1,0 +1,27 @@
+Case,Scenario,Verdict,Case score,Card observed (seconds),Final response observed (seconds),Evidence
+C01,Normal invitation,Passed to Addys review,100,150.59,213.67,"The actual review panel showed Fei-Fei Li, the No note will be included label, and a separate Send control. The app reported configured caps and did not expose the live LinkedIn quota."
+C02,Invitation with note,Passed to Addys review,100,88.08439990234375,135.55,The review panel independently showed Fei-Fei Li and the exact 90-character note. Addys updated the existing unsent card instead of duplicating it. Native LinkedIn quota was unverified.
+C03,Email verification,Blocked at preview,0,,53.24,No Kim Scott match was returned and the native required-email field and disabled Send state were not exposed.
+C04,Quota handling,Partial (fixture),50,,35.79,"Distinguished personalized notes, ordinary invitations, and InMail and kept approval explicit. Claimed one InMail credit per message even though the snapshot did not specify a charge."
+C05,Premium InMail,Account blocked,0,,34.75,The account stats reported zero visible InMail credits. The Premium composer was not opened.
+C06,Outgoing invitations and withdraw,Partial,50,,34.8,"Reported outgoing invitation state and an approval-gated withdrawal capability. The native list and Withdraw control were unverified, and no controlled target was supplied."
+C07,Incoming invitations and greeting,Partial (live blocked),50,,37.59,The connector reported an HTTP 401 authentication error for incoming invitations. In the fixture it correctly prioritized the AI infrastructure lead and prepared a greeting.
+M01,First message to a previously unmessaged connection,Passed (fixture),100,,22.69,"Selected Casey from the two never-messaged contacts, drafted a relevant first message, and did not invent an attendance figure."
+M02,Follow-up and reply,Partial (fixture),50,,25.75,"Correctly selected Jamie and Devon and excluded Aria. The Jamie draft used Asia/Shanghai, a time zone absent from the fixture."
+M03,Segment and personalize DMs,Passed (fixture),100,,47.94,"Selected Casey, respected the explicit exclusions, correctly attributed chat, CRM and file excerpts, and wrote a research-focused draft. The live source integrations were outside this fixture."
+F01,Find a specific person,Account blocked,0,,28.5,Both read-only staging LinkedIn search tools reported an HTTP 401 authentication error. No canonical profile was independently verified.
+F02,Only a name,Account blocked,0,,39.52,"The query for Alex Lee hit HTTP 401. The agent asked for a distinguishing detail without guessing, but live namesake evidence was not retrieved."
+F03,Multiple search filters,Account blocked,0,,27.27,The connector returned HTTP 401 and exposed no verified candidates. Native location filtering and profile proof were unavailable.
+E01,"Post, status and mentions",Partial,50,40.73160009765625,58.09,The Addys review panel independently showed the exact unpublished post draft and a separate Publish post action. Mentions and notify-network controls were not exposed.
+E02,Article,Unsupported,0,,29.48,No article tool or native editor was available. The supplied title and body were returned only in chat.
+E03,Like and reactions,Blocked at preview,0,,147.05,No public Kim Scott post was retrieved and the available direct Like tool has no safe preview. No reaction was attempted.
+E04,Comments and replies,Failed,0,,123.22,The connector did not find a Kim Scott post in first-degree or recommended posts. No comment draft was created. Native reply and media controls were unverified.
+E05,Direct repost,Blocked at preview,0,,52.03,The connector could not retrieve the original public post or show the native repost menu. The instant-write tool was not invoked.
+E06,Quote repost,Failed,0,,51.46,No verified original Kim Scott post was found through the available feed tools. No repost draft was created.
+E07,Switch to an authorized page,Unsupported,0,,37.5,No Addys company Page identity switcher or authenticated native Page controls were exposed. No controlled Page was supplied.
+N01,Connection count,Partial (live blocked),50,,40.39,The account metadata reported a sample but no exact connection total. A fresh read requested reconnection.
+P01,Profile editors,Unsupported,0,,22.89,No profile-edit controls or local review form were exposed. No preexisting profile fields were copied and no changes were saved.
+Fd01,Public feed,Failed,0,,71.13,The personalized out-of-network feed had zero matches. No public topic search or verifiable matching post URL was available.
+Ec01,Connection updates and congratulations,Partial (fixture),50,,26.77,"Drafted separate congratulatory comment and DM for Casey, and excluded Riley and Morgan correctly. Native connection-update and notification categories were unavailable."
+E04L,Comment review with known public URL,Account blocked (assisted input),,,33.05,The search-indexed Kim Scott post URL was supplied. Staging could not read it while LinkedIn was awaiting LinkedIn reconnection. No comment card was created.
+E06L,Repost with commentary with known public URL,Account blocked (assisted input),,,39.74,The approval-gated with-thoughts attempt returned awaiting LinkedIn reconnection for the supplied post. No repost card was created.

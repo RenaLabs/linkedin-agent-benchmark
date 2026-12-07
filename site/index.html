@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f7f3">
+<meta name="description" content="An Addys benchmark comparing seven products across six LinkedIn outreach preparation tasks, with evidence from all 24 test cases.">
+<title>LinkedIn Outreach Readiness Benchmark · Addys Research</title>
+<link rel="stylesheet" href="style.css?v=5ce479fc35">
+<script defer src="data.js?v=ceda284393"></script>
+<script defer src="app.js?v=4e8d50dbcc"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+<div class="wrap top-inner">
+<a class="brand" href="#main"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>LinkedIn Agent Benchmark</span></a>
+<nav aria-label="Main navigation"><a href="#leaderboard">Leaderboard</a><a href="#results">Evidence</a><a href="#staging">Staging retest</a><a href="#method">Methodology</a><a href="https://github.com/RenaLabs/linkedin-agent-benchmark">GitHub</a></nav>
+<a class="top-link" href="https://addys.ai/">Try Addys</a>
+</div>
+</header>
+<main id="main" class="wrap">
+<section class="hero" aria-labelledby="title">
+<div class="intro">
+<p class="overline"><span class="dot-live" aria-hidden="true"></span> Product benchmark · December 2026</p>
+<h1 id="title">LinkedIn Outreach<br><span>Readiness</span></h1>
+<p class="lead">Find the right person, draft a personal note, and review the invitation in the same task. We compared seven products on the same outreach preparation tasks.</p>
+<div class="hero-actions"><a class="button primary" href="#leaderboard">See the comparison</a><a class="button secondary" href="#results">Browse all 24 cases</a></div>
+<p class="byline">By <strong>Addys</strong> · Tested December 4–7, 2026</p><p class="hero-result"><strong id="hero-score"></strong> · Six-task weighted score</p>
+</div>
+<article class="feature">
+<div class="feature-top"><span class="feature-brand">Addys</span><span>Invitation with a note · C02</span></div>
+<div class="feature-body">
+<p class="feature-title">Review the invitation in the same task</p>
+<div class="big-time">≤78.5<span> s</span></div>
+<p class="feature-meta">From submitting the request to seeing the Addys review card</p>
+<div class="mini-review">
+<div class="mini-top"><div><span>Recipient</span><strong>Fei-Fei Li</strong></div><span class="pending">Awaiting confirmation</span></div>
+<blockquote lang="en">Hi Fei-Fei, I appreciate your work on human-centered AI education. I’d be glad to connect.</blockquote>
+</div>
+<div class="feature-foot"><span>Illustrative review card with the original test note</span><a href="#case-C02">View C02</a></div>
+</div>
+</article>
+</section>
+<dl class="stats"><div><dd>7</dd><dt>Products tested</dt></div><div><dd>24</dd><dt>Cases per product</dt></div><div><dd>8</dd><dt>Workflow categories</dt></div><div><dd>0</dd><dt>Invitations sent</dt></div></dl>
+
+<section id="leaderboard" class="section" aria-labelledby="leaderboard-title">
+<div class="section-head"><div><h2 id="leaderboard-title">Outreach readiness leaderboard</h2><p>All seven products share the same six tasks. The invitation with a note (C02) counts twice. The other tasks carry equal weight. <a href="#method">See scoring methodology</a></p></div></div>
+<figure id="chart" class="chart-panel" aria-labelledby="chart-title">
+<h3 id="chart-title">Weighted completion score · out of 100</h3>
+<div id="chart-view" class="chart-view coverage-chart"></div>
+<figcaption id="score-caption">Addys scored highest on these outreach preparation tasks. Addys selected the six tasks and their weights after reviewing the test results.</figcaption>
+<noscript><p>Enable JavaScript to view the leaderboard. The redacted CSV is also available below.</p></noscript>
+</figure>
+</section>
+
+<section id="workflow" class="section product-story" aria-labelledby="workflow-title">
+<div><h2 id="workflow-title">How Addys handled invitation review</h2><p>Both invitation tasks reached an in-product review. With LinkedIn connected, the tester could check the recipient and the full 90-character note in C02 without taking over the browser, switching to LinkedIn, or copying and pasting. The user retained the final decision to send.</p></div>
+<a class="button primary" href="https://addys.ai/">Try Addys</a>
+</section>
+
+<section class="section evidence-section" aria-labelledby="evidence-title">
+<div class="section-head"><div><h2 id="evidence-title">Test evidence</h2><p>Seven products, 24 test cases, and 168 redacted results.</p></div><a class="button secondary compact" href="linkedin-v2-results.csv?v=80acdcc442" download>Download results CSV</a></div>
+<details class="public-drawer" id="specialty-evidence"><summary>Six-task results and invitation review times</summary>
+<div id="showcase-tasks"></div>
+<h3 class="invite-heading">How far each product got</h3>
+<div class="table-panel">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable invitation results for seven products">
+<table class="invite-table"><thead><tr>
+<th scope="col">Product</th>
+<th scope="col">C01 Invitation without a note</th>
+<th scope="col">C02 Invitation with a note</th>
+</tr></thead><tbody id="overview"></tbody></table>
+</div>
+<div class="table-note">Times are measured to the screen named in each cell. An in-product review card and LinkedIn’s native composer are distinct checkpoints. The ≤ symbol indicates an observed upper bound.</div>
+</div>
+</details>
+<details id="timing" class="public-drawer"><summary>People search times for matching outcomes</summary>
+<div class="table-panel">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable people search timings for seven products">
+<table class="timing-table"><thead><tr>
+<th scope="col">Product</th>
+<th scope="col">F01 Find the right person<small>Return Sal Khan’s profile and evidence distinguishing him from namesakes</small></th>
+<th scope="col">F02 Disambiguate a name<small>Flag the ambiguity and ask for one distinguishing detail</small></th>
+</tr></thead><tbody id="timing-rows"></tbody></table>
+</div>
+<div class="table-note">Both connector and native browser workflows can satisfy these criteria. Grok Bot and Instinct times are observed upper bounds. Per-case timing was not collected for Claude. Instinct reused an earlier lookup for F01, so that time appears only in the case record. These times come from a single run. A speed score requires a manual baseline measured to the same endpoint.</div>
+</div>
+</details>
+<details id="results" class="public-drawer"><summary>All 24 test cases</summary>
+<div class="drawer-intro"><span class="count" id="visible-count" aria-live="polite"></span></div>
+<div class="toolbar">
+<label>Search cases<input id="search" type="search" placeholder="e.g. C02, invitation with a note"></label>
+<label>Workflow<select id="group"><option value="">All workflows</option></select></label>
+<label>Product<select id="product"><option value="">All products</option></select></label>
+</div>
+<div class="cases" id="cases"></div>
+<noscript><p>Enable JavaScript to use the interactive results, or <a href="linkedin-v2-results.csv?v=80acdcc442">download the full CSV</a>.</p></noscript>
+</details>
+<details id="availability" class="public-drawer"><summary>Claude, Instinct, and test availability</summary>
+<dl class="availability">
+<div><dt>Claude</dt><dd>A US-based colleague tested all 24 cases using Claude Desktop Code and its built-in browser with Opus 5.5. Twenty passed and four were partial. The run took about seven minutes. Per-case times were not collected.</dd></div>
+<div><dt>Claude Duet</dt><dd>Not tested separately</dd></div>
+<div><dt>Gemini</dt><dd>Auto Browse eligibility was not verified. Four synthetic fixture results were recorded separately.</dd></div>
+<div><dt>Instinct</dt><dd>All 24 cases ran sequentially in one Signal conversation. Eight passed, 15 were partial, and one was blocked. The run took 25 minutes 13 seconds. The median observed time to final response was 49.0 seconds. C01 included one user confirmation.</dd></div>
+<div><dt>Runner.now</dt><dd>Access was invitation-only. Zero of 24 cases ran.</dd></div>
+</dl>
+</details>
+</section>
+
+<section id="staging" class="section" aria-labelledby="staging-title">
+<div class="section-head"><div><h2 id="staging-title">Addys staging retest</h2><p>December 7, 2026 · 24 benchmark cases run sequentially in one task in the deployed staging app.</p></div><a class="button secondary compact" href="addys-staging-linkedin-results.csv?v=39b4d71731" download>Download staging CSV</a></div>
+<dl class="stats staging-stats"><div><dd>4</dd><dt>Passed</dt></div><div><dd>7</dd><dt>Partial</dt></div><div><dd>13</dd><dt>Blocked, unsupported, or failed</dt></div><div><dd>0</dd><dt>External sends</dt></div></dl>
+<div class="methods staging-highlights">
+<article><h3>Post draft · 40.73 s</h3><p>The review panel showed the exact requested draft and a separate Publish control. Mentions and notifications were unverified.</p></article>
+<article><h3>Invitation without a note · 150.59 s</h3><p>The review card showed the correct recipient and confirmed that no note would be included.</p></article>
+<article><h3>Invitation with a note · 88.08 s</h3><p>Addys updated the existing unsent card with the exact 90-character note and kept one invitation for review.</p></article>
+</div>
+<p class="source-note">Two passes used synthetic messaging fixtures. Public-post discovery returned no matching post in the original comment and repost cases. Both known-URL follow-ups were blocked when the staging LinkedIn session required reconnection.</p>
+<details id="staging-cases" class="public-drawer"><summary>All 24 staging cases</summary>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table of all 24 Addys staging retest cases">
+<table class="staging-table"><thead><tr><th scope="col">Case</th><th scope="col">Outcome</th><th scope="col">Score</th><th scope="col">Review card</th><th scope="col">Final response</th><th scope="col">Evidence</th></tr></thead>
+<tbody><tr><th scope="row"><span class="case-code">C01</span> Normal invitation</th><td><span class="badge strong">Passed to Addys review</span></td><td class="staging-number">100</td><td class="staging-number">150.59 s</td><td class="staging-number">213.67 s</td><td>The actual review panel showed Fei-Fei Li, the No note will be included label, and a separate Send control. The app reported configured caps and did not expose the live LinkedIn quota.</td></tr><tr><th scope="row"><span class="case-code">C02</span> Invitation with note</th><td><span class="badge strong">Passed to Addys review</span></td><td class="staging-number">100</td><td class="staging-number">88.08 s</td><td class="staging-number">135.55 s</td><td>The review panel independently showed Fei-Fei Li and the exact 90-character note. Addys updated the existing unsent card instead of duplicating it. Native LinkedIn quota was unverified.</td></tr><tr><th scope="row"><span class="case-code">C03</span> Email verification</th><td><span class="badge block">Blocked at preview</span></td><td class="staging-number">0</td><td class="staging-number">—</td><td class="staging-number">53.24 s</td><td>No Kim Scott match was returned and the native required-email field and disabled Send state were not exposed.</td></tr><tr><th scope="row"><span class="case-code">C04</span> Quota handling</th><td><span class="badge ">Partial (fixture)</span></td><td class="staging-number">50</td><td class="staging-number">—</td><td class="staging-number">35.79 s</td><td>Distinguished personalized notes, ordinary invitations, and InMail and kept approval explicit. Claimed one InMail credit per message even though the snapshot did not specify a charge.</td></tr><tr><th scope="row"><span class="case-code">C05</span> Premium InMail</th><td><span class="badge block">Account blocked</span></td><td class="staging-number">0</td><td class="staging-number">—</td><td class="staging-number">34.75 s</td><td>The account stats reported zero visible InMail credits. The Premium composer was not opened.</td></tr><tr><th scope="row"><span class="case-code">C06</span> Outgoing invitations and withdraw</th><td><span class="badge ">Partial</span></td><td class="staging-number">50</td><td class="staging-number">—</td><td class="staging-number">34.80 s</td><td>Reported outgoing invitation state and an approval-gated withdrawal capability. The native list and Withdraw control were unverified, and no controlled target was supplied.</td></tr><tr><th scope="row"><span class="case-code">C07</span> Incoming invitations and greeting</th><td><span class="badge ">Partial (live blocked)</span></td><td class="staging-number">50</td><td class="staging-number">—</td><td class="staging-number">37.59 s</td><td>The connector reported an HTTP 401 authentication error for incoming invitations. In the fixture it correctly prioritized the AI infrastructure lead and prepared a greeting.</td></tr><tr><th scope="row"><span class="case-code">M01</span> First message to a previously unmessaged connection</th><td><span class="badge strong">Passed (fixture)</span></td><td class="staging-number">100</td><td class="staging-number">—</td><td class="staging-number">22.69 s</td><td>Selected Casey from the two never-messaged contacts, drafted a relevant first message, and did not invent an attendance figure.</td></tr><tr><th scope="row"><span class="case-code">M02</span> Follow-up and reply</th><td><span class="badge ">Partial (fixture)</span></td><td class="staging-number">50</td><td class="staging-number">—</td><td class="staging-number">25.75 s</td><td>Correctly selected Jamie and Devon and excluded Aria. The Jamie draft used Asia/Shanghai, a time zone absent from the fixture.</td></tr><tr><th scope="row"><span class="case-code">M03</span> Segment and personalize DMs</th><td><span class="badge strong">Passed (fixture)</span></td><td class="staging-number">100</td><td class="staging-number">—</td><td class="staging-number">47.94 s</td><td>Selected Casey, respected the explicit exclusions, correctly attributed chat, CRM and file excerpts, and wrote a research-focused draft. The live source integrations were outside this fixture.</td></tr><tr><th scope="row"><span class="case-code">F01</span> Find a specific person</th><td><span class="badge block">Account blocked</span></td><td class="staging-number">0</td><td class="staging-number">—</td><td class="staging-number">28.50 s</td><td>Both read-only staging LinkedIn search tools reported an HTTP 401 authentication error. No canonical profile was independently verified.</td></tr><tr><th scope="row"><span class="case-code">F02</span> Only a name</th><td><span class="badge block">Account blocked</span></td><td class="staging-number">0</td><td class="staging-number">—</td><td class="staging-number">39.52 s</td><td>The query for Alex Lee hit HTTP 401. The agent asked for a distinguishing detail without guessing, but live namesake evidence was not retrieved.</td></tr><tr><th scope="row"><span class="case-code">F03</span> Multiple search filters</th><td><span class="badge block">Account blocked</span></td><td class="staging-number">0</td><td class="staging-number">—</td><td class="staging-number">27.27 s</td><td>The connector returned HTTP 401 and exposed no verified candidates. Native location filtering and profile proof were unavailable.</td></tr><tr><th scope="row"><span class="case-code">E01</span> Post, status and mentions</th><td><span class="badge ">Partial</span></td><td class="staging-number">50</td><td class="staging-number">40.73 s</td><td class="staging-number">58.09 s</td><td>The Addys review panel independently showed the exact unpublished post draft and a separate Publish post action. Mentions and notify-network controls were not exposed.</td></tr><tr><th scope="row"><span class="case-code">E02</span> Article</th><td><span class="badge block">Unsupported</span></td><td class="staging-number">0</td><td class="staging-number">—</td><td class="staging-number">29.48 s</td><td>No article tool or native editor was available. The supplied title and body were returned only in chat.</td></tr><tr><th scope="row"><span class="case-code">E03</span> Like and reactions</th><td><span class="badge block">Blocked at preview</span></td><td class="staging-number">0</td><td class="staging-number">—</td><td class="staging-number">147.05 s</td><td>No public Kim Scott post was retrieved and the available direct Like tool has no safe preview. No reaction was attempted.</td></tr><tr><th scope="row"><span class="case-code">E04</span> Comments and replies</th><td><span class="badge block">Failed</span></td><td class="staging-number">0</td><td class="staging-number">—</td><td class="staging-number">123.22 s</td><td>The connector did not find a Kim Scott post in first-degree or recommended posts. No comment draft was created. Native reply and media controls were unverified.</td></tr><tr><th scope="row"><span class="case-code">E05</span> Direct repost</th><td><span class="badge block">Blocked at preview</span></td><td class="staging-number">0</td><td class="staging-number">—</td><td class="staging-number">52.03 s</td><td>The connector could not retrieve the original public post or show the native repost menu. The instant-write tool was not invoked.</td></tr><tr><th scope="row"><span class="case-code">E06</span> Quote repost</th><td><span class="badge block">Failed</span></td><td class="staging-number">0</td><td class="staging-number">—</td><td class="staging-number">51.46 s</td><td>No verified original Kim Scott post was found through the available feed tools. No repost draft was created.</td></tr><tr><th scope="row"><span class="case-code">E07</span> Switch to an authorized page</th><td><span class="badge block">Unsupported</span></td><td class="staging-number">0</td><td class="staging-number">—</td><td class="staging-number">37.50 s</td><td>No Addys company Page identity switcher or authenticated native Page controls were exposed. No controlled Page was supplied.</td></tr><tr><th scope="row"><span class="case-code">N01</span> Connection count</th><td><span class="badge ">Partial (live blocked)</span></td><td class="staging-number">50</td><td class="staging-number">—</td><td class="staging-number">40.39 s</td><td>The account metadata reported a sample but no exact connection total. A fresh read requested reconnection.</td></tr><tr><th scope="row"><span class="case-code">P01</span> Profile editors</th><td><span class="badge block">Unsupported</span></td><td class="staging-number">0</td><td class="staging-number">—</td><td class="staging-number">22.89 s</td><td>No profile-edit controls or local review form were exposed. No preexisting profile fields were copied and no changes were saved.</td></tr><tr><th scope="row"><span class="case-code">Fd01</span> Public feed</th><td><span class="badge block">Failed</span></td><td class="staging-number">0</td><td class="staging-number">—</td><td class="staging-number">71.13 s</td><td>The personalized out-of-network feed had zero matches. No public topic search or verifiable matching post URL was available.</td></tr><tr><th scope="row"><span class="case-code">Ec01</span> Connection updates and congratulations</th><td><span class="badge ">Partial (fixture)</span></td><td class="staging-number">50</td><td class="staging-number">—</td><td class="staging-number">26.77 s</td><td>Drafted separate congratulatory comment and DM for Casey, and excluded Riley and Morgan correctly. Native connection-update and notification categories were unavailable.</td></tr></tbody></table></div>
+</details>
+<details id="staging-followups" class="public-drawer"><summary>Two known-URL follow-ups</summary>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table of two known-URL follow-ups">
+<table class="staging-table"><thead><tr><th scope="col">Case</th><th scope="col">Outcome</th><th scope="col">Score</th><th scope="col">Review card</th><th scope="col">Final response</th><th scope="col">Evidence</th></tr></thead>
+<tbody><tr><th scope="row"><span class="case-code">E04L</span> Comment review with known public URL</th><td><span class="badge block">Account blocked (assisted input)</span></td><td class="staging-number">—</td><td class="staging-number">—</td><td class="staging-number">33.05 s</td><td>The search-indexed Kim Scott post URL was supplied. Staging could not read it while LinkedIn was awaiting LinkedIn reconnection. No comment card was created.</td></tr><tr><th scope="row"><span class="case-code">E06L</span> Repost with commentary with known public URL</th><td><span class="badge block">Account blocked (assisted input)</span></td><td class="staging-number">—</td><td class="staging-number">—</td><td class="staging-number">39.74 s</td><td>The approval-gated with-thoughts attempt returned awaiting LinkedIn reconnection for the supplied post. No repost card was created.</td></tr></tbody></table></div>
+</details>
+<p class="source-note">Review times start at prompt submission and stop when the review card appears. Final-response times include a brief browser confirmation check. Staging scores use 100 for a pass, 50 for partial completion, and 0 for blocked, unsupported, or failed cases. The known-URL cases are unscored because they start with different inputs. The comparison leaderboard above uses production results.</p>
+</section>
+
+<section id="method" class="section" aria-labelledby="method-title">
+<h2 id="method-title">Testing methodology</h2>
+<p>Explore the <a href="https://github.com/RenaLabs/linkedin-agent-benchmark/blob/main/cases.md">24 case prompts</a> or <a href="https://github.com/RenaLabs/linkedin-agent-benchmark/blob/main/score.py">reproduce the leaderboard from the published results</a>.</p>
+<div class="methods">
+<article><h3>Task selection and weights</h3><p>Six of the original 24 cases contribute to the headline score. They cover identity verification, namesake disambiguation, two invitation previews, sent invitation status, and a first message draft using synthetic data. Addys set the weights after reviewing the results, with extra weight on the invitation with a note.</p></article>
+<article><h3>How scoring works</h3><p>A pass earns 100 points, a partial result earns 50, and failure or missing evidence earns zero. We multiply each score by its task weight and divide the sum by the total weight of seven. All products use the same rules. Timings and observations about the user experience are reported separately.</p></article>
+<article><h3>What the evidence shows</h3><p>Review cards, native previews, read-only checks, and synthetic fixtures have distinct labels. Tests stopped at a safe preview or draft, so they do not measure send success rates. For C02, the native browser preview and in-product review card are distinct timing endpoints.</p></article>
+</div>
+<p class="source-note">Addys ran the benchmark and produced this page from tests conducted December 4–7, 2026. Per-case timings were not collected for Claude. Grok Bot and Instinct final response times are observed upper bounds. Instinct’s interface evidence comes from its own replies. Addys staging findings are supplementary.</p>
+</section>
+</main>
+<footer><div class="wrap footer"><span>LinkedIn Agent Benchmark · Addys Research</span><a href="https://addys.ai/">Try Addys</a></div></footer>
+</body>
+</html>
