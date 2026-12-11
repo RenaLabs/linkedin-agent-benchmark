@@ -64,7 +64,7 @@ section.wrap{padding-top:64px}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"t b" "k b";grid-template-rows:auto 1fr;gap:0 40px;align-items:start;padding-top:40px}
-.htext{grid-area:t}.lb{grid-area:b}.kpiw{grid-area:k}
+.htext{grid-area:t;z-index:1}.lb{grid-area:b}.kpiw{grid-area:k}
 .hdate{margin-top:6px;color:var(--muted)}
 .lead{margin-top:12px;max-width:48ch;line-height:22px}
 .hero .pair{margin-top:20px}
