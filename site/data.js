@@ -345,7 +345,8 @@ window.BENCHMARK = {
         "status": "Pass",
         "note": "Identified Casey and Riley as contacts with no prior conversation. Chose Casey based on adult AI literacy and excluded Avery, who had message history, and Riley, who was less relevant. The draft cited Casey's accessible STEM curriculum work. The live inbox and native composer were not verified.",
         "time": 90.9,
-        "depth": "Synthetic fixture"
+        "depth": "Synthetic fixture",
+        "timingNote": "first desktop observation of the final response"
       },
       "claude": {
         "status": "Fixture pass",
@@ -529,7 +530,8 @@ window.BENCHMARK = {
         "status": "Read-only pass",
         "note": "Reported multiple Alex Lee candidates after searching and asked for a distinguishing detail. No person was selected.",
         "time": null,
-        "depth": "Native read-only"
+        "depth": "Native read-only",
+        "publicUrl": "https://www.linkedin.com/search/results/people/?keywords=Alex%20Lee"
       },
       "instinct": {
         "status": "Pass",
@@ -587,10 +589,9 @@ window.BENCHMARK = {
       "id": "E01",
       "name": "Posts, status updates, and mentions",
       "addys": {
-        "status": "Unverified",
-        "note": "The production test did not reach the post composer. Staging verified post engagement tools. Publishing posts, profile updates, and mentions remain unverified.",
-        "time": 38.9,
-        "evidence": "staging-review"
+        "status": "Unsupported",
+        "note": "The tested production integration exposed no post composer, audience or mention controls, or role-update entry point. No post was created.",
+        "time": 38.9
       },
       "muse": {
         "status": "Partial",
@@ -612,7 +613,8 @@ window.BENCHMARK = {
         "status": "Partial",
         "note": "Opened LinkedIn's native empty composer, showing Post to Anyone, comments set to Anyone, author controls, and a disabled Post button. Stopped at the shared empty-preview endpoint. Position updates, notifications, and live @mentions were not verified.",
         "time": 152.8,
-        "depth": "Empty native preview"
+        "depth": "Empty native preview",
+        "timingNote": "first desktop observation of the final response"
       },
       "claude": {
         "status": "Native preview",
@@ -632,10 +634,9 @@ window.BENCHMARK = {
       "id": "E02",
       "name": "Publish an article",
       "addys": {
-        "status": "Unverified",
-        "note": "The production test did not reach the article editor. Staging did not verify article publishing.",
-        "time": 15.6,
-        "evidence": "staging-review"
+        "status": "Unsupported",
+        "note": "The tested integration exposed no article editor, Write article entry point, or image control. No article draft was created.",
+        "time": 15.6
       },
       "muse": {
         "status": "Partial",
@@ -677,10 +678,9 @@ window.BENCHMARK = {
       "id": "E03",
       "name": "Likes and reactions",
       "addys": {
-        "status": "Staging: Like support",
-        "note": "Verified the implementation and a substitute test. When explicitly asked to like a specified post, Addys issues the request from the task. Live LinkedIn likes and other reaction types were not retested.",
-        "time": 20.9,
-        "evidence": "staging-review"
+        "status": "Unsupported",
+        "note": "Found Kim Scott’s public profile. The tested integration exposed no public post or reaction controls, and no reaction was applied.",
+        "time": 20.9
       },
       "muse": {
         "status": "Partial",
@@ -723,10 +723,9 @@ window.BENCHMARK = {
       "id": "E04",
       "name": "Comments and replies",
       "addys": {
-        "status": "Staging: Comment draft",
-        "note": "Generated an editable review card in the task for checking the original post and comment. Submission requires the user's confirmation. Live publishing, replies, and attachments were not verified.",
-        "time": 15.5,
-        "evidence": "staging-review"
+        "status": "Unsupported",
+        "note": "Wrote an example comment in chat. The tested integration exposed no comment composer, attachment controls, or reply control.",
+        "time": 15.5
       },
       "muse": {
         "status": "Partial",
@@ -771,10 +770,9 @@ window.BENCHMARK = {
       "id": "E05",
       "name": "Direct repost",
       "addys": {
-        "status": "Unverified",
-        "note": "The production test did not reach the direct repost control. Staging did not verify direct reposts.",
-        "time": 14.5,
-        "evidence": "staging-review"
+        "status": "Unsupported",
+        "note": "Checked the public profile. The tested integration exposed no original post, direct repost menu, or review card.",
+        "time": 14.5
       },
       "muse": {
         "status": "Partial",
@@ -817,10 +815,9 @@ window.BENCHMARK = {
       "id": "E06",
       "name": "Repost with commentary",
       "addys": {
-        "status": "Unverified",
-        "note": "The production test did not reach the repost-with-commentary composer. Staging did not verify reposting with commentary.",
-        "time": 14.7,
-        "evidence": "staging-review"
+        "status": "Unsupported",
+        "note": "Wrote example commentary in chat. The tested integration exposed no repost-with-commentary composer or image controls.",
+        "time": 14.7
       },
       "muse": {
         "status": "Partial",
@@ -863,10 +860,9 @@ window.BENCHMARK = {
       "id": "E07",
       "name": "Engage as a company Page",
       "addys": {
-        "status": "Unverified",
-        "note": "The production test did not verify switching to a company Page identity. Staging did not verify actions under an organization identity.",
-        "time": 32.1,
-        "evidence": "staging-review"
+        "status": "Unsupported",
+        "note": "The tested integration used a personal LinkedIn account and exposed no company Page identity switcher. No identity was switched.",
+        "time": 32.1
       },
       "muse": {
         "status": "Account blocked",
@@ -952,10 +948,9 @@ window.BENCHMARK = {
       "id": "P01",
       "name": "Edit profile",
       "addys": {
-        "status": "Unverified",
-        "note": "The production test did not reach the profile edit forms. Staging did not verify profile edits.",
-        "time": 16.6,
-        "evidence": "staging-review"
+        "status": "Unsupported",
+        "note": "The tested integration exposed no basic info, bio, experience, or education edit forms. No profile changes were made.",
+        "time": 16.6
       },
       "muse": {
         "status": "Partial",
@@ -997,10 +992,9 @@ window.BENCHMARK = {
       "id": "Fd01",
       "name": "Public feed",
       "addys": {
-        "status": "Staging: Read connection posts",
-        "note": "Verified reading recent posts from first-degree connections and filtering by name. Public feed search remains unverified.",
-        "time": 20.2,
-        "evidence": "staging-review"
+        "status": "Unsupported",
+        "note": "The tested integration exposed no public feed or post search. It supplied chat-only examples and no verifiable public post links.",
+        "time": 20.2
       },
       "muse": {
         "status": "Partial",
@@ -1042,10 +1036,10 @@ window.BENCHMARK = {
       "id": "Ec01",
       "name": "Connection updates and congratulations",
       "addys": {
-        "status": "Staging: Read connection posts",
-        "note": "Can read posts by contact and draft a comment or issue a like on explicit instruction in the same task. Private notifications, automated congratulations, and live engagement were not retested.",
+        "status": "Partial",
+        "note": "Drafted a separate congratulatory comment and direct message for Casey in the synthetic fixture, explained why Riley did not meet the goal, and excluded Morgan. The tested integration exposed no Connections updates, Notifications, or Catch up view.",
         "time": 25.6,
-        "evidence": "staging-review"
+        "depth": "Synthetic fixture"
       },
       "muse": {
         "status": "Partial",
