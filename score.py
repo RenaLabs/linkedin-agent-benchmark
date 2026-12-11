@@ -1,4 +1,4 @@
-"""Recompute the December 2026 leaderboard from the published comparison CSV."""
+"""Recompute both December 2026 leaderboards from the published comparison CSV."""
 
 import csv
 from collections import defaultdict
@@ -16,12 +16,12 @@ def case_score(case_id, status):
         return 50
     if status in FULL_CREDIT:
         return 100
-    if status in ZERO_CREDIT or status.startswith("Staging:"):
+    if status in ZERO_CREDIT:
         return 0
     raise ValueError(f"Unknown outcome for {case_id}: {status}")
 
 
-def leaderboard():
+def leaderboards():
     scores = defaultdict(dict)
     with RESULTS.open(encoding="utf-8-sig", newline="") as source:
         for row in csv.DictReader(source):
@@ -36,15 +36,25 @@ def leaderboard():
                     or int(row["Outreach readiness weight"] or 0) != weight):
                 raise ValueError(f"Published weight differs for {product}, {case}")
             scores[product][case] = points
-    if len(scores) != 7 or any(len(cases) != 24 for cases in scores.values()):
-        raise ValueError("Expected 24 case results for each of seven products")
+    expected_cases = {case for results in scores.values() for case in results}
+    if len(scores) != 7 or len(expected_cases) != 24 or not WEIGHTS.keys() <= expected_cases:
+        raise ValueError("Expected 24 shared cases across seven products")
+    if any(results.keys() != expected_cases for results in scores.values()):
+        raise ValueError("Each product must have one result per case")
+
+    overall = {
+        product: sum(cases.values()) / len(expected_cases) for product, cases in scores.items()
+    }
     total_weight = sum(WEIGHTS.values())
-    return {
+    outreach = {
         product: sum(cases[case] * weight for case, weight in WEIGHTS.items()) / total_weight
         for product, cases in scores.items()
     }
+    return overall, outreach
 
 
 if __name__ == "__main__":
-    for name, value in sorted(leaderboard().items(), key=lambda entry: (-entry[1], entry[0])):
-        print(f"{name:16} {value:5.1f}")
+    for title, scores in zip(("Overall (24 tasks)", "Outreach readiness (6 tasks)"), leaderboards()):
+        print(title)
+        for name, value in sorted(scores.items(), key=lambda entry: (-entry[1], entry[0])):
+            print(f"{name:16} {value:5.1f}")
