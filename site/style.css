@@ -370,3 +370,8 @@ section.wrap{padding-top:48px}
 .rvd img{display:block;width:100%;max-width:720px;height:auto;margin-top:12px;border-radius:10px;border:1px solid var(--line)}
 @media (max-width:760px){.rvg{grid-template-columns:1fr;gap:16px}.rvc{padding:16px}}
 @media print{.rvw{display:none}}
+
+#staging .panel{padding:20px}
+#staging .note{padding:0}
+#staging-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 32px}
+#staging-scores .pbar i b{background:var(--sky)}
