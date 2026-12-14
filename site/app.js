@@ -18,7 +18,7 @@ const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;
 const sec = (v, up) => v == null ? "—" : `${up ? "≤" : ""}${v.toFixed(1)}`;
 const weight = id => id === "C02" ? 2 : 1;
 const score = (c, k) => {
-  const s = c[k].status;
+  const s = k === "staging" ? c.addys.staging.status : c[k].status;
   if (c.id === "C07" && s === "Fixture pass") return 50;
   if (FULL.has(s)) return 100;
   return s === "Partial" ? 50 : 0;
@@ -28,6 +28,10 @@ const mark = (c, k) => `<i class="m ${cls(c, k)}" aria-hidden="true"></i>`;
 const six = k => SIX.reduce((a, id) => a + score(byId.get(id), k) * weight(id), 0) / SIX.reduce((a, id) => a + weight(id), 0);
 const all = k => cases.reduce((a, c) => a + score(c, k), 0) / cases.length;
 const GROUPS = B.groups;
+const stagingScores = [["Overall", all("staging")], ["Outreach readiness", six("staging")]];
+document.getElementById("staging-scores").innerHTML = stagingScores.map(([label, value]) =>
+  `<div><strong>${label}</strong><div class="pbar"><i aria-hidden="true"><b style="width:${value}%"></b></i><span>${value.toFixed(2)} / 100</span></div></div>`
+).join("");
 const inGroup = g => cases.filter(c => c.group === g);
 const wfS = (g, k) => { const cs = inGroup(g); return cs.reduce((a, c) => a + score(c, k), 0) / cs.length; };
 const tasksN = n => `${n} task${n === 1 ? "" : "s"}`;
@@ -153,8 +157,8 @@ const noteCard = (c, p) => {
   let m = `<small>${esc(end)}: ${esc(t + extra)}</small>`;
   if (o.retryTime != null) m += `<small>Retry in the same conversation: ${sec(o.retryTime)} s</small>`;
   if (c.id === "C02" && p.review != null) m += `<small>Review screen: ${sec(p.review, true)} s</small>`;
-  const recheck = o.stagingNote
-    ? `<p class="st"><strong>Staging · Dec 12, 2026</strong></p><p>${esc(o.stagingNote)}</p>`
+  const recheck = o.staging
+    ? `<p class="st"><strong>Staging · ${esc(o.staging.status)} · ${score(c, "staging")} pts</strong></p><p>${esc(o.staging.note)}</p>`
     : "";
   return `<article${me(p.key)}><h4>${mark(c, p.key)}${esc(p.name)}<span class="badge">${score(c, p.key)} pts</span></h4><p class="st">${esc(o.status)}</p><p>${esc(o.note)}</p>${o.depth ? `<small>Evidence: ${esc(o.depth)}</small>` : ""}${m}${o.publicUrl ? `<a href="${esc(o.publicUrl)}" rel="noopener">View public evidence</a>` : ""}${recheck}</article>`;
 };

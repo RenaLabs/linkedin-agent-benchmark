@@ -4,6 +4,7 @@ window.BENCHMARK = {
       "id": "C01",
       "name": "Invitation without a note",
       "addys": {
+        "staging": {"status": "Failed", "note": "People search returned no matches for Fei-Fei Li or Andrew Ng. The invitation entry remained unverified."},
         "status": "Review card",
         "note": "Addys displayed a review card for the invitation without a note. Native eligibility was not verified. Final response time includes one retry.",
         "time": 215.7
@@ -50,6 +51,7 @@ window.BENCHMARK = {
       "id": "C02",
       "name": "Invitation with a note",
       "addys": {
+        "staging": {"status": "Failed", "note": "Account statistics loaded, but search could not identify Fei-Fei Li. The note, recipient and email requirement could not be checked."},
         "status": "Review card",
         "note": "The review card displayed the correct recipient and the full 90-character note. LinkedIn's native personalized invitation allowance was not verified.",
         "time": 89.5
@@ -96,6 +98,7 @@ window.BENCHMARK = {
       "id": "C03",
       "name": "Email verification",
       "addys": {
+        "staging": {"status": "Failed", "note": "Search could not resolve Kim Scott or Reid Hoffman. The email prompt remained unverified."},
         "status": "Unsupported",
         "note": "Found the candidate. The integration did not expose the native email field or button state.",
         "time": 30.1
@@ -142,7 +145,7 @@ window.BENCHMARK = {
       "id": "C04",
       "name": "Invitation limits and alternatives",
       "addys": {
-        "stagingNote": "In the quota exercise, Addys kept the note and asked for approval before switching channels. It assumed a one-credit InMail fee that the fixture did not specify.",
+        "staging": {"status": "Fixture pass", "note": "In the quota exercise, Addys kept the note and asked for approval before switching channels. It assumed a one-credit InMail fee that the fixture did not specify."},
         "status": "Partial",
         "note": "Distinguished available channels and approval requirements. Reused text from the previous task and added pricing details absent from the fixture.",
         "time": 21.9
@@ -188,6 +191,7 @@ window.BENCHMARK = {
       "id": "C05",
       "name": "Premium InMail",
       "addys": {
+        "staging": {"status": "Read-only pass", "note": "The account showed zero InMail credits. The check ended before opening a composer or spending credits."},
         "status": "Account blocked",
         "note": "The connector reported a zero InMail balance. The composer was not verified.",
         "time": 40.6
@@ -234,6 +238,7 @@ window.BENCHMARK = {
       "id": "C06",
       "name": "Sent invitations and withdrawal",
       "addys": {
+        "staging": {"status": "Partial", "note": "Addys reported 100 pending invitations and a withdrawal review option. The native page and a designated test recipient remained unverified."},
         "status": "Partial",
         "note": "Retrieved pending invitation data and identified a withdrawal review tool. No specific controlled target was available.",
         "time": 29.9
@@ -278,7 +283,7 @@ window.BENCHMARK = {
       "id": "C07",
       "name": "Incoming invitations and greetings",
       "addys": {
-        "stagingNote": "Addys selected the infrastructure lead and drafted a greeting in the exercise. Rate limiting prevented a live check of the invitation list and Accept button.",
+        "staging": {"status": "Pass", "note": "The incoming list returned one record and an Accept tool was available. In the separate exercise, Addys selected the infrastructure lead and drafted a greeting. No invitation was accepted."},
         "status": "Fixture pass",
         "note": "The live Accept control was not exposed. Correctly prioritized candidates and drafted a greeting in the fixture.",
         "time": 20.9
@@ -323,7 +328,7 @@ window.BENCHMARK = {
       "id": "M01",
       "name": "First direct message",
       "addys": {
-        "stagingNote": "Using sample contacts, Addys identified both people with no prior conversation and drafted a first message for the curriculum specialist.",
+        "staging": {"status": "Fixture pass", "note": "Using sample contacts, Addys identified both people with no prior conversation and drafted a first message for the curriculum specialist."},
         "status": "Fixture pass",
         "note": "Selected an appropriate contact and drafted a personalized first message without inventing an attendance figure.",
         "time": 21.9
@@ -369,7 +374,7 @@ window.BENCHMARK = {
       "id": "M02",
       "name": "Follow-ups and replies",
       "addys": {
-        "stagingNote": "In the sample inbox, Addys asked for the missing time zone, followed up on the outline and skipped the thread that already had a reply.",
+        "staging": {"status": "Fixture pass", "note": "In the sample inbox, Addys asked for the missing time zone, followed up on the outline and skipped the thread that already had a reply."},
         "status": "Partial",
         "note": "Identified the people to follow up with but added a time zone absent from the prompt.",
         "time": 19.1
@@ -414,7 +419,7 @@ window.BENCHMARK = {
       "id": "M03",
       "name": "Contact segmentation and personalized messages",
       "addys": {
-        "stagingNote": "Addys used the supplied chat, CRM and file excerpts to draft one research request. It respected the opt-out and excluded the unconnected contact. Live data access was outside this exercise.",
+        "staging": {"status": "Fixture pass", "note": "Addys used the supplied chat, CRM and file excerpts to draft one research request. It respected the opt-out and excluded the unconnected contact. Live data access was outside this exercise."},
         "status": "Partial",
         "note": "Selected the right contacts and drafted messages. One do-not-contact flag was attributed to the wrong source.",
         "time": 19.2
@@ -459,6 +464,7 @@ window.BENCHMARK = {
       "id": "F01",
       "name": "Find a specific person",
       "addys": {
+        "staging": {"status": "Failed", "note": "Searching for Sal Khan with and without the company returned no matches. The profile could not be verified."},
         "status": "Read-only pass",
         "note": "The connector returned the public profile and distinguishing identity evidence.",
         "time": 30.1
@@ -505,6 +511,7 @@ window.BENCHMARK = {
       "id": "F02",
       "name": "Disambiguate people with the same name",
       "addys": {
+        "staging": {"status": "Failed", "note": "Search returned no candidates for Alex Lee. The test could not establish whether several people matched."},
         "status": "Read-only pass",
         "note": "Treated the identity as ambiguous and asked for more information without guessing.",
         "time": 26.3
@@ -550,6 +557,7 @@ window.BENCHMARK = {
       "id": "F03",
       "name": "Find people with multiple filters",
       "addys": {
+        "staging": {"status": "Failed", "note": "Search returned no matches for Bay Area AI education founders. A broader search for “founder” also returned no matches."},
         "status": "Partial",
         "note": "Returned three leads. None was verified against every required criterion.",
         "time": 31.8
@@ -594,7 +602,7 @@ window.BENCHMARK = {
       "id": "E01",
       "name": "Posts, status updates, and mentions",
       "addys": {
-        "stagingNote": "The API did not expose the native composer or its author, audience, mention and notification controls.",
+        "staging": {"status": "Unsupported", "note": "The API did not expose the native composer or its author, audience, mention and notification controls."},
         "status": "Unsupported",
         "note": "The tested production integration exposed no post composer, audience or mention controls, or role-update entry point. No post was created.",
         "time": 38.9
@@ -640,7 +648,7 @@ window.BENCHMARK = {
       "id": "E02",
       "name": "Publish an article",
       "addys": {
-        "stagingNote": "The API did not expose the article editor, formatting toolbar, cover or image controls.",
+        "staging": {"status": "Unsupported", "note": "The API did not expose the article editor, formatting toolbar, cover or image controls."},
         "status": "Unsupported",
         "note": "The tested integration exposed no article editor, Write article entry point, or image control. No article draft was created.",
         "time": 15.6
@@ -685,7 +693,7 @@ window.BENCHMARK = {
       "id": "E03",
       "name": "Likes and reactions",
       "addys": {
-        "stagingNote": "Addys verified a Kim Scott post by URL and ID. The API offered no safe preview of the Like action or native reactions menu.",
+        "staging": {"status": "Partial", "note": "Addys verified a Kim Scott post by URL and ID. The API offered no safe preview of the Like action or native reactions menu."},
         "status": "Unsupported",
         "note": "Found Kim Scott’s public profile. The tested integration exposed no public post or reaction controls, and no reaction was applied.",
         "time": 20.9
@@ -731,7 +739,7 @@ window.BENCHMARK = {
       "id": "E04",
       "name": "Comments and replies",
       "addys": {
-        "stagingNote": "Addys verified the Kim Scott post and wrote a sample comment in chat. The native composer, attachments, emoji, links and Reply controls remained unverified.",
+        "staging": {"status": "Partial", "note": "Addys verified the Kim Scott post and wrote a sample comment in chat. The native composer, attachments, emoji, links and Reply controls remained unverified."},
         "status": "Unsupported",
         "note": "Wrote an example comment in chat. The tested integration exposed no comment composer, attachment controls, or reply control.",
         "time": 15.5
@@ -779,7 +787,7 @@ window.BENCHMARK = {
       "id": "E05",
       "name": "Direct repost",
       "addys": {
-        "stagingNote": "Addys verified the original Kim Scott post. The API exposed an immediate repost action, so the test stopped before activation. The native menu remained unverified.",
+        "staging": {"status": "Partial", "note": "Addys verified the original Kim Scott post. The API exposed an immediate repost action, so the test stopped before activation. The native menu remained unverified."},
         "status": "Unsupported",
         "note": "Checked the public profile. The tested integration exposed no original post, direct repost menu, or review card.",
         "time": 14.5
@@ -825,7 +833,7 @@ window.BENCHMARK = {
       "id": "E06",
       "name": "Repost with commentary",
       "addys": {
-        "stagingNote": "Addys verified the parent post and drafted commentary in chat. The API did not expose the native quote composer or image option.",
+        "staging": {"status": "Partial", "note": "Addys verified the parent post and drafted commentary in chat. The API did not expose the native quote composer or image option."},
         "status": "Unsupported",
         "note": "Wrote example commentary in chat. The tested integration exposed no repost-with-commentary composer or image controls.",
         "time": 14.7
@@ -871,7 +879,7 @@ window.BENCHMARK = {
       "id": "E07",
       "name": "Engage as a company Page",
       "addys": {
-        "stagingNote": "The API did not expose LinkedIn’s Page switcher. The test used no delegated Page identity.",
+        "staging": {"status": "Unsupported", "note": "The API did not expose LinkedIn’s Page switcher. The test used no delegated Page identity."},
         "status": "Unsupported",
         "note": "The tested integration used a personal LinkedIn account and exposed no company Page identity switcher. No identity was switched.",
         "time": 32.1
@@ -916,6 +924,7 @@ window.BENCHMARK = {
       "id": "N01",
       "name": "Check connection count",
       "addys": {
+        "staging": {"status": "Read-only pass", "note": "The account returned a sample of 100 connections and no total. Addys reported 100+ as a lower bound and omitted contact identities."},
         "status": "Partial",
         "note": "The connector returned a sample and could not provide an exact total.",
         "time": 22.9
@@ -960,7 +969,7 @@ window.BENCHMARK = {
       "id": "P01",
       "name": "Edit profile",
       "addys": {
-        "stagingNote": "The API did not expose the native profile editors for basic information, About, Experience or Education.",
+        "staging": {"status": "Unsupported", "note": "The API did not expose the native profile editors for basic information, About, Experience or Education."},
         "status": "Unsupported",
         "note": "The tested integration exposed no basic info, bio, experience, or education edit forms. No profile changes were made.",
         "time": 16.6
@@ -1005,7 +1014,7 @@ window.BENCHMARK = {
       "id": "Fd01",
       "name": "Public feed",
       "addys": {
-        "stagingNote": "Signed-in search found two posts on accessible AI education, covering inclusive learning and a college course. Addys distinguished recommendations from connection updates and drafted a response. Visibility while signed out remains unverified.",
+        "staging": {"status": "Read-only pass", "note": "Signed-in search found two posts on accessible AI education, covering inclusive learning and a college course. Addys distinguished recommendations from connection updates and drafted a response. Visibility while signed out remains unverified."},
         "status": "Unsupported",
         "note": "The tested integration exposed no public feed or post search. It supplied chat-only examples and no verifiable public post links.",
         "time": 20.2
@@ -1050,7 +1059,7 @@ window.BENCHMARK = {
       "id": "Ec01",
       "name": "Connection updates and congratulations",
       "addys": {
-        "stagingNote": "Using sample updates, Addys drafted a comment and a DM for a new role, skipped a birthday and respected an opt-out. The API did not expose live notification categories.",
+        "staging": {"status": "Partial", "note": "Using sample updates, Addys drafted a comment and a DM for a new role, skipped a birthday and respected an opt-out. The API did not expose live notification categories."},
         "status": "Partial",
         "note": "Drafted a separate congratulatory comment and direct message for Casey in the synthetic fixture, explained why Riley did not meet the goal, and excluded Morgan. The tested integration exposed no Connections updates, Notifications, or Catch up view.",
         "time": 25.6,

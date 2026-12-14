@@ -16,9 +16,9 @@
 <meta property="og:image:alt" content="Claude leads the 24-task overall benchmark at 91.7. Addys leads the six-task outreach readiness benchmark at 92.9.">
 <meta name="theme-color" content="#e4ecf3">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="style.css?v=bf54adf3f9">
-<script defer src="data.js?v=0bb192968c"></script>
-<script defer src="app.js?v=2f15a55d63"></script>
+<link rel="stylesheet" href="style.css?v=381a610c91">
+<script defer src="data.js?v=939282e032"></script>
+<script defer src="app.js?v=c5da178393"></script>
 </head>
 <body>
 <a class="skip btn" href="#main">Skip to the results</a>
@@ -51,6 +51,19 @@
 <p class="cap lbf" id="board-foot"></p>
 </div>
 </div>
+
+<section class="wrap" id="staging" aria-labelledby="staging-title">
+<div class="sh">
+<h2 id="staging-title">Addys staging retest</h2>
+<p>December 12–14, 2026 · 24 tasks · 8 full, 6 partial, 4 unsupported and 6 failed</p>
+</div>
+<div class="card panel">
+<div id="staging-scores"></div>
+<p class="note">The tester reran ten tasks after rate limits cleared. Addys read incoming invitations and reported a lower bound of 100 connections. Six tasks failed when <a href="#case-F03">people search</a> returned no matches.</p>
+<p class="note">These scores use the tester’s recorded outcomes. <a href="#case-C05">InMail</a> earned full credit for checking a zero balance. The composer was untested. The retest recorded no task times or external writes. The seven-agent rankings use production results.</p>
+<a class="btn" download href="addys-staging-2026-12-14.csv">Download 24 staging results</a>
+</div>
+</section>
 
 <section class="wrap" id="workflows" aria-labelledby="wf-title">
 <div class="sh">
@@ -131,7 +144,7 @@
 <div class="sh">
 <h2 id="cases-title">All 24 tasks, every agent</h2>
 <p>168 results across eight LinkedIn workflows, each with the evidence behind it. Select a task to read every agent’s notes.</p>
-<p class="note">The December 12 Addys staging retest adds evidence for 15 tasks, including <a href="#case-Fd01">post search</a> and <a href="#case-E04">comments</a>. Rate limits blocked nine other tasks. Scores, times and the CSV reflect the original production runs.</p>
+<p class="note">Each Addys entry also shows the <a href="#staging">December staging retest</a> below its production result. The comparison CSV and timings cover production only.</p>
 </div>
 <div class="tools">
 <label for="q">Search tasks<input class="field" id="q" type="search" placeholder="C02, invitation, repost"></label>
