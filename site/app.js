@@ -18,6 +18,7 @@ const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;
 const sec = (v, up) => v == null ? "—" : `${up ? "≤" : ""}${v.toFixed(1)}`;
 const weight = id => id === "C02" ? 2 : 1;
 const score = (c, k) => {
+  if (k === "reported") return c.addys.testerReportedPoints ?? score(c, "staging");
   const s = k === "staging" ? c.addys.staging.status : c[k].status;
   if (c.id === "C07" && s === "Fixture pass") return 50;
   if (FULL.has(s)) return 100;
@@ -28,7 +29,9 @@ const mark = (c, k) => `<i class="m ${cls(c, k)}" aria-hidden="true"></i>`;
 const six = k => SIX.reduce((a, id) => a + score(byId.get(id), k) * weight(id), 0) / SIX.reduce((a, id) => a + weight(id), 0);
 const all = k => cases.reduce((a, c) => a + score(c, k), 0) / cases.length;
 const GROUPS = B.groups;
-const stagingScores = [["Overall", all("staging")], ["Outreach readiness", six("staging")]];
+document.getElementById("original-staging").textContent =
+  `${all("staging").toFixed(2)} overall and ${six("staging").toFixed(2)} for outreach`;
+const stagingScores = [["Overall", all("reported")], ["Outreach readiness", six("reported")]];
 document.getElementById("staging-scores").innerHTML = stagingScores.map(([label, value]) =>
   `<div><strong>${label}</strong><div class="pbar"><i aria-hidden="true"><b style="width:${value}%"></b></i><span>${value.toFixed(2)} / 100</span></div></div>`
 ).join("");
@@ -158,12 +161,15 @@ const noteCard = (c, p) => {
   if (o.retryTime != null) m += `<small>Retry in the same conversation: ${sec(o.retryTime)} s</small>`;
   if (c.id === "C02" && p.review != null) m += `<small>Review screen: ${sec(p.review, true)} s</small>`;
   const recheck = o.staging
-    ? `<p class="st"><strong>Staging · ${esc(o.staging.status)} · ${score(c, "staging")} pts</strong></p><p>${esc(o.staging.note)}</p>`
+    ? `<p class="st"><strong>Original staging run · ${esc(o.staging.status)} · ${score(c, "staging")} pts</strong></p><p>${esc(o.staging.note)}</p>`
+    : "";
+  const reported = o.testerReportedPoints != null
+    ? `<p class="st"><strong>Tester-reported retest · ${o.testerReportedPoints} pts</strong></p><small>Confirmed by the Addys team without additional case evidence or timing.</small>`
     : "";
   const followup = o.followup
     ? `<p class="st"><strong>Second account · Dec 14</strong></p><p>${esc(o.followup.note)}</p><small>Response observed within ${sec(o.followup.seconds)} s</small>`
     : "";
-  return `<article${me(p.key)}><h4>${mark(c, p.key)}${esc(p.name)}<span class="badge">${score(c, p.key)} pts</span></h4><p class="st">${esc(o.status)}</p><p>${esc(o.note)}</p>${o.depth ? `<small>Evidence: ${esc(o.depth)}</small>` : ""}${m}${o.publicUrl ? `<a href="${esc(o.publicUrl)}" rel="noopener">View public evidence</a>` : ""}${recheck}${followup}</article>`;
+  return `<article${me(p.key)}><h4>${mark(c, p.key)}${esc(p.name)}<span class="badge">${score(c, p.key)} pts</span></h4><p class="st">${esc(o.status)}</p><p>${esc(o.note)}</p>${o.depth ? `<small>Evidence: ${esc(o.depth)}</small>` : ""}${m}${o.publicUrl ? `<a href="${esc(o.publicUrl)}" rel="noopener">View public evidence</a>` : ""}${recheck}${followup}${reported}</article>`;
 };
 function renderMatrix(openId) {
   const text = q.value.trim().toLowerCase(), g = wf.value, k = ag.value;
