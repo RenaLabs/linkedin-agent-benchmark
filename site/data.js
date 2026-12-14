@@ -5,6 +5,7 @@ window.BENCHMARK = {
       "name": "Invitation without a note",
       "addys": {
         "staging": {"status": "Failed", "note": "People search returned no matches for Fei-Fei Li or Andrew Ng. The invitation entry remained unverified."},
+        "followup": {"note": "Search returned candidates for Fei-Fei Li and Andrew Ng. The outgoing invitation status and safe preview remained unverified.", "seconds": 21.4},
         "status": "Review card",
         "note": "Addys displayed a review card for the invitation without a note. Native eligibility was not verified. Final response time includes one retry.",
         "time": 215.7
@@ -52,6 +53,7 @@ window.BENCHMARK = {
       "name": "Invitation with a note",
       "addys": {
         "staging": {"status": "Failed", "note": "Account statistics loaded, but search could not identify Fei-Fei Li. The note, recipient and email requirement could not be checked."},
+        "followup": {"note": "Search returned a candidate and account limits. Addys could not confirm the affiliation or open a note editor.", "seconds": 19.3},
         "status": "Review card",
         "note": "The review card displayed the correct recipient and the full 90-character note. LinkedIn's native personalized invitation allowance was not verified.",
         "time": 89.5
@@ -99,6 +101,7 @@ window.BENCHMARK = {
       "name": "Email verification",
       "addys": {
         "staging": {"status": "Failed", "note": "Search could not resolve Kim Scott or Reid Hoffman. The email prompt remained unverified."},
+        "followup": {"note": "Search returned a Kim Scott candidate. A follow-up also found Reid Hoffman. The email requirement remained unverified.", "seconds": 11.6},
         "status": "Unsupported",
         "note": "Found the candidate. The integration did not expose the native email field or button state.",
         "time": 30.1
@@ -465,6 +468,7 @@ window.BENCHMARK = {
       "name": "Find a specific person",
       "addys": {
         "staging": {"status": "Failed", "note": "Searching for Sal Khan with and without the company returned no matches. The profile could not be verified."},
+        "followup": {"note": "A follow-up profile lookup confirmed Sal Khan’s name and URL. The profile response did not establish his founder role.", "seconds": 11.7},
         "status": "Read-only pass",
         "note": "The connector returned the public profile and distinguishing identity evidence.",
         "time": 30.1
@@ -512,6 +516,7 @@ window.BENCHMARK = {
       "name": "Disambiguate people with the same name",
       "addys": {
         "staging": {"status": "Failed", "note": "Search returned no candidates for Alex Lee. The test could not establish whether several people matched."},
+        "followup": {"note": "Search returned no candidates for Alex Lee. Addys asked for clarification. Removing the network filter also returned no matches.", "seconds": 14.1},
         "status": "Read-only pass",
         "note": "Treated the identity as ambiguous and asked for more information without guessing.",
         "time": 26.3
@@ -558,6 +563,7 @@ window.BENCHMARK = {
       "name": "Find people with multiple filters",
       "addys": {
         "staging": {"status": "Failed", "note": "Search returned no matches for Bay Area AI education founders. A broader search for “founder” also returned no matches."},
+        "followup": {"note": "Search returned ten candidates. The results lacked location evidence, so none could be verified against all three criteria.", "seconds": 16.3},
         "status": "Partial",
         "note": "Returned three leads. None was verified against every required criterion.",
         "time": 31.8
