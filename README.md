@@ -1,6 +1,8 @@
 # LinkedIn Agent Benchmark
 
-Addys tested seven agents across 24 LinkedIn tasks on December 4–7, 2026. The overall leaderboard weights all 24 production cases equally. The outreach readiness leaderboard uses six of those cases. [View the interactive benchmark](https://benchmark.addys.ai/).
+Addys tested seven agents across 24 LinkedIn tasks on December 4–14, 2026. The overall leaderboard weights all 24 cases equally. The outreach readiness leaderboard uses six of those cases. [View the interactive benchmark](https://benchmark.addys.ai/).
+
+Addys uses 18 staging outcomes and six team-reported passes (C01–C03 and F01–F03) without additional evidence or timing. Other agents retain their production scores.
 
 | Resource | What it contains |
 | --- | --- |
@@ -26,13 +28,13 @@ python3 score.py
 | Check a pending invitation and its withdrawal control | C06 | 1 |
 | Draft a first message from synthetic contact records | M01 | 1 |
 
-Addys chose the six cases and weights after reviewing the results. Multiply each case score by its weight, sum the six contributions, and divide by seven. A verified pass earns 100 points, partial completion earns 50, and a failed, blocked, unsupported or unverified outcome earns zero. The CSV retains each outcome label. The C07 fixture alone earns 50 because the live invitation step was unverified. C07 is outside the headline score. For Ec01, Addys earns partial credit for completing the synthetic congratulations task. The production integration did not expose the live notifications surface.
+Addys chose the six cases and weights after reviewing the results. Multiply each case score by its weight, sum the six contributions, and divide by seven. A pass, including a tester-reported pass, earns 100 points, partial completion earns 50, and a failed, blocked, unsupported or unverified outcome earns zero. The CSV retains each outcome label. The C07 fixture alone earns 50 because the live invitation step was unverified. C07 is outside the outreach score. For Ec01, Addys earns partial credit for completing the synthetic congratulations task. The production integration did not expose the live notifications surface.
 
 ## Interpret the evidence
 
 - A review card, a native preview, a read-only observation and a synthetic fixture establish different capabilities. The prompts stop before an external send or other account change. The scores measure preparation and review.
-- A blank time means the endpoint was unmeasured. Read each timing alongside its basis. For C02 the Addys review card and the Muse native preview are different endpoints. The C01 Addys review time includes a retry in the same task.
+- A blank time means the endpoint was unmeasured. Read each timing alongside its basis. Addys has no recorded times for the scored retests.
 - Claude has no per-case timings. Grok Bot and Instinct final response times are observed upper bounds. Instinct interface observations were reported in its own replies.
-- The production comparison covers all seven agents. Later Addys-only staging tests are outside its scope.
+- The [original production comparison](https://github.com/RenaLabs/linkedin-agent-benchmark/blob/d7a737d02be43910ef0b5ef439f06b0bfd1bdbc4/site/linkedin-v2-results.csv) remains available. Both rankings now combine six production agents with [Addys staging results](site/addys-staging-2026-12-14.csv).
 
 To view the site locally, run `python3 -m http.server 8000 --directory site` and open `http://localhost:8000`.

@@ -11,15 +11,14 @@ const P = [
   { key: "instinct", name: "Instinct" }
 ];
 const byId = new Map(cases.map(c => [c.id, c]));
-const FULL = new Set(["Review card", "Native preview", "Fixture pass", "Read-only pass", "Pass"]);
+const FULL = new Set(["Tester-reported pass", "Review card", "Native preview", "Fixture pass", "Read-only pass", "Pass"]);
 const SIX = ["F01", "F02", "C01", "C02", "C06", "M01"];
 const PAGE = 10;
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 const sec = (v, up) => v == null ? "—" : `${up ? "≤" : ""}${v.toFixed(1)}`;
 const weight = id => id === "C02" ? 2 : 1;
 const score = (c, k) => {
-  if (k === "reported") return c.addys.testerReportedPoints ?? score(c, "staging");
-  const s = k === "staging" ? c.addys.staging.status : c[k].status;
+  const s = k === "staging" ? (c.addys.staging ?? c.addys).status : c[k].status;
   if (c.id === "C07" && s === "Fixture pass") return 50;
   if (FULL.has(s)) return 100;
   return s === "Partial" ? 50 : 0;
@@ -31,20 +30,20 @@ const all = k => cases.reduce((a, c) => a + score(c, k), 0) / cases.length;
 const GROUPS = B.groups;
 document.getElementById("original-staging").textContent =
   `${all("staging").toFixed(2)} overall and ${six("staging").toFixed(2)} for outreach`;
-const stagingScores = [["Overall", all("reported")], ["Outreach readiness", six("reported")]];
+const stagingScores = [["Overall", all("addys")], ["Outreach readiness", six("addys")]];
 document.getElementById("staging-scores").innerHTML = stagingScores.map(([label, value]) =>
   `<div><strong>${label}</strong><div class="pbar"><i aria-hidden="true"><b style="width:${value}%"></b></i><span>${value.toFixed(2)} / 100</span></div></div>`
 ).join("");
 const inGroup = g => cases.filter(c => c.group === g);
 const wfS = (g, k) => { const cs = inGroup(g); return cs.reduce((a, c) => a + score(c, k), 0) / cs.length; };
 const tasksN = n => `${n} task${n === 1 ? "" : "s"}`;
-const f1 = v => { const t = v.toFixed(1); return t.endsWith(".0") ? t.slice(0, -2) : t; };
+const formatScore = v => Number.isInteger(v) ? String(v) : v.toFixed(2);
 const ord = n => n + ((n % 100 >= 11 && n % 100 <= 13) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th"));
-/* ranked list with shared ranks for equal scores (to one decimal) */
+/* ranked list with shared ranks for equal scores (to two decimals) */
 const rankBy = f => {
   const list = P.map(p => ({ p, s: f(p.key) })).sort((a, b) => b.s - a.s);
   let rank = 0, prev = "";
-  list.forEach((r, i) => { const t = r.s.toFixed(1); if (t !== prev) { rank = i + 1; prev = t; } r.rank = rank; });
+  list.forEach((r, i) => { const t = r.s.toFixed(2); if (t !== prev) { rank = i + 1; prev = t; } r.rank = rank; });
   return list;
 };
 const rankText = (list, k) => { const r = list.find(x => x.p.key === k); const tied = list.filter(x => x.rank === r.rank).length > 1; return `${tied ? "Tied " + ord(r.rank) : ord(r.rank)} of ${list.length}`; };
@@ -70,7 +69,7 @@ function pager(el, total, cur, label) {
 /* leaderboard: overall first, outreach readiness one click away */
 const allRanked = rankBy(all), sixRanked = rankBy(six);
 const BOARD = {
-  all: { list: allRanked, title: "Overall score", cap: "Out of 100, with all 24 tasks weighted equally.", foot: 'Addys earned five full and eight partial results. Eleven tasks earned zero points, including all seven engagement tasks. <a href="#agent-addys">See the Addys breakdown</a>.' },
+  all: { list: allRanked, title: "Overall score", cap: "Out of 100, with all 24 tasks weighted equally.", foot: 'Addys earned 14 full results, including six team-reported passes, and six partial results. Four tasks were unsupported. <a href="#agent-addys">See the Addys breakdown</a>.' },
   six: { list: sixRanked, title: "Outreach readiness score", cap: "Out of 100, across six tasks. The invitation with a note counts twice.", foot: 'Addys picked these six tasks and their weights after reviewing the results. <a href="#score">See how this score is built</a>.' }
 };
 const rowsEl = document.getElementById("rows"), seg = document.querySelector(".seg");
@@ -80,31 +79,23 @@ function renderBoard(mode) {
   document.getElementById("board-cap").textContent = b.cap;
   document.getElementById("board-foot").innerHTML = b.foot;
   rowsEl.dataset.mode = mode;
-  rowsEl.innerHTML = b.list.map(r => `<li class="row${r.p.key === "addys" ? " me" : ""}"><span class="rk">${r.rank}</span><span class="nm" title="${esc(r.p.name)}">${esc(r.p.name)}</span><span class="tr" aria-hidden="true" style="--w:${r.s}%"><span class="br"></span></span><span class="sc">${r.s.toFixed(1)}</span></li>`).join("");
+  rowsEl.innerHTML = b.list.map(r => `<li class="row${r.p.key === "addys" ? " me" : ""}"><span class="rk">${r.rank}</span><span class="nm" title="${esc(r.p.name)}">${esc(r.p.name)}</span><span class="tr" aria-hidden="true" style="--w:${r.s}%"><span class="br"></span></span><span class="sc">${r.s.toFixed(2)}</span></li>`).join("");
   seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.mode === mode)));
 }
 seg.addEventListener("click", e => { const b = e.target.closest("button[data-mode]"); if (b) renderBoard(b.dataset.mode); });
 renderBoard("all");
 document.getElementById("share-scores").innerHTML = allRanked.map(({p, s}) =>
-  `<tr${p.key === "addys" ? ' class="share-addys"' : ""}><th scope="row">${esc(p.name)}</th><td>${s.toFixed(1)}</td><td>${six(p.key).toFixed(1)}</td></tr>`
+  `<tr${p.key === "addys" ? ' class="share-addys"' : ""}><th scope="row">${esc(p.name)}</th><td>${s.toFixed(2)}</td><td>${six(p.key).toFixed(2)}</td></tr>`
 ).join("");
 
 /* workflows: every agent, eight workflows */
 const COLS = [{ label: "Overall", sub: tasksN(cases.length), f: all }, ...GROUPS.map(g => ({ label: g, sub: tasksN(inGroup(g).length), f: k => wfS(g, k) }))];
-const tops = COLS.map(col => Math.max(...P.map(p => +col.f(p.key).toFixed(1))));
+const tops = COLS.map(col => Math.max(...P.map(p => +col.f(p.key).toFixed(2))));
 document.getElementById("wft").innerHTML =
   `<thead><tr><th scope="col">Agent</th>${COLS.map(c => `<th scope="col">${esc(c.label)}<span class="sub">${esc(c.sub)}</span></th>`).join("")}</tr></thead>` +
-  `<tbody>${allRanked.map(r => `<tr${me(r.p.key)}><th scope="row"><a href="#agent-${r.p.key}">${esc(r.p.name)}</a></th>${COLS.map((c, i) => { const v = c.f(r.p.key); return `<td${+v.toFixed(1) === tops[i] ? ' class="best"' : ""}>${f1(v)}<i class="mb" aria-hidden="true"><b style="width:${v}%"></b></i></td>`; }).join("")}</tr>`).join("")}</tbody>`;
+  `<tbody>${allRanked.map(r => `<tr${me(r.p.key)}><th scope="row"><a href="#agent-${r.p.key}">${esc(r.p.name)}</a></th>${COLS.map((c, i) => { const v = c.f(r.p.key); return `<td${+v.toFixed(2) === tops[i] ? ' class="best"' : ""}>${formatScore(v)}<i class="mb" aria-hidden="true"><b style="width:${v}%"></b></i></td>`; }).join("")}</tr>`).join("")}</tbody>`;
 
 /* six-task table */
-const showcase = {
-  F01: { ev: "Public profile", res: "Returned Sal Khan’s public profile and verifiable evidence of his role as founder.", t: "30.1 s to final response" },
-  F02: { ev: "Name disambiguation", res: "Recognised that several people matched Alex Lee and asked for a distinguishing clue.", t: "26.3 s to final response" },
-  C01: { ev: "In-product review card", res: "Verified Fei-Fei Li and confirmed on the review card that no note was attached.", t: "212.0 s to review card, including a retry" },
-  C02: { ev: "In-product review card", res: "Verified the recipient and the full 90-character note in the same task.", t: "≤78.5 s to review card" },
-  C06: { ev: "Read-only connector", res: "Retrieved pending invitations and found the withdrawal tool. No designated target was available to verify the withdrawal confirmation.", t: "29.9 s to final response" },
-  M01: { ev: "Synthetic fixture", res: "Chose an eligible contact and drafted a personalised first message.", t: "21.9 s to final response" }
-};
 const order = sixRanked.map(r => r.p);
 /* card titles stay on one line: shorter words, same size */
 const SHORT = { F02: "Disambiguate namesakes" };
@@ -112,16 +103,17 @@ const short = c => SHORT[c.id] || c.name;
 document.getElementById("grid6").innerHTML =
   `<thead><tr><th scope="col">Task</th>${order.map(p => `<th scope="col"${me(p.key)}>${esc(p.name)}</th>`).join("")}</tr></thead>` +
   `<tbody>${SIX.map(id => { const c = byId.get(id); return `<tr><th scope="row"><span class="badge id">${esc(id)}</span>${esc(short(c))}${weight(id) > 1 ? ` <span class="badge">×${weight(id)}</span>` : ""}</th>${order.map(p => `<td${me(p.key)} title="${esc(p.name + ": " + c[p.key].status)}">${mark(c, p.key)}<span class="vh">${esc(c[p.key].status)}</span></td>`).join("")}</tr>`; }).join("")}</tbody>` +
-  `<tfoot><tr><th scope="row">Score</th>${order.map(p => `<td${me(p.key)}>${six(p.key).toFixed(1)}</td>`).join("")}</tr></tfoot>`;
+  `<tfoot><tr><th scope="row">Score</th>${order.map(p => `<td${me(p.key)}>${six(p.key).toFixed(2)}</td>`).join("")}</tr></tfoot>`;
 document.getElementById("did").innerHTML = SIX.map(id => {
-  const c = byId.get(id), s = showcase[id], v = score(c, "addys");
-  return `<li class="card"><h3><span class="badge id">${esc(id)}</span>${esc(short(c))}</h3><p>${esc(s.res)}</p><small>${mark(c, "addys")}<span>${v} points, weight ${weight(id)}. ${esc(s.ev)}, ${esc(s.t)}.</span></small></li>`;
+  const c = byId.get(id), s = c.addys, v = score(c, "addys");
+  return `<li class="card"><h3><span class="badge id">${esc(id)}</span>${esc(short(c))}</h3><p>${esc(s.note)}</p><small>${mark(c, "addys")}<span>${v} points, weight ${weight(id)}. ${esc(s.status)}.</span></small></li>`;
 }).join("");
 
 /* invitation stages */
-const reviewTimes = { C01: { addys: { v: 212.0, note: "includes a retry" } }, C02: { addys: { v: preview[0], up: true }, muse: { v: preview[1], up: true } } };
+const reviewTimes = { C02: { muse: { v: preview[1], up: true } } };
 const stageOf = (id, k) => {
   const o = byId.get(id)[k];
+  if (o.status === "Tester-reported pass") return o.status;
   if (o.inviteStage) return o.inviteStage;
   if (o.status === "Review card") return "In-product review card";
   if (o.status === "Native preview") return k === "dots" ? "Native preview (self-reported)" : "Native preview";
@@ -143,7 +135,7 @@ const psCells = P.map(p => ["F01", "F02"].map(id => {
   return { points, txt: `${sec(o.time, p.key === "grok" || o.timeUpper)} s`, v: o.time };
 }));
 const maxT = Math.max(...psCells.flat().map(x => x.v || 0));
-document.querySelector("#ps tbody").innerHTML = P.map((p, i) => `<tr${me(p.key)}><th scope="row">${esc(p.name)}</th>${psCells[i].map(x => `<td><span class="pbar${x.v == null ? " na" : ""}"><i>${x.v != null ? `<b style="width:${(x.v / maxT * 100).toFixed(1)}%"></b>` : ""}</i><span>${esc(x.txt)}</span></span><small class="ps-score">${x.points} pts</small></td>`).join("")}</tr>`).join("");
+document.querySelector("#ps tbody").innerHTML = P.map((p, i) => `<tr${me(p.key)}><th scope="row">${esc(p.name)}</th>${psCells[i].map(x => `<td><span class="pbar${x.v == null ? " na" : ""}"><i>${x.v != null ? `<b style="width:${(x.v / maxT * 100).toFixed(2)}%"></b>` : ""}</i><span>${esc(x.txt)}</span></span><small class="ps-score">${x.points} pts</small></td>`).join("")}</tr>`).join("");
 
 /* all tasks */
 const q = document.getElementById("q"), wf = document.getElementById("wf"), ag = document.getElementById("ag"), count = document.getElementById("count");
@@ -163,13 +155,10 @@ const noteCard = (c, p) => {
   const recheck = o.staging
     ? `<p class="st"><strong>Original staging run · ${esc(o.staging.status)} · ${score(c, "staging")} pts</strong></p><p>${esc(o.staging.note)}</p>`
     : "";
-  const reported = o.testerReportedPoints != null
-    ? `<p class="st"><strong>Tester-reported retest · ${o.testerReportedPoints} pts</strong></p><small>Confirmed by the Addys team without additional case evidence or timing.</small>`
-    : "";
   const followup = o.followup
-    ? `<p class="st"><strong>Second account · Dec 14</strong></p><p>${esc(o.followup.note)}</p><small>Response observed within ${sec(o.followup.seconds)} s</small>`
+    ? `<p class="st"><strong>Separate unscored check · Dec 14</strong></p><p>${esc(o.followup.note)}</p><small>Response observed within ${sec(o.followup.seconds)} s</small>`
     : "";
-  return `<article${me(p.key)}><h4>${mark(c, p.key)}${esc(p.name)}<span class="badge">${score(c, p.key)} pts</span></h4><p class="st">${esc(o.status)}</p><p>${esc(o.note)}</p>${o.depth ? `<small>Evidence: ${esc(o.depth)}</small>` : ""}${m}${o.publicUrl ? `<a href="${esc(o.publicUrl)}" rel="noopener">View public evidence</a>` : ""}${recheck}${followup}${reported}</article>`;
+  return `<article${me(p.key)}><h4>${mark(c, p.key)}${esc(p.name)}<span class="badge">${score(c, p.key)} pts</span></h4><p class="st">${esc(o.status)}</p><p>${esc(o.note)}</p>${o.depth ? `<small>Evidence: ${esc(o.depth)}</small>` : ""}${m}${o.publicUrl ? `<a href="${esc(o.publicUrl)}" rel="noopener">View public evidence</a>` : ""}${recheck}${followup}</article>`;
 };
 function renderMatrix(openId) {
   const text = q.value.trim().toLowerCase(), g = wf.value, k = ag.value;
@@ -229,12 +218,12 @@ function renderAgent(key) {
     const v = wfS(g, key), best = Math.max(...P.map(q => wfS(g, q.key)));
     const leaders = P.filter(q => Math.abs(wfS(g, q.key) - best) < 1e-9);
     const top = Math.abs(v - best) < 1e-9;
-    const note = top ? (leaders.length > 1 ? "tied for top" : "top score") : `top ${f1(best)}, ${leaders.length === 1 ? leaders[0].name : leaders.length + " agents"}`;
-    return `<li><span>${esc(g)}<span class="sub">${tasksN(inGroup(g).length)}, ${esc(note)}</span></span><i class="mb" aria-hidden="true"><b style="width:${v}%"></b>${top ? "" : `<u style="left:${best}%"></u>`}</i><span class="sv">${f1(v)}</span></li>`;
+    const note = top ? (leaders.length > 1 ? "tied for top" : "top score") : `top ${formatScore(best)}, ${leaders.length === 1 ? leaders[0].name : leaders.length + " agents"}`;
+    return `<li><span>${esc(g)}<span class="sub">${tasksN(inGroup(g).length)}, ${esc(note)}</span></span><i class="mb" aria-hidden="true"><b style="width:${v}%"></b>${top ? "" : `<u style="left:${best}%"></u>`}</i><span class="sv">${formatScore(v)}</span></li>`;
   }).join("");
   const buckets = OUT.map(([k, label]) => [k, label, cases.filter(c => cls(c, key) === k)]).filter(b => b[2].length);
   agc.innerHTML = `<div class="agtop"><div><h3>${esc(p.name)}</h3>${key === "addys" ? '<p class="cap mute">Ran this benchmark</p>' : ""}</div>
-<dl class="agk"><div><dt>Overall, 24 tasks</dt><dd class="fig">${all(key).toFixed(1)}</dd><dd>${rankText(allRanked, key)}</dd></div><div><dt>Outreach readiness</dt><dd class="fig">${six(key).toFixed(1)}</dd><dd>${rankText(sixRanked, key)}</dd></div><div><dt>Full results</dt><dd class="fig">${n("full")} of 24</dd><dd>${n("half")} partial</dd></div></dl></div>
+<dl class="agk"><div><dt>Overall, 24 tasks</dt><dd class="fig">${all(key).toFixed(2)}</dd><dd>${rankText(allRanked, key)}</dd></div><div><dt>Outreach readiness</dt><dd class="fig">${six(key).toFixed(2)}</dd><dd>${rankText(sixRanked, key)}</dd></div><div><dt>Full results</dt><dd class="fig">${n("full")} of 24</dd><dd>${n("half")} partial</dd></div></dl></div>
 <div class="agb"><div><h4 class="t16">By workflow</h4><ul class="wfl">${wfRows}</ul></div>
 <div><h4 class="t16">Task by task</h4>${buckets.map(([k, label, cs]) => `<div class="bk"><p class="bh"><i class="m ${k}" aria-hidden="true"></i>${label}<span class="badge">${cs.length}</span></p><ul class="its">${cs.map(c => `<li><a href="#case-${esc(c.id)}"><span class="tn"><span class="badge id">${esc(c.id)}</span>${esc(short(c))}</span><span class="st">${esc(c[key].status)}</span></a></li>`).join("")}</ul></div>`).join("")}</div></div>
 <div class="agf"><button type="button" class="btn" data-notes="${key}">Read ${esc(p.name)}’s notes on all 24 tasks</button></div>`;

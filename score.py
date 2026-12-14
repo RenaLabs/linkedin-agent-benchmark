@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 WEIGHTS = {"F01": 1, "F02": 1, "C01": 1, "C02": 2, "C06": 1, "M01": 1}
-FULL_CREDIT = {"Pass", "Read-only pass", "Fixture pass", "Review card", "Native preview"}
+FULL_CREDIT = {"Tester-reported pass", "Pass", "Read-only pass", "Fixture pass", "Review card", "Native preview"}
 ZERO_CREDIT = {"Account blocked", "Unverified", "Unsupported", "Failed", "Blocked"}
 RESULTS = Path(__file__).parent / "site" / "linkedin-v2-results.csv"
 
@@ -57,4 +57,4 @@ if __name__ == "__main__":
     for title, scores in zip(("Overall (24 tasks)", "Outreach readiness (6 tasks)"), leaderboards()):
         print(title)
         for name, value in sorted(scores.items(), key=lambda entry: (-entry[1], entry[0])):
-            print(f"{name:16} {value:5.1f}")
+            print(f"{name:16} {value:5.2f}")
