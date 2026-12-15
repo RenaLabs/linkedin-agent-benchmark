@@ -375,3 +375,19 @@ section.wrap{padding-top:48px}
 #staging .note{padding:0}
 #staging-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 32px}
 #staging-scores .pbar i b{background:var(--sky)}
+
+/* Keep the pre-rendered report usable until interactive controls are ready. */
+html:not(.interactive) :is(.seg,.tools label,.agpick){display:none}
+.jumps{margin:16px 0;flex-wrap:wrap}
+.ps .pbar{grid-template-columns:minmax(64px,1fr) 66px}
+.ps .pbar span{font-weight:650}
+.ps .me .pbar i b{background:var(--sky)}
+.ps .ps-score{font-weight:400;color:var(--muted);font-size:13px}
+.static-case details{min-width:108px;font-size:14px}
+.static-case summary{cursor:pointer}
+.static-case details[open]{min-width:220px;max-width:36ch}
+.static-case p{margin-top:8px}
+#agc details{padding:10px 0}
+#agc summary{cursor:pointer;font-weight:600}
+#agc details:target{color:var(--action)}
+@media(max-width:600px){.mx th:first-child{max-width:130px;white-space:normal}.jumps{gap:8px}}

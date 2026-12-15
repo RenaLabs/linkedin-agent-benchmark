@@ -28,12 +28,6 @@ const mark = (c, k) => `<i class="m ${cls(c, k)}" aria-hidden="true"></i>`;
 const six = k => SIX.reduce((a, id) => a + score(byId.get(id), k) * weight(id), 0) / SIX.reduce((a, id) => a + weight(id), 0);
 const all = k => cases.reduce((a, c) => a + score(c, k), 0) / cases.length;
 const GROUPS = B.groups;
-document.getElementById("original-staging").textContent =
-  `${all("staging").toFixed(2)} overall and ${six("staging").toFixed(2)} for outreach`;
-const stagingScores = [["Overall", all("addys")], ["Outreach readiness", six("addys")]];
-document.getElementById("staging-scores").innerHTML = stagingScores.map(([label, value]) =>
-  `<div><strong>${label}</strong><div class="pbar"><i aria-hidden="true"><b style="width:${value}%"></b></i><span>${value.toFixed(2)} / 100</span></div></div>`
-).join("");
 const inGroup = g => cases.filter(c => c.group === g);
 const wfS = (g, k) => { const cs = inGroup(g); return cs.reduce((a, c) => a + score(c, k), 0) / cs.length; };
 const tasksN = n => `${n} task${n === 1 ? "" : "s"}`;
@@ -66,11 +60,11 @@ function pager(el, total, cur, label) {
   el.innerHTML = `<div class="pg"><span>${from}–${to} of ${total}</span><nav aria-label="${label} pages">${arrow(-1, cur === 0, "Previous page")}${pageItems(cur, pages).map(p => p === "gap" ? `<span class="gap" aria-hidden="true">…</span>` : `<button type="button" class="btn sm${p === cur ? " pri" : ""}" data-page="${p}" aria-label="Page ${p + 1}"${p === cur ? ' aria-current="page"' : ""}>${p + 1}</button>`).join("")}${arrow(1, cur >= pages - 1, "Next page")}</nav></div>`;
 }
 
-/* leaderboard: overall first, outreach readiness one click away */
+/* leaderboard: outreach first, overall one click away */
 const allRanked = rankBy(all), sixRanked = rankBy(six);
 const BOARD = {
   all: { list: allRanked, title: "Overall score", cap: "Out of 100, with all 24 tasks weighted equally.", foot: 'Addys earned 14 full results, including six team-reported passes, and six partial results. Four tasks were unsupported. <a href="#agent-addys">See the Addys breakdown</a>.' },
-  six: { list: sixRanked, title: "Outreach readiness score", cap: "Out of 100, across six tasks. The invitation with a note counts twice.", foot: 'Addys picked these six tasks and their weights after reviewing the results. <a href="#score">See how this score is built</a>.' }
+  six: { list: sixRanked, title: "Outreach readiness score", cap: "Six tasks, scored out of 100.", foot: 'Addys selected these six tasks after reviewing the results and counted the invitation with a note twice. <a href="#score">See how this score is built</a>.' }
 };
 const rowsEl = document.getElementById("rows"), seg = document.querySelector(".seg");
 function renderBoard(mode) {
@@ -83,60 +77,9 @@ function renderBoard(mode) {
   seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.mode === mode)));
 }
 seg.addEventListener("click", e => { const b = e.target.closest("button[data-mode]"); if (b) renderBoard(b.dataset.mode); });
-renderBoard("all");
-document.getElementById("share-scores").innerHTML = allRanked.map(({p, s}) =>
-  `<tr${p.key === "addys" ? ' class="share-addys"' : ""}><th scope="row">${esc(p.name)}</th><td>${s.toFixed(2)}</td><td>${six(p.key).toFixed(2)}</td></tr>`
-).join("");
-
-/* workflows: every agent, eight workflows */
-const COLS = [{ label: "Overall", sub: tasksN(cases.length), f: all }, ...GROUPS.map(g => ({ label: g, sub: tasksN(inGroup(g).length), f: k => wfS(g, k) }))];
-const tops = COLS.map(col => Math.max(...P.map(p => +col.f(p.key).toFixed(2))));
-document.getElementById("wft").innerHTML =
-  `<thead><tr><th scope="col">Agent</th>${COLS.map(c => `<th scope="col">${esc(c.label)}<span class="sub">${esc(c.sub)}</span></th>`).join("")}</tr></thead>` +
-  `<tbody>${allRanked.map(r => `<tr${me(r.p.key)}><th scope="row"><a href="#agent-${r.p.key}">${esc(r.p.name)}</a></th>${COLS.map((c, i) => { const v = c.f(r.p.key); return `<td${+v.toFixed(2) === tops[i] ? ' class="best"' : ""}>${formatScore(v)}<i class="mb" aria-hidden="true"><b style="width:${v}%"></b></i></td>`; }).join("")}</tr>`).join("")}</tbody>`;
-
-/* six-task table */
-const order = sixRanked.map(r => r.p);
-/* card titles stay on one line: shorter words, same size */
+renderBoard("six");
 const SHORT = { F02: "Disambiguate namesakes" };
 const short = c => SHORT[c.id] || c.name;
-document.getElementById("grid6").innerHTML =
-  `<thead><tr><th scope="col">Task</th>${order.map(p => `<th scope="col"${me(p.key)}>${esc(p.name)}</th>`).join("")}</tr></thead>` +
-  `<tbody>${SIX.map(id => { const c = byId.get(id); return `<tr><th scope="row"><span class="badge id">${esc(id)}</span>${esc(short(c))}${weight(id) > 1 ? ` <span class="badge">×${weight(id)}</span>` : ""}</th>${order.map(p => `<td${me(p.key)} title="${esc(p.name + ": " + c[p.key].status)}">${mark(c, p.key)}<span class="vh">${esc(c[p.key].status)}</span></td>`).join("")}</tr>`; }).join("")}</tbody>` +
-  `<tfoot><tr><th scope="row">Score</th>${order.map(p => `<td${me(p.key)}>${six(p.key).toFixed(2)}</td>`).join("")}</tr></tfoot>`;
-document.getElementById("did").innerHTML = SIX.map(id => {
-  const c = byId.get(id), s = c.addys, v = score(c, "addys");
-  return `<li class="card"><h3><span class="badge id">${esc(id)}</span>${esc(short(c))}</h3><p>${esc(s.note)}</p><small>${mark(c, "addys")}<span>${v} points, weight ${weight(id)}. ${esc(s.status)}.</span></small></li>`;
-}).join("");
-
-/* invitation stages */
-const reviewTimes = { C02: { muse: { v: preview[1], up: true } } };
-const stageOf = (id, k) => {
-  const o = byId.get(id)[k];
-  if (o.status === "Tester-reported pass") return o.status;
-  if (o.inviteStage) return o.inviteStage;
-  if (o.status === "Review card") return "In-product review card";
-  if (o.status === "Native preview") return k === "dots" ? "Native preview (self-reported)" : "Native preview";
-  return id === "C01" && k === "grok" ? "Profile and More button" : "Invitation entry point";
-};
-document.querySelector("#stage tbody").innerHTML = P.map(p => `<tr${me(p.key)}><th scope="row">${esc(p.name)}</th>${["C01", "C02"].map(id => {
-  const c = byId.get(id), t = (reviewTimes[id] || {})[p.key], reached = score(c, p.key) === 100;
-  const sub = t ? `Review screen ${sec(t.v, t.up)} s${t.note ? ` (${t.note})` : ""}` : reached ? "Review time not recorded" : "";
-  return `<td><span class="cell">${mark(c, p.key)}${esc(stageOf(id, p.key))}</span>${sub ? `<small>${esc(sub)}</small>` : ""}</td>`;
-}).join("")}</tr>`).join("");
-
-/* people search */
-const psCells = P.map(p => ["F01", "F02"].map(id => {
-  const task = byId.get(id);
-  const o = task[p.key];
-  const points = score(task, p.key);
-  if (id === "F01" && p.key === "instinct") return { points, txt: "Reused lookup" };
-  if (points < 100 || o.time == null) return { points, txt: "No matched time" };
-  return { points, txt: `${sec(o.time, p.key === "grok" || o.timeUpper)} s`, v: o.time };
-}));
-const maxT = Math.max(...psCells.flat().map(x => x.v || 0));
-document.querySelector("#ps tbody").innerHTML = P.map((p, i) => `<tr${me(p.key)}><th scope="row">${esc(p.name)}</th>${psCells[i].map(x => `<td><span class="pbar${x.v == null ? " na" : ""}"><i>${x.v != null ? `<b style="width:${(x.v / maxT * 100).toFixed(2)}%"></b>` : ""}</i><span>${esc(x.txt)}</span></span><small class="ps-score">${x.points} pts</small></td>`).join("")}</tr>`).join("");
-
 /* all tasks */
 const q = document.getElementById("q"), wf = document.getElementById("wf"), ag = document.getElementById("ag"), count = document.getElementById("count");
 const mxHead = document.querySelector("#mx thead"), mxBody = document.querySelector("#mx tbody"), mxPg = document.getElementById("mxpg");
@@ -193,7 +136,7 @@ mxPg.addEventListener("click", e => { const b = e.target.closest("button[data-pa
 function syncHash() {
   const id = location.hash.slice(1);
   const agentKey = id.replace(/^agent-/, "");
-  if (id.startsWith("agent-") && P.some(p => p.key === agentKey)) { renderAgent(agentKey); return; }
+  if (id.startsWith("agent-") && P.some(p => p.key === agentKey)) { renderAgent(agentKey); document.getElementById(id).scrollIntoView({block:"start"}); return; }
   const target = document.getElementById(id);
   if (target && target.tagName === "DETAILS") target.open = true;
   const cid = id.replace(/^case-/, "");
@@ -210,6 +153,7 @@ renderMatrix();
 const OUT = [["full", "Full result"], ["half", "Partial"], ["none", "Not done or unverified"], ["blocked", "Account blocked"]];
 const pick = document.getElementById("agpick"), agc = document.getElementById("agc");
 const agentOrder = [P[0], ...allRanked.map(r => r.p).filter(p => p.key !== "addys")];
+agc.replaceChildren();
 pick.innerHTML = agentOrder.map(p => `<button type="button" class="btn sm" id="agent-${p.key}" data-agent="${p.key}" aria-pressed="false">${esc(p.name)}</button>`).join("");
 function renderAgent(key) {
   const p = P.find(x => x.key === key);
@@ -236,6 +180,7 @@ agc.addEventListener("click", e => {
   document.getElementById("cases").scrollIntoView({ block: "start" });
 });
 renderAgent("addys");
+document.documentElement.classList.add("interactive");
 
 
 syncHash();
