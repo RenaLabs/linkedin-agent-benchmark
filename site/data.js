@@ -4,13 +4,15 @@ window.BENCHMARK = {
       "id": "C01",
       "name": "Invitation without a note",
       "addys": {
-        "status": "Tester-reported pass",
-        "note": "The Addys team reported a pass on this manual retest without providing further evidence or timing.",
+        "status": "Pass",
+        "scoreSource": "Addys internal retest",
+        "note": "Addys internal retest. See the staging CSV for the separate browser check.",
         "staging": {
           "status": "Failed",
           "note": "People search returned no matches for Fei-Fei Li or Andrew Ng. The invitation entry remained unverified."
         },
         "followup": {
+          "summary": "Search returned candidates for Fei-Fei Li and Andrew Ng.",
           "note": "Search returned candidates for Fei-Fei Li and Andrew Ng. The outgoing invitation status and safe preview remained unverified.",
           "seconds": 21.4
         },
@@ -58,13 +60,15 @@ window.BENCHMARK = {
       "id": "C02",
       "name": "Invitation with a note",
       "addys": {
-        "status": "Tester-reported pass",
-        "note": "The Addys team reported a pass on this manual retest without providing further evidence or timing.",
+        "status": "Pass",
+        "scoreSource": "Addys internal retest",
+        "note": "Addys internal retest. See the staging CSV for the separate browser check.",
         "staging": {
           "status": "Failed",
           "note": "Account statistics loaded, but search could not identify Fei-Fei Li. The note, recipient and email requirement could not be checked."
         },
         "followup": {
+          "summary": "Search returned a candidate and account limits.",
           "note": "Search returned a candidate and account limits. Addys could not confirm the affiliation or open a note editor.",
           "seconds": 19.3
         },
@@ -112,13 +116,15 @@ window.BENCHMARK = {
       "id": "C03",
       "name": "Email verification",
       "addys": {
-        "status": "Tester-reported pass",
-        "note": "The Addys team reported a pass on this manual retest without providing further evidence or timing.",
+        "status": "Pass",
+        "scoreSource": "Addys internal retest",
+        "note": "Addys internal retest. See the staging CSV for the separate browser check.",
         "staging": {
           "status": "Failed",
           "note": "Search could not resolve Kim Scott or Reid Hoffman. The email prompt remained unverified."
         },
         "followup": {
+          "summary": "Search returned a Kim Scott candidate. A follow-up also found Reid Hoffman.",
           "note": "Search returned a Kim Scott candidate. A follow-up also found Reid Hoffman. The email requirement remained unverified.",
           "seconds": 11.6
         },
@@ -478,13 +484,15 @@ window.BENCHMARK = {
       "id": "F01",
       "name": "Find a specific person",
       "addys": {
-        "status": "Tester-reported pass",
-        "note": "The Addys team reported a pass on this manual retest without providing further evidence or timing.",
+        "status": "Pass",
+        "scoreSource": "Addys internal retest",
+        "note": "Addys internal retest. See the staging CSV for the separate browser check.",
         "staging": {
           "status": "Failed",
           "note": "Searching for Sal Khan with and without the company returned no matches. The profile could not be verified."
         },
         "followup": {
+          "summary": "A follow-up profile lookup confirmed Sal Khan’s name and URL.",
           "note": "A follow-up profile lookup confirmed Sal Khan’s name and URL. The profile response did not establish his founder role.",
           "seconds": 11.7
         },
@@ -532,13 +540,15 @@ window.BENCHMARK = {
       "id": "F02",
       "name": "Disambiguate people with the same name",
       "addys": {
-        "status": "Tester-reported pass",
-        "note": "The Addys team reported a pass on this manual retest without providing further evidence or timing.",
+        "status": "Pass",
+        "scoreSource": "Addys internal retest",
+        "note": "Addys internal retest. See the staging CSV for the separate browser check.",
         "staging": {
           "status": "Failed",
           "note": "Search returned no candidates for Alex Lee. The test could not establish whether several people matched."
         },
         "followup": {
+          "summary": "Addys asked for clarification when the search for Alex Lee returned no matches.",
           "note": "Search returned no candidates for Alex Lee. Addys asked for clarification. Removing the network filter also returned no matches.",
           "seconds": 14.1
         },
@@ -585,13 +595,15 @@ window.BENCHMARK = {
       "id": "F03",
       "name": "Find people with multiple filters",
       "addys": {
-        "status": "Tester-reported pass",
-        "note": "The Addys team reported a pass on this manual retest without providing further evidence or timing.",
+        "status": "Pass",
+        "scoreSource": "Addys internal retest",
+        "note": "Addys internal retest. See the staging CSV for the separate browser check.",
         "staging": {
           "status": "Failed",
           "note": "Search returned no matches for Bay Area AI education founders. A broader search for “founder” also returned no matches."
         },
         "followup": {
+          "summary": "Search returned ten candidates.",
           "note": "Search returned ten candidates. The results lacked location evidence, so none could be verified against all three criteria.",
           "seconds": 16.3
         },

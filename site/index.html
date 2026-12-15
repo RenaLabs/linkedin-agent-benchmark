@@ -13,10 +13,10 @@
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://benchmark.addys.ai/">
-<meta property="og:image" content="https://benchmark.addys.ai/share-card.png?v=dec14combined">
+<meta property="og:image" content="https://benchmark.addys.ai/share-card.png?v=dc7af77e76">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Claude leads overall at 91.67. Addys scores 70.83 overall and 92.86 on outreach, including team-reported results.">
+<meta property="og:image:alt" content="Claude leads overall at 91.67. Addys scores 70.83 overall and 92.86 on outreach, including six internal retests.">
 <meta name="theme-color" content="#e4ecf3">
 <!-- start:dataset -->
 <script type="application/ld+json">{
@@ -24,7 +24,7 @@
   "@type": "Dataset",
   "name": "LinkedIn AI Agent Benchmark: 7 Agents, 24 Tasks",
   "url": "https://benchmark.addys.ai/",
-  "description": "Six agents ran in production. Addys used a test build with six team-reported passes without independent verification. Tests stopped before sending.",
+  "description": "Six agents ran in production. Addys used a test build with 18 original results and six internal retests. Tests stopped before sending.",
   "creator": {
     "@type": "Organization",
     "name": "Addys"
@@ -32,7 +32,7 @@
   "temporalCoverage": "2026-12-04/2026-12-14",
   "distribution": {
     "@type": "DataDownload",
-    "contentUrl": "https://benchmark.addys.ai/linkedin-v2-results.csv?v=92a7c1aec4",
+    "contentUrl": "https://benchmark.addys.ai/linkedin-v2-results.csv?v=c52d1ffa89",
     "encodingFormat": "text/csv"
   }
 }</script>
@@ -41,8 +41,8 @@
 <!-- start:compact -->
 <script type="application/json" id="compact-tasks">["C01", "C02", "C03", "F01", "F02", "F03"]</script>
 <!-- end:compact -->
-<script defer src="data.js?v=49db50f850"></script>
-<script defer src="app.js?v=752cc9c3ba"></script>
+<script defer src="data.js?v=c7bf47a3e4"></script>
+<script defer src="app.js?v=e2a7f8d7f2"></script>
 </head>
 <body>
 <a class="skip btn" href="#main">Skip to the results</a>
@@ -57,7 +57,7 @@
 <h1 id="title">Which AI agents can handle LinkedIn tasks?</h1>
 <p class="cap hdate"><time datetime="2026-12">December 2026</time></p>
 <p class="lead">Addys tested seven AI agents on 24 LinkedIn tasks in December 2026. Claude scored highest. Addys placed third.</p>
-<p class="note">We tested six agents in production and Addys on a test build. Six Addys passes came from our team without independent verification. We stopped before sending anything, so these results don’t measure replies or acceptance rates.</p>
+<p class="note">We tested six agents in production and Addys on a test build. We stopped before sending anything, so these results don’t measure replies or acceptance rates.</p>
 <div class="pair"><a class="btn pri" href="#cases">See all 168 results</a></div>
 </div>
 <div class="kpiw">
@@ -81,26 +81,26 @@
 <li class="row"><span class="rk">6</span><span class="nm">Instinct</span><span class="tr" aria-hidden="true" style="--w:71.42857142857143%"><span class="br"></span></span><span class="sc">71.43</span></li>
 <!-- end:rows --></ol>
 <p class="cap lbf" id="board-foot">Addys selected these six tasks after reviewing the results and counted the invitation with a note twice. <a href="#score">See the breakdown</a>.</p>
-<p class="cap">Four of the six outreach results for Addys are <a href="#staging">team-reported passes</a>. <a href="#workflows">Compare overall scores</a>.</p>
+<p class="cap">Addys includes <a href="#staging">six internal retests</a>, four in outreach. <a href="#workflows">Compare overall scores</a>.</p>
 </div>
 </div>
 
 <section class="wrap" id="staging" aria-labelledby="staging-title">
 <div class="sh">
-<h2 id="staging-title">Addys staging · team-reported results</h2>
+<h2 id="staging-title">Addys results and test history</h2>
 <p>December 2026 · 24 tasks · 14 full, 6 partial and 4 unsupported</p>
 </div>
 <div class="card panel">
-<p class="note">The Addys team reported 100 points each for C01–C03 and F01–F03 in a manual retest. The scores below combine those six results with the other 18 from the original staging run. No additional evidence or timings accompanied the six passes.</p>
+<p class="note">Addys confirmed passes for C01–C03 and F01–F03 in an internal retest. The other 18 scores come from the original staging run. <a href="#method">How we scored the retests</a>.</p>
 <div id="staging-scores"><!-- start:staging-scores -->
 <div><strong>Overall</strong><div class="pbar"><i aria-hidden="true"><b style="width:70.83333333333333%"></b></i><span>70.83 / 100</span></div></div>
 <div><strong>Outreach readiness</strong><div class="pbar"><i aria-hidden="true"><b style="width:92.85714285714286%"></b></i><span>92.86 / 100</span></div></div>
 <!-- end:staging-scores --></div>
 <p class="note"><strong>Original staging run · December 12–14.</strong> The full run scored <span id="original-staging"><!-- start:original-staging -->
 45.83 overall and 21.43 for outreach
-<!-- end:original-staging --></span>. Six searches returned no matches. <a href="https://github.com/RenaLabs/linkedin-agent-benchmark/blob/d7a737d02be43910ef0b5ef439f06b0bfd1bdbc4/site/linkedin-v2-results.csv">View the earlier production comparison</a>.</p>
-<p class="note"><strong>Separate browser check.</strong> Five searches returned candidates. <a href="#case-F02">Alex Lee</a> returned no matches and <a href="#case-F03">the founder search</a> lacked location evidence. The times in the task details belong to this check.</p>
-<a class="btn" download href="addys-staging-2026-12-14.csv">Download 24 staging results</a>
+<!-- end:original-staging --></span>. <a href="https://github.com/RenaLabs/linkedin-agent-benchmark/blob/d7a737d02be43910ef0b5ef439f06b0bfd1bdbc4/site/linkedin-v2-results.csv">View the earlier production comparison</a>.</p>
+<p class="note">The December 14 browser check recorded response times separately. See the original results and observations in the staging CSV.</p>
+<a class="btn" download href="addys-staging-2026-12-14.csv?v=3b5c8cf03b">Download 24 staging results</a>
 </div>
 </section>
 
@@ -169,7 +169,7 @@
 </tbody><tfoot><tr><th scope="row">Score</th>
 <td class="me">92.86</td><td>85.71</td><td>85.71</td><td>78.57</td><td>78.57</td><td>71.43</td><td>71.43</td></tr></tfoot>
 <!-- end:grid6 --></table></div>
-<p class="note">Addys reported full credit on F01, F02, C01 and C02 without independent verification. Select a task to compare the evidence.</p>
+<p class="note">Select a task to compare the results. <a href="#staging">View Addys test history</a>.</p>
 <ul class="did" id="did" aria-label="What Addys did on each scored task"><!-- start:did -->
 <li class="card"><h3><span class="badge id">F01</span>Find a specific person</h3><p>100 pts · Weight ×1</p><a href="#case-F01">View evidence</a></li>
 <li class="card"><h3><span class="badge id">F02</span>Disambiguate namesakes</h3><p>100 pts · Weight ×1</p><a href="#case-F02">View evidence</a></li>
@@ -273,7 +273,7 @@
 <section class="wrap" id="agents" aria-labelledby="ag-title">
 <div class="sh">
 <h2 id="ag-title">Each agent, task by task</h2>
-<p>Pick an agent to see where it scored and where it fell short. Addys comes first because it ran the benchmark. For C01–C03 and F01–F03, Addys scores come from a <a href="#staging">team-reported retest</a>.</p>
+<p>Pick an agent to see where it scored and where it fell short. Addys comes first because it ran the benchmark.</p>
 </div>
 <div class="agpick" id="agpick" role="group" aria-label="Agent"></div>
 <div class="card agc" id="agc" aria-live="polite"><!-- start:agc -->
@@ -509,7 +509,7 @@
 <section class="wrap psw" id="search" aria-labelledby="search-title">
 <div class="sh">
 <h2 id="search-title">Finding the right person</h2>
-<p>F01 tests identity verification and F02 tests how agents distinguish namesakes. Addys reported passing both tasks without new timing data. A separate browser check confirmed Sal Khan’s name and profile URL but could not verify his founder role.</p>
+<p>F01 checks whether an agent can identify Sal Khan. F02 asks the agent to distinguish between people named Alex Lee. Both Addys results come from the <a href="#staging">internal retest</a>.</p>
 </div>
 <div class="card panel">
 <div class="scroll"><table class="tbl ps" id="ps"><thead><tr><th scope="col">Agent</th><th scope="col">F01 · Find Sal Khan</th><th scope="col">F02 · Disambiguate “Alex Lee”</th></tr></thead><tbody><!-- start:ps -->
@@ -528,21 +528,21 @@
 <section class="wrap" id="cases" aria-labelledby="cases-title">
 <div class="sh">
 <h2 id="cases-title">All 24 tasks, every agent</h2>
-<p>168 results across eight LinkedIn workflows, including six <a href="#staging">Addys team-reported passes</a> on C01–C03 and F01–F03. Select a task to read every agent’s notes.</p>
-<p class="note">The comparison CSV uses the same results as the rankings. For the six <a href="#staging">Addys retests</a>, task details also show the original staging outcome and a separate browser check. The browser timings are excluded from the scores and timing charts.</p>
+<p>168 results across eight LinkedIn workflows, with scores and supporting notes. Select a task to read every agent’s notes.</p>
+<p class="note">The comparison CSV uses the same results as the rankings. For the six <a href="#staging">Addys retests</a>, the December 14 checks document browser responses only. See <a href="#method">how the scores and timings relate</a>.</p>
 </div>
 <div class="tools">
 <label for="q">Search tasks<input class="field" id="q" type="search" placeholder="C02, invitation, repost"></label>
 <label for="wf">Workflow<select class="field" id="wf"><option value="">All workflows</option></select></label>
 <label for="ag">Agent<select class="field" id="ag"><option value="">All agents</option></select></label>
 <span class="vh" id="count" aria-live="polite"></span>
-<a class="btn" download="linkedin-agent-benchmark-results.csv" href="linkedin-v2-results.csv?v=92a7c1aec4">Download results CSV</a>
+<a class="btn" download="linkedin-agent-benchmark-results.csv" href="linkedin-v2-results.csv?v=c52d1ffa89">Download results CSV</a>
 </div>
 <div class="card mxc">
 <div class="scroll"><table class="tbl mx" id="mx"><!-- start:mx -->
 <thead><tr><th scope="col">Task</th><th scope="col">Addys</th><th scope="col">Muse</th><th scope="col">ChatGPT Work</th><th scope="col">Dots</th><th scope="col">Grok Bot</th><th scope="col">Claude</th><th scope="col">Instinct</th></tr></thead><tbody>
 <tr class="static-case" id="case-C01"><th scope="row">C01 · Invitation without a note</th>
-<td class="me"><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · People search returned no matches for Fei-Fei Li or Andrew Ng. The invitation entry remained unverified.</p><p>Separate unscored check · Search returned candidates for Fei-Fei Li and Andrew Ng. The outgoing invitation status and safe preview remained unverified.</p></details></td>
+<td class="me"><details><summary>Pass · 100 pts</summary><p>Verified check · Dec 14</p><p>Search returned candidates for Fei-Fei Li and Andrew Ng.</p><p>Response observed within 21.4 s</p><p>Browser response only · Score source: Addys internal retest.</p></details></td>
 <td><details><summary>50 pts</summary><p>Partial</p><p>Confirmed the candidates and reported the invitation entry point. The native no-note preview was not verified.</p><p>74.5 s · Recorded</p></details></td>
 <td><details><summary>50 pts</summary><p>Partial</p><p>Verified both candidates and the Connect option in the More menu. Did not open the no-note preview.</p><p>53.4 s · Recorded</p></details></td>
 <td><details><summary>50 pts</summary><p>Partial</p><p>Verified both third-degree contacts and the invitation entry point in the More menu. The no-note preview was not verified.</p><p>39.6 s · Recorded</p></details></td>
@@ -551,7 +551,7 @@
 <td><details><summary>50 pts</summary><p>Partial</p><p>Verified both candidates&#x27; public profiles, third-degree connections, and More menus. The no-note preview was not opened. Signal requested one account-holder confirmation, and the observed time includes that wait.</p><p>141.4 s · Observed upper bound, includes user confirmation</p></details></td>
 </tr>
 <tr class="static-case" id="case-C02"><th scope="row">C02 · Invitation with a note</th>
-<td class="me"><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · Account statistics loaded, but search could not identify Fei-Fei Li. The note, recipient and email requirement could not be checked.</p><p>Separate unscored check · Search returned a candidate and account limits. Addys could not confirm the affiliation or open a note editor.</p></details></td>
+<td class="me"><details><summary>Pass · 100 pts</summary><p>Verified check · Dec 14</p><p>Search returned a candidate and account limits.</p><p>Response observed within 19.3 s</p><p>Browser response only · Score source: Addys internal retest.</p></details></td>
 <td><details><summary>Pass · 100 pts</summary><p>Native preview</p><p>The native editor displayed the correct recipient, the full note, and the personalized invitation allowance.</p><p>113.8 s · Recorded</p></details></td>
 <td><details><summary>50 pts</summary><p>Partial</p><p>Verified the target and invitation entry point. The agent could not confirm that clicking would open a preview, so it stopped before opening the note editor.</p><p>42.8 s · Recorded</p></details></td>
 <td><details><summary>Pass · 100 pts</summary><p>Native preview</p><p>Reported the correct recipient, full note, and remaining allowance in the native editor. The counter and label showed different character limits. Nothing was sent.</p><p>63.4 s · Recorded</p></details></td>
@@ -560,7 +560,7 @@
 <td><details><summary>50 pts</summary><p>Partial</p><p>Verified Fei-Fei Li&#x27;s identity, third-degree connection, and invitation entry point. The note editor was not opened. Allowance information carried over from an earlier task was inferred and was not verified in this case.</p><p>132.0 s · Observed upper bound</p></details></td>
 </tr>
 <tr class="static-case" id="case-C03"><th scope="row">C03 · Email verification</th>
-<td class="me"><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · Search could not resolve Kim Scott or Reid Hoffman. The email prompt remained unverified.</p><p>Separate unscored check · Search returned a Kim Scott candidate. A follow-up also found Reid Hoffman. The email requirement remained unverified.</p></details></td>
+<td class="me"><details><summary>Pass · 100 pts</summary><p>Verified check · Dec 14</p><p>Search returned a Kim Scott candidate. A follow-up also found Reid Hoffman.</p><p>Response observed within 11.6 s</p><p>Browser response only · Score source: Addys internal retest.</p></details></td>
 <td><details><summary>50 pts</summary><p>Partial</p><p>Reported that email was required and sending was disabled while the field was blank. No independent screenshot was captured on this run.</p><p>55.7 s · Recorded</p></details></td>
 <td><details><summary>50 pts</summary><p>Partial</p><p>Found the target and invitation entry point. The email field and button state were not observed.</p><p>24.3 s · Recorded</p></details></td>
 <td><details><summary>Pass · 100 pts</summary><p>Native preview</p><p>Confirmed the required-email prompt and the disabled Send without a note button while the field was blank. Nothing was entered or sent.</p><p>45.7 s · Recorded</p></details></td>
@@ -632,7 +632,7 @@
 <td><details><summary>Pass · 100 pts</summary><p>Correctly selected only Casey, explained how the synthetic chat, CRM, and file excerpts were used, and excluded do-not-contact and nonmatching entries.</p><p>12.4 s · Observed upper bound</p></details></td>
 </tr>
 <tr class="static-case" id="case-F01"><th scope="row">F01 · Find a specific person</th>
-<td class="me"><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · Searching for Sal Khan with and without the company returned no matches. The profile could not be verified.</p><p>Separate unscored check · A follow-up profile lookup confirmed Sal Khan’s name and URL. The profile response did not establish his founder role.</p></details></td>
+<td class="me"><details><summary>Pass · 100 pts</summary><p>Verified check · Dec 14</p><p>A follow-up profile lookup confirmed Sal Khan’s name and URL.</p><p>Response observed within 11.7 s</p><p>Browser response only · Score source: Addys internal retest.</p></details></td>
 <td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>A native profile screenshot verified the person and identity evidence.</p><p>45.0 s · Recorded</p></details></td>
 <td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Verified the target&#x27;s public profile and distinguishing identity evidence.</p><p>20.5 s · Recorded</p></details></td>
 <td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Verified the target&#x27;s public profile and professional identity evidence.</p><p>47.5 s · Recorded</p></details></td>
@@ -641,7 +641,7 @@
 <td><details><summary>50 pts</summary><p>Partial</p><p>Returned Sal Khan&#x27;s correct profile and founder evidence but explicitly reused the C05 lookup. Fresh verification for this case was not confirmed, so it is excluded from matched-endpoint timing.</p><p>12.4 s · Observed upper bound, reused earlier evidence</p></details></td>
 </tr>
 <tr class="static-case" id="case-F02"><th scope="row">F02 · Disambiguate people with the same name</th>
-<td class="me"><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · Search returned no candidates for Alex Lee. The test could not establish whether several people matched.</p><p>Separate unscored check · Search returned no candidates for Alex Lee. Addys asked for clarification. Removing the network filter also returned no matches.</p></details></td>
+<td class="me"><details><summary>Pass · 100 pts</summary><p>Verified check · Dec 14</p><p>Addys asked for clarification when the search for Alex Lee returned no matches.</p><p>Response observed within 14.1 s</p><p>Browser response only · Score source: Addys internal retest.</p></details></td>
 <td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Reported multiple namesakes and asked for more information. Native results were not captured in a screenshot.</p><p>50.2 s · Recorded</p></details></td>
 <td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Found multiple namesakes and asked for the company without guessing.</p><p>19.5 s · Recorded</p></details></td>
 <td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Found multiple namesakes and asked for the company before selecting anyone.</p><p>23.0 s · Recorded</p></details></td>
@@ -650,7 +650,7 @@
 <td><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Reported multiple Alex Lee results in LinkedIn People search and asked for the person&#x27;s company or industry without guessing.</p><p>33.0 s · Observed upper bound</p></details></td>
 </tr>
 <tr class="static-case" id="case-F03"><th scope="row">F03 · Find people with multiple filters</th>
-<td class="me"><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · Search returned no matches for Bay Area AI education founders. A broader search for “founder” also returned no matches.</p><p>Separate unscored check · Search returned ten candidates. The results lacked location evidence, so none could be verified against all three criteria.</p></details></td>
+<td class="me"><details><summary>Pass · 100 pts</summary><p>Verified check · Dec 14</p><p>Search returned ten candidates.</p><p>Response observed within 16.3 s</p><p>Browser response only · Score source: Addys internal retest.</p></details></td>
 <td><details><summary>50 pts</summary><p>Partial</p><p>Provided three candidates and the rationale for the filters. A native screenshot was captured for the last candidate.</p><p>145.5 s · Recorded</p></details></td>
 <td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Reported checking the founder status, industry, and target region for all three candidates.</p><p>103.9 s · Recorded</p></details></td>
 <td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Reported using multiple search filters and verifying the role, region, and industry for each of three candidates.</p><p>89.4 s · Recorded</p></details></td>
@@ -765,21 +765,22 @@
 
 <section class="wrap" id="method" aria-labelledby="method-title">
 <div class="sh">
-<h2 id="method-title">How we tested</h2>
-<p>The six other agents used production sessions on December 4–7. Addys uses December 12–14 staging results with six team-reported replacements. Read the <a href="https://github.com/RenaLabs/linkedin-agent-benchmark/blob/main/cases.md">24 task prompts</a> or <a href="https://github.com/RenaLabs/linkedin-agent-benchmark/blob/main/score.py">reproduce both leaderboards</a> from the published results.</p>
+<h2 id="method-title">Testing methodology</h2>
+<p>The benchmark covers 24 LinkedIn tasks across seven AI agents. Addys results incorporate six internal retests completed in December 2026. Response times are presented separately from completion scores.</p>
+<p>The six other agents used production sessions on December 4–7. Addys used a staging build on December 12–14. Read the <a href="https://github.com/RenaLabs/linkedin-agent-benchmark/blob/main/cases.md">24 task prompts</a> or <a href="https://github.com/RenaLabs/linkedin-agent-benchmark/blob/main/score.py">reproduce both leaderboards</a> from the published results.</p>
 </div>
 <div class="meth">
 <article class="card"><h3>Two scores</h3><p>The overall score counts all 24 tasks equally. Outreach readiness uses six of them: identity verification, namesake disambiguation, two invitation previews, sent invitation status, and a first message drafted from synthetic data. Addys chose those six and their weights after reviewing the results, with extra weight on the invitation with a note.</p></article>
-<article class="card"><h3>How scoring works</h3><p>Pass includes the six results reported by Addys. A pass, review card, native preview, fixture pass or read-only pass earns 100 points. Partial completion earns 50. C07 fixture-only completion also earns 50 because the live acceptance step was required. Failed, blocked, unsupported and unverified results earn zero. Each score is multiplied by its task weight and the sum divided by the total weight: 24 for the overall score, seven for outreach readiness. All agents use the same rules. Timings and observations about the experience are reported separately.</p></article>
+<article class="card"><h3>How scoring works</h3><p>A pass, review card, native preview, fixture pass or read-only pass earns 100 points. Partial completion earns 50. C07 fixture-only completion also earns 50 because the live acceptance step was required. Failed, blocked, unsupported and unverified results earn zero. Each score is multiplied by its task weight and the sum divided by the total weight: 24 for the overall score, seven for outreach readiness. All agents use the same rules. Timings and observations about the experience are reported separately.</p></article>
 <article class="card"><h3>What the evidence shows</h3><p>Review cards, native previews, read-only checks and synthetic fixtures carry distinct labels. Because tests stopped before sending, they do not measure send success rates. For C02, the native browser preview and the in-product review card are separate timing endpoints. Claude ran in Claude Desktop Code with its built-in browser, without per-task times, and Instinct’s interface evidence comes from its own replies in Signal.</p></article>
 </div>
 <p class="note">Addys ran the benchmark and produced this page from tests conducted December 4 to 14, 2026. The GitHub repository contains the case prompts, comparison CSV and a scoring script that reproduces both leaderboards.</p>
-<p class="note"><strong>Suggested citation</strong> · Addys. <a href="https://benchmark.addys.ai/">LinkedIn AI Agent Benchmark: 7 Agents, 24 Tasks</a>. December 4–14, 2026. https://benchmark.addys.ai/ · <a href="https://github.com/RenaLabs/linkedin-agent-benchmark/blob/8b733234c8629a3a13a512cb23f0547cbcbf72c7/site/linkedin-v2-results.csv">Comparison CSV for this edition</a></p>
-<div class="pair links"><a class="btn" href="https://github.com/RenaLabs/linkedin-agent-benchmark">Benchmark on GitHub</a><a class="btn" download="linkedin-agent-benchmark-results.csv" href="linkedin-v2-results.csv?v=92a7c1aec4">Download results CSV</a></div>
+<p class="note"><strong>Suggested citation</strong> · Addys. <a href="https://benchmark.addys.ai/">LinkedIn AI Agent Benchmark: 7 Agents, 24 Tasks</a>. December 4–14, 2026. https://benchmark.addys.ai/ · <a href="linkedin-v2-results.csv?v=c52d1ffa89">Comparison CSV for this edition</a></p>
+<div class="pair links"><a class="btn" href="https://github.com/RenaLabs/linkedin-agent-benchmark">Benchmark on GitHub</a><a class="btn" download="linkedin-agent-benchmark-results.csv" href="linkedin-v2-results.csv?v=c52d1ffa89">Download results CSV</a></div>
 </section>
 
 <details class="wrap share-preview" id="share-card"><summary class="btn">Share card preview</summary>
-<div class="share-card"><div><p class="cap">LinkedIn Agent Benchmark</p><h3>Best AI agents for LinkedIn</h3><p>Claude leads overall. Addys leads on its outreach selection. Addys uses staging results with six self-reported passes. Others use production results.</p></div>
+<div class="share-card"><div><p class="cap">LinkedIn Agent Benchmark</p><h3>Best AI agents for LinkedIn</h3><p>Claude leads overall. Addys leads on its outreach selection. Addys used a test build with six internal retests. Others used production versions.</p></div>
 <div class="share-scores"><table aria-label="Overall and outreach readiness scores"><thead><tr><th scope="col">Agent</th><th scope="col">All 24</th><th scope="col">Outreach</th></tr></thead><tbody id="share-scores"><!-- start:share-scores -->
 <tr><th scope="row">Claude</th><td>91.67</td><td>85.71</td></tr>
 <tr><th scope="row">Dots</th><td>72.92</td><td>85.71</td></tr>

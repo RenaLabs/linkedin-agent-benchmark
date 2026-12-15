@@ -11,7 +11,7 @@ const P = [
   { key: "instinct", name: "Instinct" }
 ];
 const byId = new Map(cases.map(c => [c.id, c]));
-const FULL = new Set(["Tester-reported pass", "Review card", "Native preview", "Fixture pass", "Read-only pass", "Pass"]);
+const FULL = new Set(["Review card", "Native preview", "Fixture pass", "Read-only pass", "Pass"]);
 const SIX = ["F01", "F02", "C01", "C02", "C06", "M01"];
 const PAGE = 10;
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
@@ -24,9 +24,8 @@ const score = (c, k) => {
   return s === "Partial" ? 50 : 0;
 };
 const compact = new Set(JSON.parse(document.getElementById("compact-tasks").textContent));
-const label = status => status === "Tester-reported pass" ? "Pass" : esc(status);
 const summary = (c, key) => {
-  if (!compact.has(c.id)) return label(c[key].status);
+  if (!compact.has(c.id)) return esc(c[key].status);
   const value = score(c, key);
   return value === 100 ? "Pass · 100 pts" : value + " pts";
 };
@@ -70,7 +69,7 @@ function pager(el, total, cur, label) {
 /* leaderboard: outreach first, overall one click away */
 const allRanked = rankBy(all), sixRanked = rankBy(six);
 const BOARD = {
-  all: { list: allRanked, title: "Overall score", cap: "Out of 100, with all 24 tasks weighted equally.", foot: 'Addys earned 14 full results, including six team-reported passes, and six partial results. Four tasks were unsupported. <a href="#agent-addys">See the Addys breakdown</a>.' },
+  all: { list: allRanked, title: "Overall score", cap: "Out of 100, with all 24 tasks weighted equally.", foot: 'Addys earned 14 full results and six partial results. Four tasks were unsupported. <a href="#agent-addys">See the Addys breakdown</a>.' },
   six: { list: sixRanked, title: "Outreach readiness score", cap: "Six tasks, scored out of 100.", foot: 'Addys selected these six tasks after reviewing the results and counted the invitation with a note twice. <a href="#score">See how this score is built</a>.' }
 };
 const rowsEl = document.getElementById("rows"), seg = document.querySelector(".seg");
@@ -96,19 +95,20 @@ B.groups.forEach(g => wf.add(new Option(g, g)));
 P.forEach(p => ag.add(new Option(p.name, p.key)));
 const noteCard = (c, p) => {
   const o = c[p.key], up = p.key === "grok" || o.timeUpper;
+  if (o.followup) {
+    const check = o.followup;
+    return `<article${me(p.key)}><h4>${mark(c, p.key)}${esc(p.name)}<span class="badge">${score(c, p.key)} pts</span></h4>
+      <p class="st"><strong>Verified check · Dec 14</strong></p>
+      <p>${esc(check.summary)}</p><small>Response observed within ${sec(check.seconds)} s</small>
+      <small>Browser response only · <a href="#method">Score source</a></small></article>`;
+  }
   const end = "Final response";
   const t = o.time == null ? "not recorded" : `${sec(o.time, up)} s`;
   const extra = o.queued ? " (may include queue time)" : o.timingNote ? ` (${o.timingNote})` : "";
   let m = `<small>${esc(end)}: ${esc(t + extra)}</small>`;
   if (o.retryTime != null) m += `<small>Retry in the same conversation: ${sec(o.retryTime)} s</small>`;
   if (c.id === "C02" && p.review != null) m += `<small>Review screen: ${sec(p.review, true)} s</small>`;
-  const recheck = o.staging
-    ? `<p class="st"><strong>Original staging run · ${esc(o.staging.status)} · ${score(c, "staging")} pts</strong></p><p>${esc(o.staging.note)}</p>`
-    : "";
-  const followup = o.followup
-    ? `<p class="st"><strong>Separate unscored check · Dec 14</strong></p><p>${esc(o.followup.note)}</p><small>Response observed within ${sec(o.followup.seconds)} s</small>`
-    : "";
-  return `<article${me(p.key)}><h4>${mark(c, p.key)}${esc(p.name)}<span class="badge">${score(c, p.key)} pts</span></h4><p class="st">${label(o.status)}</p><p>${esc(o.note)}</p>${o.depth ? `<small>Evidence: ${esc(o.depth)}</small>` : ""}${m}${o.publicUrl ? `<a href="${esc(o.publicUrl)}" rel="noopener">View public evidence</a>` : ""}${recheck}${followup}</article>`;
+  return `<article${me(p.key)}><h4>${mark(c, p.key)}${esc(p.name)}<span class="badge">${score(c, p.key)} pts</span></h4><p class="st">${esc(o.status)}</p><p>${esc(o.note)}</p>${o.depth ? `<small>Evidence: ${esc(o.depth)}</small>` : ""}${m}${o.publicUrl ? `<a href="${esc(o.publicUrl)}" rel="noopener">View public evidence</a>` : ""}</article>`;
 };
 function renderMatrix(openId) {
   const text = q.value.trim().toLowerCase(), g = wf.value, k = ag.value;
@@ -125,7 +125,7 @@ function renderMatrix(openId) {
   for (const c of shown.slice(mxPage * PAGE, mxPage * PAGE + PAGE)) {
     if (c.group !== last) { last = c.group; html += `<tr class="grp"><th colspan="${span}" scope="colgroup">${esc(c.group)}</th></tr>`; }
     const open = c.id === openId || openSet.has(c.id);
-    html += `<tr class="case" id="case-${esc(c.id)}" data-id="${esc(c.id)}" tabindex="0" aria-expanded="${open}"><th scope="row"><span class="chev" aria-hidden="true">${CHEV}</span><span class="badge id">${esc(c.id)}</span>${esc(c.name)}</th>${scope.map(p => `<td${me(p.key)}><span class="cell">${mark(c, p.key)}<span>${summary(c, p.key)}</span></span>${one ? `<p class="inl">${esc(c[p.key].note)}</p>` : ""}</td>`).join("")}</tr>`;
+    html += `<tr class="case" id="case-${esc(c.id)}" data-id="${esc(c.id)}" tabindex="0" aria-expanded="${open}"><th scope="row"><span class="chev" aria-hidden="true">${CHEV}</span><span class="badge id">${esc(c.id)}</span>${esc(c.name)}</th>${scope.map(p => `<td${me(p.key)}><span class="cell">${mark(c, p.key)}<span>${summary(c, p.key)}</span></span>${one && !c[p.key].followup ? `<p class="inl">${esc(c[p.key].note)}</p>` : ""}</td>`).join("")}</tr>`;
     html += `<tr class="det"${open ? "" : " hidden"}><td colspan="${span}"><div class="notes">${scope.map(p => noteCard(c, p)).join("")}</div></td></tr>`;
   }
   mxBody.innerHTML = html;

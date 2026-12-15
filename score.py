@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 WEIGHTS = {"F01": 1, "F02": 1, "C01": 1, "C02": 2, "C06": 1, "M01": 1}
-FULL_CREDIT = {"Tester-reported pass", "Pass", "Read-only pass", "Fixture pass", "Review card", "Native preview"}
+FULL_CREDIT = {"Pass", "Read-only pass", "Fixture pass", "Review card", "Native preview"}
 ZERO_CREDIT = {"Account blocked", "Unverified", "Unsupported", "Failed", "Blocked"}
 RESULTS = Path(__file__).parent / "site" / "linkedin-v2-results.csv"
 

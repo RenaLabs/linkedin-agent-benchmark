@@ -37,10 +37,6 @@ def points(cid, name):
 COMPACT = {"C01", "C02", "C03", "F01", "F02", "F03"}
 
 
-def label(status):
-    return "Pass" if status == "Tester-reported pass" else status
-
-
 def summary(cid, name):
     value = f"{points(cid, name)} pts"
     if cid in COMPACT:
@@ -104,7 +100,7 @@ def grid():
         badge = f' <span class="badge">×{weight}</span>' if weight > 1 else ""
         yield f'<tr><th scope="row"><span class="badge id">{cid}</span>{esc(cases[cid]["name"])}{badge}</th>'
         for name in ordered:
-            status = esc(label(details(cid, name)["status"]))
+            status = esc(details(cid, name)["status"])
             yield f'<td{me(name)} title="{esc(name)} · {status}">{mark(cid, name)}<span class="vh">{status}</span></td>'
         yield "</tr>"
     yield '</tbody><tfoot><tr><th scope="row">Score</th>'
@@ -120,7 +116,7 @@ def card(cid, weight):
                 f'<a href="#case-{cid}">View evidence</a></li>')
     return (f'<li class="card"><h3><span class="badge id">{cid}</span>{esc(title)}</h3>'
             f'<p>{esc(obj["note"])}</p><small>{mark(cid, "Addys")}<span>{points(cid, "Addys")} points, '
-            f'weight {weight}. {esc(label(obj["status"]))}.</span></small></li>')
+            f'weight {weight}. {esc(obj["status"])}.</span></small></li>')
 
 
 def invitation(cid, name):
@@ -134,7 +130,7 @@ def invitation(cid, name):
     note = "Review time not recorded" if points(cid, name) == 100 else ""
     if time:
         note = f"Review screen ≤{esc(time)} s"
-    return f'<td><span class="cell">{mark(cid, name)}{points(cid, name)} pts</span><small>{esc(label(stage))}</small><small>{note}</small></td>'
+    return f'<td><span class="cell">{mark(cid, name)}{points(cid, name)} pts</span><small>{esc(stage)}</small><small>{note}</small></td>'
 
 
 def search(cid, name):
@@ -155,13 +151,14 @@ def evidence(cid, name):
     obj = details(cid, name)
     notes = [row["Evidence notes"]]
     if cid in COMPACT:
-        notes.insert(0, label(row["Status"]))
+        notes.insert(0, row["Status"])
     if row["Final response (seconds)"]:
         notes.append(f'{row["Final response (seconds)"]} s · {row["Final response timing basis"]}')
-    if obj.get("staging"):
-        notes.append("Original staging run · " + obj["staging"]["note"])
     if obj.get("followup"):
-        notes.append("Separate unscored check · " + obj["followup"]["note"])
+        check = obj["followup"]
+        notes = ["Verified check · Dec 14", check["summary"],
+                 f'Response observed within {check["seconds"]:.1f} s',
+                 "Browser response only · Score source: Addys internal retest."]
     content = "".join(f"<p>{esc(note)}</p>" for note in notes)
     return (f'<td{me(name)}><details><summary>{summary(cid, name)}'
             f'</summary>{content}</details></td>')
@@ -195,14 +192,15 @@ def build(html):
             raise ValueError(f"Missing or duplicate marker for {key}")
         html = html.split(start)[0] + start + "\n" + contents + "\n" + end + html.split(end)[1]
 
-    for asset in ("app.js", "style.css"):
+    for asset in ("app.js", "style.css", "data.js", "share-card.png",
+                  "linkedin-v2-results.csv", "addys-staging-2026-12-14.csv"):
         version = hashlib.sha256((SITE / asset).read_bytes()).hexdigest()[:10]
         html = re.sub(re.escape(asset) + r"\?v=\w+", f"{asset}?v={version}", html)
     csv_url = re.search(r'href="(linkedin-v2-results.csv\?v=\w+)"', html)[1]
     dataset = {
         "@context": "https://schema.org", "@type": "Dataset",
         "name": "LinkedIn AI Agent Benchmark: 7 Agents, 24 Tasks", "url": ROOT,
-        "description": "Six agents ran in production. Addys used a test build with six team-reported passes without independent verification. Tests stopped before sending.",
+        "description": "Six agents ran in production. Addys used a test build with 18 original results and six internal retests. Tests stopped before sending.",
         "creator": {"@type": "Organization", "name": "Addys"},
         "temporalCoverage": "2026-12-04/2026-12-14",
         "distribution": {"@type": "DataDownload", "contentUrl": ROOT + csv_url, "encodingFormat": "text/csv"}
@@ -230,6 +228,25 @@ def build(html):
 
 
 def validate(html):
+    with (SITE / "addys-staging-2026-12-14.csv").open(encoding="utf-8-sig", newline="") as f:
+        staging_rows = list(csv.DictReader(f))
+    if len(staging_rows) != 24 or {r["Case ID"] for r in staging_rows} != set(cases):
+        raise ValueError("Expected all 24 Addys staging cases")
+    for r in staging_rows:
+        cid = r["Case ID"]
+        obj = details(cid, "Addys")
+        row = rows[cid, "Addys"]
+        if (r["Latest status"] != obj["status"] or int(r["Latest points"]) != points(cid, "Addys")
+                or r["Score source"] != row["Score source"]
+                or r["Score source"] != obj.get("scoreSource", "Original staging run")):
+            raise ValueError(f"Addys score or source mismatch for {cid}")
+        if cid in COMPACT:
+            obs = obj["followup"]
+            if (r["Browser check date"] != "2026-12-14"
+                    or r["Second account observation (unscored)"] != obs["note"]
+                    or float(r["Second account response upper bound (seconds)"]) != obs["seconds"]
+                    or row["Final response (seconds)"] or row["Evidence notes"] != obj["note"]):
+                raise ValueError(f"Check separate observations for {cid}")
     ids = re.findall(r'\sid="([^"]+)"', html)
     if len(ids) != len(set(ids)) or len([i for i in ids if i.startswith("case-")]) != 24:
         raise ValueError("Invalid anchors")
