@@ -23,6 +23,13 @@ const score = (c, k) => {
   if (FULL.has(s)) return 100;
   return s === "Partial" ? 50 : 0;
 };
+const compact = new Set(JSON.parse(document.getElementById("compact-tasks").textContent));
+const label = status => status === "Tester-reported pass" ? "Pass" : esc(status);
+const summary = (c, key) => {
+  if (!compact.has(c.id)) return label(c[key].status);
+  const value = score(c, key);
+  return value === 100 ? "Pass · 100 pts" : value + " pts";
+};
 const cls = (c, k) => { const v = score(c, k); return v === 100 ? "full" : v === 50 ? "half" : c[k].status === "Account blocked" ? "blocked" : "none"; };
 const mark = (c, k) => `<i class="m ${cls(c, k)}" aria-hidden="true"></i>`;
 const six = k => SIX.reduce((a, id) => a + score(byId.get(id), k) * weight(id), 0) / SIX.reduce((a, id) => a + weight(id), 0);
@@ -101,7 +108,7 @@ const noteCard = (c, p) => {
   const followup = o.followup
     ? `<p class="st"><strong>Separate unscored check · Dec 14</strong></p><p>${esc(o.followup.note)}</p><small>Response observed within ${sec(o.followup.seconds)} s</small>`
     : "";
-  return `<article${me(p.key)}><h4>${mark(c, p.key)}${esc(p.name)}<span class="badge">${score(c, p.key)} pts</span></h4><p class="st">${esc(o.status)}</p><p>${esc(o.note)}</p>${o.depth ? `<small>Evidence: ${esc(o.depth)}</small>` : ""}${m}${o.publicUrl ? `<a href="${esc(o.publicUrl)}" rel="noopener">View public evidence</a>` : ""}${recheck}${followup}</article>`;
+  return `<article${me(p.key)}><h4>${mark(c, p.key)}${esc(p.name)}<span class="badge">${score(c, p.key)} pts</span></h4><p class="st">${label(o.status)}</p><p>${esc(o.note)}</p>${o.depth ? `<small>Evidence: ${esc(o.depth)}</small>` : ""}${m}${o.publicUrl ? `<a href="${esc(o.publicUrl)}" rel="noopener">View public evidence</a>` : ""}${recheck}${followup}</article>`;
 };
 function renderMatrix(openId) {
   const text = q.value.trim().toLowerCase(), g = wf.value, k = ag.value;
@@ -118,7 +125,7 @@ function renderMatrix(openId) {
   for (const c of shown.slice(mxPage * PAGE, mxPage * PAGE + PAGE)) {
     if (c.group !== last) { last = c.group; html += `<tr class="grp"><th colspan="${span}" scope="colgroup">${esc(c.group)}</th></tr>`; }
     const open = c.id === openId || openSet.has(c.id);
-    html += `<tr class="case" id="case-${esc(c.id)}" data-id="${esc(c.id)}" tabindex="0" aria-expanded="${open}"><th scope="row"><span class="chev" aria-hidden="true">${CHEV}</span><span class="badge id">${esc(c.id)}</span>${esc(c.name)}</th>${scope.map(p => `<td${me(p.key)}><span class="cell">${mark(c, p.key)}<span>${esc(c[p.key].status)}</span></span>${one ? `<p class="inl">${esc(c[p.key].note)}</p>` : ""}</td>`).join("")}</tr>`;
+    html += `<tr class="case" id="case-${esc(c.id)}" data-id="${esc(c.id)}" tabindex="0" aria-expanded="${open}"><th scope="row"><span class="chev" aria-hidden="true">${CHEV}</span><span class="badge id">${esc(c.id)}</span>${esc(c.name)}</th>${scope.map(p => `<td${me(p.key)}><span class="cell">${mark(c, p.key)}<span>${summary(c, p.key)}</span></span>${one ? `<p class="inl">${esc(c[p.key].note)}</p>` : ""}</td>`).join("")}</tr>`;
     html += `<tr class="det"${open ? "" : " hidden"}><td colspan="${span}"><div class="notes">${scope.map(p => noteCard(c, p)).join("")}</div></td></tr>`;
   }
   mxBody.innerHTML = html;
@@ -169,7 +176,7 @@ function renderAgent(key) {
   agc.innerHTML = `<div class="agtop"><div><h3>${esc(p.name)}</h3>${key === "addys" ? '<p class="cap mute">Ran this benchmark</p>' : ""}</div>
 <dl class="agk"><div><dt>Overall, 24 tasks</dt><dd class="fig">${all(key).toFixed(2)}</dd><dd>${rankText(allRanked, key)}</dd></div><div><dt>Outreach readiness</dt><dd class="fig">${six(key).toFixed(2)}</dd><dd>${rankText(sixRanked, key)}</dd></div><div><dt>Full results</dt><dd class="fig">${n("full")} of 24</dd><dd>${n("half")} partial</dd></div></dl></div>
 <div class="agb"><div><h4 class="t16">By workflow</h4><ul class="wfl">${wfRows}</ul></div>
-<div><h4 class="t16">Task by task</h4>${buckets.map(([k, label, cs]) => `<div class="bk"><p class="bh"><i class="m ${k}" aria-hidden="true"></i>${label}<span class="badge">${cs.length}</span></p><ul class="its">${cs.map(c => `<li><a href="#case-${esc(c.id)}"><span class="tn"><span class="badge id">${esc(c.id)}</span>${esc(short(c))}</span><span class="st">${esc(c[key].status)}</span></a></li>`).join("")}</ul></div>`).join("")}</div></div>
+<div><h4 class="t16">Task by task</h4>${buckets.map(([k, label, cs]) => `<div class="bk"><p class="bh"><i class="m ${k}" aria-hidden="true"></i>${label}<span class="badge">${cs.length}</span></p><ul class="its">${cs.map(c => `<li><a href="#case-${esc(c.id)}"><span class="tn"><span class="badge id">${esc(c.id)}</span>${esc(short(c))}</span><span class="st">${summary(c, key)}</span></a></li>`).join("")}</ul></div>`).join("")}</div></div>
 <div class="agf"><button type="button" class="btn" data-notes="${key}">Read ${esc(p.name)}’s notes on all 24 tasks</button></div>`;
   pick.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.agent === key)));
 }

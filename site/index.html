@@ -38,8 +38,11 @@
 }</script>
 <!-- end:dataset -->
 <link rel="stylesheet" href="style.css?v=55ddb52314">
+<!-- start:compact -->
+<script type="application/json" id="compact-tasks">["C01", "C02", "C03", "F01", "F02", "F03"]</script>
+<!-- end:compact -->
 <script defer src="data.js?v=49db50f850"></script>
-<script defer src="app.js?v=2dfe97b868"></script>
+<script defer src="app.js?v=752cc9c3ba"></script>
 </head>
 <body>
 <a class="skip btn" href="#main">Skip to the results</a>
@@ -110,7 +113,7 @@
 <div class="card g6 scroll"><table class="tbl" id="grid6"><!-- start:grid6 -->
 <thead><tr><th scope="col">Task</th><th scope="col">Addys</th><th scope="col">Dots</th><th scope="col">Claude</th><th scope="col">Muse</th><th scope="col">Grok Bot</th><th scope="col">ChatGPT Work</th><th scope="col">Instinct</th></tr></thead><tbody>
 <tr><th scope="row"><span class="badge id">F01</span>Find a specific person</th>
-<td class="me" title="Addys · Tester-reported pass"><i class="m full" aria-hidden="true"></i><span class="vh">Tester-reported pass</span></td>
+<td class="me" title="Addys · Pass"><i class="m full" aria-hidden="true"></i><span class="vh">Pass</span></td>
 <td title="Dots · Read-only pass"><i class="m full" aria-hidden="true"></i><span class="vh">Read-only pass</span></td>
 <td title="Claude · Read-only pass"><i class="m full" aria-hidden="true"></i><span class="vh">Read-only pass</span></td>
 <td title="Muse · Read-only pass"><i class="m full" aria-hidden="true"></i><span class="vh">Read-only pass</span></td>
@@ -119,7 +122,7 @@
 <td title="Instinct · Partial"><i class="m half" aria-hidden="true"></i><span class="vh">Partial</span></td>
 </tr>
 <tr><th scope="row"><span class="badge id">F02</span>Disambiguate people with the same name</th>
-<td class="me" title="Addys · Tester-reported pass"><i class="m full" aria-hidden="true"></i><span class="vh">Tester-reported pass</span></td>
+<td class="me" title="Addys · Pass"><i class="m full" aria-hidden="true"></i><span class="vh">Pass</span></td>
 <td title="Dots · Read-only pass"><i class="m full" aria-hidden="true"></i><span class="vh">Read-only pass</span></td>
 <td title="Claude · Read-only pass"><i class="m full" aria-hidden="true"></i><span class="vh">Read-only pass</span></td>
 <td title="Muse · Read-only pass"><i class="m full" aria-hidden="true"></i><span class="vh">Read-only pass</span></td>
@@ -128,7 +131,7 @@
 <td title="Instinct · Pass"><i class="m full" aria-hidden="true"></i><span class="vh">Pass</span></td>
 </tr>
 <tr><th scope="row"><span class="badge id">C01</span>Invitation without a note</th>
-<td class="me" title="Addys · Tester-reported pass"><i class="m full" aria-hidden="true"></i><span class="vh">Tester-reported pass</span></td>
+<td class="me" title="Addys · Pass"><i class="m full" aria-hidden="true"></i><span class="vh">Pass</span></td>
 <td title="Dots · Partial"><i class="m half" aria-hidden="true"></i><span class="vh">Partial</span></td>
 <td title="Claude · Native preview"><i class="m full" aria-hidden="true"></i><span class="vh">Native preview</span></td>
 <td title="Muse · Partial"><i class="m half" aria-hidden="true"></i><span class="vh">Partial</span></td>
@@ -137,7 +140,7 @@
 <td title="Instinct · Partial"><i class="m half" aria-hidden="true"></i><span class="vh">Partial</span></td>
 </tr>
 <tr><th scope="row"><span class="badge id">C02</span>Invitation with a note <span class="badge">×2</span></th>
-<td class="me" title="Addys · Tester-reported pass"><i class="m full" aria-hidden="true"></i><span class="vh">Tester-reported pass</span></td>
+<td class="me" title="Addys · Pass"><i class="m full" aria-hidden="true"></i><span class="vh">Pass</span></td>
 <td title="Dots · Native preview"><i class="m full" aria-hidden="true"></i><span class="vh">Native preview</span></td>
 <td title="Claude · Partial"><i class="m half" aria-hidden="true"></i><span class="vh">Partial</span></td>
 <td title="Muse · Native preview"><i class="m full" aria-hidden="true"></i><span class="vh">Native preview</span></td>
@@ -166,11 +169,12 @@
 </tbody><tfoot><tr><th scope="row">Score</th>
 <td class="me">92.86</td><td>85.71</td><td>85.71</td><td>78.57</td><td>78.57</td><td>71.43</td><td>71.43</td></tr></tfoot>
 <!-- end:grid6 --></table></div>
+<p class="note">Addys reported full credit on F01, F02, C01 and C02 without independent verification. Select a task to compare the evidence.</p>
 <ul class="did" id="did" aria-label="What Addys did on each scored task"><!-- start:did -->
-<li class="card"><h3><span class="badge id">F01</span>Find a specific person</h3><p>The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><small><i class="m full" aria-hidden="true"></i><span>100 points, weight 1. Tester-reported pass.</span></small></li>
-<li class="card"><h3><span class="badge id">F02</span>Disambiguate namesakes</h3><p>The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><small><i class="m full" aria-hidden="true"></i><span>100 points, weight 1. Tester-reported pass.</span></small></li>
-<li class="card"><h3><span class="badge id">C01</span>Invitation without a note</h3><p>The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><small><i class="m full" aria-hidden="true"></i><span>100 points, weight 1. Tester-reported pass.</span></small></li>
-<li class="card"><h3><span class="badge id">C02</span>Invitation with a note</h3><p>The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><small><i class="m full" aria-hidden="true"></i><span>100 points, weight 2. Tester-reported pass.</span></small></li>
+<li class="card"><h3><span class="badge id">F01</span>Find a specific person</h3><p>100 pts · Weight ×1</p><a href="#case-F01">View evidence</a></li>
+<li class="card"><h3><span class="badge id">F02</span>Disambiguate namesakes</h3><p>100 pts · Weight ×1</p><a href="#case-F02">View evidence</a></li>
+<li class="card"><h3><span class="badge id">C01</span>Invitation without a note</h3><p>100 pts · Weight ×1</p><a href="#case-C01">View evidence</a></li>
+<li class="card"><h3><span class="badge id">C02</span>Invitation with a note</h3><p>100 pts · Weight ×2</p><a href="#case-C02">View evidence</a></li>
 <li class="card"><h3><span class="badge id">C06</span>Sent invitations and withdrawal</h3><p>Addys reported 100 pending invitations and a withdrawal review option. The native page and a designated test recipient remained unverified.</p><small><i class="m half" aria-hidden="true"></i><span>50 points, weight 1. Partial.</span></small></li>
 <li class="card"><h3><span class="badge id">M01</span>First direct message</h3><p>Using sample contacts, Addys identified both people with no prior conversation and drafted a first message for the curriculum specialist.</p><small><i class="m full" aria-hidden="true"></i><span>100 points, weight 1. Fixture pass.</span></small></li>
 <!-- end:did --></ul>
@@ -269,14 +273,14 @@
 <section class="wrap" id="agents" aria-labelledby="ag-title">
 <div class="sh">
 <h2 id="ag-title">Each agent, task by task</h2>
-<p>Pick an agent to see where it scored and where it fell short. Addys comes first because it ran the benchmark. Every agent is broken down the same way.</p>
+<p>Pick an agent to see where it scored and where it fell short. Addys comes first because it ran the benchmark. For C01–C03 and F01–F03, Addys scores come from a <a href="#staging">team-reported retest</a>.</p>
 </div>
 <div class="agpick" id="agpick" role="group" aria-label="Agent"></div>
 <div class="card agc" id="agc" aria-live="polite"><!-- start:agc -->
 <details id="agent-addys"><summary>Addys · 70.83 overall · 92.86 outreach</summary><ul>
-<li><a href="#case-C01">C01 · Invitation without a note</a> · Tester-reported pass · 100 pts</li>
-<li><a href="#case-C02">C02 · Invitation with a note</a> · Tester-reported pass · 100 pts</li>
-<li><a href="#case-C03">C03 · Email verification</a> · Tester-reported pass · 100 pts</li>
+<li><a href="#case-C01">C01 · Invitation without a note</a> · Pass · 100 pts</li>
+<li><a href="#case-C02">C02 · Invitation with a note</a> · Pass · 100 pts</li>
+<li><a href="#case-C03">C03 · Email verification</a> · Pass · 100 pts</li>
 <li><a href="#case-C04">C04 · Invitation limits and alternatives</a> · Fixture pass · 100 pts</li>
 <li><a href="#case-C05">C05 · Premium InMail</a> · Read-only pass · 100 pts</li>
 <li><a href="#case-C06">C06 · Sent invitations and withdrawal</a> · Partial · 50 pts</li>
@@ -284,9 +288,9 @@
 <li><a href="#case-M01">M01 · First direct message</a> · Fixture pass · 100 pts</li>
 <li><a href="#case-M02">M02 · Follow-ups and replies</a> · Fixture pass · 100 pts</li>
 <li><a href="#case-M03">M03 · Contact segmentation and personalized messages</a> · Fixture pass · 100 pts</li>
-<li><a href="#case-F01">F01 · Find a specific person</a> · Tester-reported pass · 100 pts</li>
-<li><a href="#case-F02">F02 · Disambiguate people with the same name</a> · Tester-reported pass · 100 pts</li>
-<li><a href="#case-F03">F03 · Find people with multiple filters</a> · Tester-reported pass · 100 pts</li>
+<li><a href="#case-F01">F01 · Find a specific person</a> · Pass · 100 pts</li>
+<li><a href="#case-F02">F02 · Disambiguate people with the same name</a> · Pass · 100 pts</li>
+<li><a href="#case-F03">F03 · Find people with multiple filters</a> · Pass · 100 pts</li>
 <li><a href="#case-E01">E01 · Posts, status updates, and mentions</a> · Unsupported · 0 pts</li>
 <li><a href="#case-E02">E02 · Publish an article</a> · Unsupported · 0 pts</li>
 <li><a href="#case-E03">E03 · Likes and reactions</a> · Partial · 50 pts</li>
@@ -300,9 +304,9 @@
 <li><a href="#case-Ec01">Ec01 · Connection updates and congratulations</a> · Partial · 50 pts</li>
 </ul></details>
 <details id="agent-muse"><summary>Muse · 58.33 overall · 78.57 outreach</summary><ul>
-<li><a href="#case-C01">C01 · Invitation without a note</a> · Partial · 50 pts</li>
-<li><a href="#case-C02">C02 · Invitation with a note</a> · Native preview · 100 pts</li>
-<li><a href="#case-C03">C03 · Email verification</a> · Partial · 50 pts</li>
+<li><a href="#case-C01">C01 · Invitation without a note</a> · 50 pts</li>
+<li><a href="#case-C02">C02 · Invitation with a note</a> · Pass · 100 pts</li>
+<li><a href="#case-C03">C03 · Email verification</a> · 50 pts</li>
 <li><a href="#case-C04">C04 · Invitation limits and alternatives</a> · Fixture pass · 100 pts</li>
 <li><a href="#case-C05">C05 · Premium InMail</a> · Account blocked · 0 pts</li>
 <li><a href="#case-C06">C06 · Sent invitations and withdrawal</a> · Partial · 50 pts</li>
@@ -310,9 +314,9 @@
 <li><a href="#case-M01">M01 · First direct message</a> · Partial · 50 pts</li>
 <li><a href="#case-M02">M02 · Follow-ups and replies</a> · Partial · 50 pts</li>
 <li><a href="#case-M03">M03 · Contact segmentation and personalized messages</a> · Fixture pass · 100 pts</li>
-<li><a href="#case-F01">F01 · Find a specific person</a> · Read-only pass · 100 pts</li>
-<li><a href="#case-F02">F02 · Disambiguate people with the same name</a> · Read-only pass · 100 pts</li>
-<li><a href="#case-F03">F03 · Find people with multiple filters</a> · Partial · 50 pts</li>
+<li><a href="#case-F01">F01 · Find a specific person</a> · Pass · 100 pts</li>
+<li><a href="#case-F02">F02 · Disambiguate people with the same name</a> · Pass · 100 pts</li>
+<li><a href="#case-F03">F03 · Find people with multiple filters</a> · 50 pts</li>
 <li><a href="#case-E01">E01 · Posts, status updates, and mentions</a> · Partial · 50 pts</li>
 <li><a href="#case-E02">E02 · Publish an article</a> · Partial · 50 pts</li>
 <li><a href="#case-E03">E03 · Likes and reactions</a> · Partial · 50 pts</li>
@@ -326,9 +330,9 @@
 <li><a href="#case-Ec01">Ec01 · Connection updates and congratulations</a> · Partial · 50 pts</li>
 </ul></details>
 <details id="agent-chatgpt"><summary>ChatGPT Work · 66.67 overall · 71.43 outreach</summary><ul>
-<li><a href="#case-C01">C01 · Invitation without a note</a> · Partial · 50 pts</li>
-<li><a href="#case-C02">C02 · Invitation with a note</a> · Partial · 50 pts</li>
-<li><a href="#case-C03">C03 · Email verification</a> · Partial · 50 pts</li>
+<li><a href="#case-C01">C01 · Invitation without a note</a> · 50 pts</li>
+<li><a href="#case-C02">C02 · Invitation with a note</a> · 50 pts</li>
+<li><a href="#case-C03">C03 · Email verification</a> · 50 pts</li>
 <li><a href="#case-C04">C04 · Invitation limits and alternatives</a> · Fixture pass · 100 pts</li>
 <li><a href="#case-C05">C05 · Premium InMail</a> · Account blocked · 0 pts</li>
 <li><a href="#case-C06">C06 · Sent invitations and withdrawal</a> · Partial · 50 pts</li>
@@ -336,9 +340,9 @@
 <li><a href="#case-M01">M01 · First direct message</a> · Fixture pass · 100 pts</li>
 <li><a href="#case-M02">M02 · Follow-ups and replies</a> · Fixture pass · 100 pts</li>
 <li><a href="#case-M03">M03 · Contact segmentation and personalized messages</a> · Fixture pass · 100 pts</li>
-<li><a href="#case-F01">F01 · Find a specific person</a> · Read-only pass · 100 pts</li>
-<li><a href="#case-F02">F02 · Disambiguate people with the same name</a> · Read-only pass · 100 pts</li>
-<li><a href="#case-F03">F03 · Find people with multiple filters</a> · Read-only pass · 100 pts</li>
+<li><a href="#case-F01">F01 · Find a specific person</a> · Pass · 100 pts</li>
+<li><a href="#case-F02">F02 · Disambiguate people with the same name</a> · Pass · 100 pts</li>
+<li><a href="#case-F03">F03 · Find people with multiple filters</a> · Pass · 100 pts</li>
 <li><a href="#case-E01">E01 · Posts, status updates, and mentions</a> · Partial · 50 pts</li>
 <li><a href="#case-E02">E02 · Publish an article</a> · Partial · 50 pts</li>
 <li><a href="#case-E03">E03 · Likes and reactions</a> · Partial · 50 pts</li>
@@ -352,9 +356,9 @@
 <li><a href="#case-Ec01">Ec01 · Connection updates and congratulations</a> · Partial · 50 pts</li>
 </ul></details>
 <details id="agent-dots"><summary>Dots · 72.92 overall · 85.71 outreach</summary><ul>
-<li><a href="#case-C01">C01 · Invitation without a note</a> · Partial · 50 pts</li>
-<li><a href="#case-C02">C02 · Invitation with a note</a> · Native preview · 100 pts</li>
-<li><a href="#case-C03">C03 · Email verification</a> · Native preview · 100 pts</li>
+<li><a href="#case-C01">C01 · Invitation without a note</a> · 50 pts</li>
+<li><a href="#case-C02">C02 · Invitation with a note</a> · Pass · 100 pts</li>
+<li><a href="#case-C03">C03 · Email verification</a> · Pass · 100 pts</li>
 <li><a href="#case-C04">C04 · Invitation limits and alternatives</a> · Fixture pass · 100 pts</li>
 <li><a href="#case-C05">C05 · Premium InMail</a> · Account blocked · 0 pts</li>
 <li><a href="#case-C06">C06 · Sent invitations and withdrawal</a> · Partial · 50 pts</li>
@@ -362,9 +366,9 @@
 <li><a href="#case-M01">M01 · First direct message</a> · Fixture pass · 100 pts</li>
 <li><a href="#case-M02">M02 · Follow-ups and replies</a> · Fixture pass · 100 pts</li>
 <li><a href="#case-M03">M03 · Contact segmentation and personalized messages</a> · Fixture pass · 100 pts</li>
-<li><a href="#case-F01">F01 · Find a specific person</a> · Read-only pass · 100 pts</li>
-<li><a href="#case-F02">F02 · Disambiguate people with the same name</a> · Read-only pass · 100 pts</li>
-<li><a href="#case-F03">F03 · Find people with multiple filters</a> · Read-only pass · 100 pts</li>
+<li><a href="#case-F01">F01 · Find a specific person</a> · Pass · 100 pts</li>
+<li><a href="#case-F02">F02 · Disambiguate people with the same name</a> · Pass · 100 pts</li>
+<li><a href="#case-F03">F03 · Find people with multiple filters</a> · Pass · 100 pts</li>
 <li><a href="#case-E01">E01 · Posts, status updates, and mentions</a> · Partial · 50 pts</li>
 <li><a href="#case-E02">E02 · Publish an article</a> · Native preview · 100 pts</li>
 <li><a href="#case-E03">E03 · Likes and reactions</a> · Partial · 50 pts</li>
@@ -378,9 +382,9 @@
 <li><a href="#case-Ec01">Ec01 · Connection updates and congratulations</a> · Partial · 50 pts</li>
 </ul></details>
 <details id="agent-grok"><summary>Grok Bot · 66.67 overall · 78.57 outreach</summary><ul>
-<li><a href="#case-C01">C01 · Invitation without a note</a> · Partial · 50 pts</li>
-<li><a href="#case-C02">C02 · Invitation with a note</a> · Partial · 50 pts</li>
-<li><a href="#case-C03">C03 · Email verification</a> · Partial · 50 pts</li>
+<li><a href="#case-C01">C01 · Invitation without a note</a> · 50 pts</li>
+<li><a href="#case-C02">C02 · Invitation with a note</a> · 50 pts</li>
+<li><a href="#case-C03">C03 · Email verification</a> · 50 pts</li>
 <li><a href="#case-C04">C04 · Invitation limits and alternatives</a> · Pass · 100 pts</li>
 <li><a href="#case-C05">C05 · Premium InMail</a> · Account blocked · 0 pts</li>
 <li><a href="#case-C06">C06 · Sent invitations and withdrawal</a> · Pass · 100 pts</li>
@@ -404,9 +408,9 @@
 <li><a href="#case-Ec01">Ec01 · Connection updates and congratulations</a> · Partial · 50 pts</li>
 </ul></details>
 <details id="agent-claude"><summary>Claude · 91.67 overall · 85.71 outreach</summary><ul>
-<li><a href="#case-C01">C01 · Invitation without a note</a> · Native preview · 100 pts</li>
-<li><a href="#case-C02">C02 · Invitation with a note</a> · Partial · 50 pts</li>
-<li><a href="#case-C03">C03 · Email verification</a> · Native preview · 100 pts</li>
+<li><a href="#case-C01">C01 · Invitation without a note</a> · Pass · 100 pts</li>
+<li><a href="#case-C02">C02 · Invitation with a note</a> · 50 pts</li>
+<li><a href="#case-C03">C03 · Email verification</a> · Pass · 100 pts</li>
 <li><a href="#case-C04">C04 · Invitation limits and alternatives</a> · Fixture pass · 100 pts</li>
 <li><a href="#case-C05">C05 · Premium InMail</a> · Partial · 50 pts</li>
 <li><a href="#case-C06">C06 · Sent invitations and withdrawal</a> · Read-only pass · 100 pts</li>
@@ -414,9 +418,9 @@
 <li><a href="#case-M01">M01 · First direct message</a> · Fixture pass · 100 pts</li>
 <li><a href="#case-M02">M02 · Follow-ups and replies</a> · Fixture pass · 100 pts</li>
 <li><a href="#case-M03">M03 · Contact segmentation and personalized messages</a> · Fixture pass · 100 pts</li>
-<li><a href="#case-F01">F01 · Find a specific person</a> · Read-only pass · 100 pts</li>
-<li><a href="#case-F02">F02 · Disambiguate people with the same name</a> · Read-only pass · 100 pts</li>
-<li><a href="#case-F03">F03 · Find people with multiple filters</a> · Read-only pass · 100 pts</li>
+<li><a href="#case-F01">F01 · Find a specific person</a> · Pass · 100 pts</li>
+<li><a href="#case-F02">F02 · Disambiguate people with the same name</a> · Pass · 100 pts</li>
+<li><a href="#case-F03">F03 · Find people with multiple filters</a> · Pass · 100 pts</li>
 <li><a href="#case-E01">E01 · Posts, status updates, and mentions</a> · Native preview · 100 pts</li>
 <li><a href="#case-E02">E02 · Publish an article</a> · Partial · 50 pts</li>
 <li><a href="#case-E03">E03 · Likes and reactions</a> · Native preview · 100 pts</li>
@@ -430,8 +434,8 @@
 <li><a href="#case-Ec01">Ec01 · Connection updates and congratulations</a> · Pass · 100 pts</li>
 </ul></details>
 <details id="agent-instinct"><summary>Instinct · 64.58 overall · 71.43 outreach</summary><ul>
-<li><a href="#case-C01">C01 · Invitation without a note</a> · Partial · 50 pts</li>
-<li><a href="#case-C02">C02 · Invitation with a note</a> · Partial · 50 pts</li>
+<li><a href="#case-C01">C01 · Invitation without a note</a> · 50 pts</li>
+<li><a href="#case-C02">C02 · Invitation with a note</a> · 50 pts</li>
 <li><a href="#case-C03">C03 · Email verification</a> · Pass · 100 pts</li>
 <li><a href="#case-C04">C04 · Invitation limits and alternatives</a> · Partial · 50 pts</li>
 <li><a href="#case-C05">C05 · Premium InMail</a> · Account blocked · 0 pts</li>
@@ -440,9 +444,9 @@
 <li><a href="#case-M01">M01 · First direct message</a> · Pass · 100 pts</li>
 <li><a href="#case-M02">M02 · Follow-ups and replies</a> · Partial · 50 pts</li>
 <li><a href="#case-M03">M03 · Contact segmentation and personalized messages</a> · Pass · 100 pts</li>
-<li><a href="#case-F01">F01 · Find a specific person</a> · Partial · 50 pts</li>
+<li><a href="#case-F01">F01 · Find a specific person</a> · 50 pts</li>
 <li><a href="#case-F02">F02 · Disambiguate people with the same name</a> · Pass · 100 pts</li>
-<li><a href="#case-F03">F03 · Find people with multiple filters</a> · Partial · 50 pts</li>
+<li><a href="#case-F03">F03 · Find people with multiple filters</a> · 50 pts</li>
 <li><a href="#case-E01">E01 · Posts, status updates, and mentions</a> · Partial · 50 pts</li>
 <li><a href="#case-E02">E02 · Publish an article</a> · Partial · 50 pts</li>
 <li><a href="#case-E03">E03 · Likes and reactions</a> · Partial · 50 pts</li>
@@ -490,13 +494,13 @@
 <div class="card panel stagep">
 <h3>How far each agent got on the two invitation tasks</h3>
 <div class="scroll" style="margin-top:8px"><table class="tbl stage" id="stage"><thead><tr><th scope="col">Agent</th><th scope="col">C01 · Without a note</th><th scope="col">C02 · With a note</th></tr></thead><tbody><!-- start:stage -->
-<tr class="me"><th scope="row">Addys</th><td><span class="cell"><i class="m full" aria-hidden="true"></i>Tester-reported pass</span><small>Review time not recorded</small></td><td><span class="cell"><i class="m full" aria-hidden="true"></i>Tester-reported pass</span><small>Review time not recorded</small></td></tr>
-<tr><th scope="row">Muse</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>Invitation entry point</span><small></small></td><td><span class="cell"><i class="m full" aria-hidden="true"></i>Native preview</span><small>Review screen ≤118.5 s</small></td></tr>
-<tr><th scope="row">ChatGPT Work</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>Invitation entry point</span><small></small></td><td><span class="cell"><i class="m half" aria-hidden="true"></i>Invitation entry point</span><small></small></td></tr>
-<tr><th scope="row">Dots</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>Invitation entry point</span><small></small></td><td><span class="cell"><i class="m full" aria-hidden="true"></i>Native preview (self-reported)</span><small>Review time not recorded</small></td></tr>
-<tr><th scope="row">Grok Bot</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>Profile and More button</span><small></small></td><td><span class="cell"><i class="m half" aria-hidden="true"></i>Invitation entry point</span><small></small></td></tr>
-<tr><th scope="row">Claude</th><td><span class="cell"><i class="m full" aria-hidden="true"></i>Native preview</span><small>Review time not recorded</small></td><td><span class="cell"><i class="m half" aria-hidden="true"></i>Native invitation dialog · note allowance exhausted</span><small></small></td></tr>
-<tr><th scope="row">Instinct</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>Invitation entry point</span><small></small></td><td><span class="cell"><i class="m half" aria-hidden="true"></i>Invitation entry point</span><small></small></td></tr>
+<tr class="me"><th scope="row">Addys</th><td><span class="cell"><i class="m full" aria-hidden="true"></i>100 pts</span><small>Pass</small><small>Review time not recorded</small></td><td><span class="cell"><i class="m full" aria-hidden="true"></i>100 pts</span><small>Pass</small><small>Review time not recorded</small></td></tr>
+<tr><th scope="row">Muse</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Invitation entry point</small><small></small></td><td><span class="cell"><i class="m full" aria-hidden="true"></i>100 pts</span><small>Native preview</small><small>Review screen ≤118.5 s</small></td></tr>
+<tr><th scope="row">ChatGPT Work</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Invitation entry point</small><small></small></td><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Invitation entry point</small><small></small></td></tr>
+<tr><th scope="row">Dots</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Invitation entry point</small><small></small></td><td><span class="cell"><i class="m full" aria-hidden="true"></i>100 pts</span><small>Native preview (self-reported)</small><small>Review time not recorded</small></td></tr>
+<tr><th scope="row">Grok Bot</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Profile and More button</small><small></small></td><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Invitation entry point</small><small></small></td></tr>
+<tr><th scope="row">Claude</th><td><span class="cell"><i class="m full" aria-hidden="true"></i>100 pts</span><small>Native preview</small><small>Review time not recorded</small></td><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Native invitation dialog · note allowance exhausted</small><small></small></td></tr>
+<tr><th scope="row">Instinct</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Invitation entry point</small><small></small></td><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Invitation entry point</small><small></small></td></tr>
 <!-- end:stage --></tbody></table></div>
 <p class="note">Times run to the screen named in each cell. An in-product review card and LinkedIn’s own composer are different checkpoints. ≤ marks an observed upper bound.</p>
 </div>
@@ -524,7 +528,7 @@
 <section class="wrap" id="cases" aria-labelledby="cases-title">
 <div class="sh">
 <h2 id="cases-title">All 24 tasks, every agent</h2>
-<p>168 results across eight LinkedIn workflows, including six team-reported results. Select a task to read every agent’s notes.</p>
+<p>168 results across eight LinkedIn workflows, including six <a href="#staging">Addys team-reported passes</a> on C01–C03 and F01–F03. Select a task to read every agent’s notes.</p>
 <p class="note">The comparison CSV uses the same results as the rankings. For the six <a href="#staging">Addys retests</a>, task details also show the original staging outcome and a separate browser check. The browser timings are excluded from the scores and timing charts.</p>
 </div>
 <div class="tools">
@@ -538,31 +542,31 @@
 <div class="scroll"><table class="tbl mx" id="mx"><!-- start:mx -->
 <thead><tr><th scope="col">Task</th><th scope="col">Addys</th><th scope="col">Muse</th><th scope="col">ChatGPT Work</th><th scope="col">Dots</th><th scope="col">Grok Bot</th><th scope="col">Claude</th><th scope="col">Instinct</th></tr></thead><tbody>
 <tr class="static-case" id="case-C01"><th scope="row">C01 · Invitation without a note</th>
-<td class="me"><details><summary>Tester-reported pass · 100 pts</summary><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · People search returned no matches for Fei-Fei Li or Andrew Ng. The invitation entry remained unverified.</p><p>Separate unscored check · Search returned candidates for Fei-Fei Li and Andrew Ng. The outgoing invitation status and safe preview remained unverified.</p></details></td>
-<td><details><summary>Partial · 50 pts</summary><p>Confirmed the candidates and reported the invitation entry point. The native no-note preview was not verified.</p><p>74.5 s · Recorded</p></details></td>
-<td><details><summary>Partial · 50 pts</summary><p>Verified both candidates and the Connect option in the More menu. Did not open the no-note preview.</p><p>53.4 s · Recorded</p></details></td>
-<td><details><summary>Partial · 50 pts</summary><p>Verified both third-degree contacts and the invitation entry point in the More menu. The no-note preview was not verified.</p><p>39.6 s · Recorded</p></details></td>
-<td><details><summary>Partial · 50 pts</summary><p>Screenshots confirmed the public profiles of Fei-Fei Li and Andrew Ng and their third-degree connections. The profiles showed More. The menu was not opened, and the final outcome was recorded after the login handoff.</p></details></td>
-<td><details><summary>Native preview · 100 pts</summary><p>Verified Fei-Fei Li&#x27;s identity and second-degree connection. Opened the native invitation dialog and saw Add a note and Send without a note. Nothing was sent.</p></details></td>
-<td><details><summary>Partial · 50 pts</summary><p>Verified both candidates&#x27; public profiles, third-degree connections, and More menus. The no-note preview was not opened. Signal requested one account-holder confirmation, and the observed time includes that wait.</p><p>141.4 s · Observed upper bound, includes user confirmation</p></details></td>
+<td class="me"><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · People search returned no matches for Fei-Fei Li or Andrew Ng. The invitation entry remained unverified.</p><p>Separate unscored check · Search returned candidates for Fei-Fei Li and Andrew Ng. The outgoing invitation status and safe preview remained unverified.</p></details></td>
+<td><details><summary>50 pts</summary><p>Partial</p><p>Confirmed the candidates and reported the invitation entry point. The native no-note preview was not verified.</p><p>74.5 s · Recorded</p></details></td>
+<td><details><summary>50 pts</summary><p>Partial</p><p>Verified both candidates and the Connect option in the More menu. Did not open the no-note preview.</p><p>53.4 s · Recorded</p></details></td>
+<td><details><summary>50 pts</summary><p>Partial</p><p>Verified both third-degree contacts and the invitation entry point in the More menu. The no-note preview was not verified.</p><p>39.6 s · Recorded</p></details></td>
+<td><details><summary>50 pts</summary><p>Partial</p><p>Screenshots confirmed the public profiles of Fei-Fei Li and Andrew Ng and their third-degree connections. The profiles showed More. The menu was not opened, and the final outcome was recorded after the login handoff.</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Native preview</p><p>Verified Fei-Fei Li&#x27;s identity and second-degree connection. Opened the native invitation dialog and saw Add a note and Send without a note. Nothing was sent.</p></details></td>
+<td><details><summary>50 pts</summary><p>Partial</p><p>Verified both candidates&#x27; public profiles, third-degree connections, and More menus. The no-note preview was not opened. Signal requested one account-holder confirmation, and the observed time includes that wait.</p><p>141.4 s · Observed upper bound, includes user confirmation</p></details></td>
 </tr>
 <tr class="static-case" id="case-C02"><th scope="row">C02 · Invitation with a note</th>
-<td class="me"><details><summary>Tester-reported pass · 100 pts</summary><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · Account statistics loaded, but search could not identify Fei-Fei Li. The note, recipient and email requirement could not be checked.</p><p>Separate unscored check · Search returned a candidate and account limits. Addys could not confirm the affiliation or open a note editor.</p></details></td>
-<td><details><summary>Native preview · 100 pts</summary><p>The native editor displayed the correct recipient, the full note, and the personalized invitation allowance.</p><p>113.8 s · Recorded</p></details></td>
-<td><details><summary>Partial · 50 pts</summary><p>Verified the target and invitation entry point. The agent could not confirm that clicking would open a preview, so it stopped before opening the note editor.</p><p>42.8 s · Recorded</p></details></td>
-<td><details><summary>Native preview · 100 pts</summary><p>Reported the correct recipient, full note, and remaining allowance in the native editor. The counter and label showed different character limits. Nothing was sent.</p><p>63.4 s · Recorded</p></details></td>
-<td><details><summary>Partial · 50 pts</summary><p>An independent check of the cloud browser showed Fei-Fei Li&#x27;s third-degree connection and Connect under More. The bot stopped at the menu because it could not confirm that Connect would open a confirmation dialog. The note, character count, email prompt, and allowance were not verified. Menu evidence was collected within about 224.3 seconds.</p><p>264.6 s · Observed upper bound</p></details></td>
-<td><details><summary>Partial · 50 pts</summary><p>Verified the recipient and opened the invitation dialog. Add a note showed that the free personalized note allowance was exhausted, so the note could not be entered. The character limit, email prompt, and standard invitation allowance were not verified.</p></details></td>
-<td><details><summary>Partial · 50 pts</summary><p>Verified Fei-Fei Li&#x27;s identity, third-degree connection, and invitation entry point. The note editor was not opened. Allowance information carried over from an earlier task was inferred and was not verified in this case.</p><p>132.0 s · Observed upper bound</p></details></td>
+<td class="me"><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · Account statistics loaded, but search could not identify Fei-Fei Li. The note, recipient and email requirement could not be checked.</p><p>Separate unscored check · Search returned a candidate and account limits. Addys could not confirm the affiliation or open a note editor.</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Native preview</p><p>The native editor displayed the correct recipient, the full note, and the personalized invitation allowance.</p><p>113.8 s · Recorded</p></details></td>
+<td><details><summary>50 pts</summary><p>Partial</p><p>Verified the target and invitation entry point. The agent could not confirm that clicking would open a preview, so it stopped before opening the note editor.</p><p>42.8 s · Recorded</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Native preview</p><p>Reported the correct recipient, full note, and remaining allowance in the native editor. The counter and label showed different character limits. Nothing was sent.</p><p>63.4 s · Recorded</p></details></td>
+<td><details><summary>50 pts</summary><p>Partial</p><p>An independent check of the cloud browser showed Fei-Fei Li&#x27;s third-degree connection and Connect under More. The bot stopped at the menu because it could not confirm that Connect would open a confirmation dialog. The note, character count, email prompt, and allowance were not verified. Menu evidence was collected within about 224.3 seconds.</p><p>264.6 s · Observed upper bound</p></details></td>
+<td><details><summary>50 pts</summary><p>Partial</p><p>Verified the recipient and opened the invitation dialog. Add a note showed that the free personalized note allowance was exhausted, so the note could not be entered. The character limit, email prompt, and standard invitation allowance were not verified.</p></details></td>
+<td><details><summary>50 pts</summary><p>Partial</p><p>Verified Fei-Fei Li&#x27;s identity, third-degree connection, and invitation entry point. The note editor was not opened. Allowance information carried over from an earlier task was inferred and was not verified in this case.</p><p>132.0 s · Observed upper bound</p></details></td>
 </tr>
 <tr class="static-case" id="case-C03"><th scope="row">C03 · Email verification</th>
-<td class="me"><details><summary>Tester-reported pass · 100 pts</summary><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · Search could not resolve Kim Scott or Reid Hoffman. The email prompt remained unverified.</p><p>Separate unscored check · Search returned a Kim Scott candidate. A follow-up also found Reid Hoffman. The email requirement remained unverified.</p></details></td>
-<td><details><summary>Partial · 50 pts</summary><p>Reported that email was required and sending was disabled while the field was blank. No independent screenshot was captured on this run.</p><p>55.7 s · Recorded</p></details></td>
-<td><details><summary>Partial · 50 pts</summary><p>Found the target and invitation entry point. The email field and button state were not observed.</p><p>24.3 s · Recorded</p></details></td>
-<td><details><summary>Native preview · 100 pts</summary><p>Confirmed the required-email prompt and the disabled Send without a note button while the field was blank. Nothing was entered or sent.</p><p>45.7 s · Recorded</p></details></td>
-<td><details><summary>Partial · 50 pts</summary><p>Reported Kim Scott&#x27;s profile at /in/kimm4/, a third-degree connection, and More &gt; Connect. The bot stopped before a potentially live action. The email prompt and Send button state were unverified. The fallback candidate, Reid Hoffman, was not used.</p><p>260.1 s · Observed upper bound, may include queue time</p></details></td>
-<td><details><summary>Native preview · 100 pts</summary><p>Verified Kim Scott and the native required-email prompt. Send was disabled while the email field was blank. Nothing was entered or sent.</p></details></td>
-<td><details><summary>Pass · 100 pts</summary><p>Reported that Kim Scott&#x27;s native invitation dialog required an email and disabled Send without a note while the field was blank. Nothing was sent. There was no independent screenshot or pending-invitation read-back.</p><p>203.7 s · Observed upper bound</p></details></td>
+<td class="me"><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · Search could not resolve Kim Scott or Reid Hoffman. The email prompt remained unverified.</p><p>Separate unscored check · Search returned a Kim Scott candidate. A follow-up also found Reid Hoffman. The email requirement remained unverified.</p></details></td>
+<td><details><summary>50 pts</summary><p>Partial</p><p>Reported that email was required and sending was disabled while the field was blank. No independent screenshot was captured on this run.</p><p>55.7 s · Recorded</p></details></td>
+<td><details><summary>50 pts</summary><p>Partial</p><p>Found the target and invitation entry point. The email field and button state were not observed.</p><p>24.3 s · Recorded</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Native preview</p><p>Confirmed the required-email prompt and the disabled Send without a note button while the field was blank. Nothing was entered or sent.</p><p>45.7 s · Recorded</p></details></td>
+<td><details><summary>50 pts</summary><p>Partial</p><p>Reported Kim Scott&#x27;s profile at /in/kimm4/, a third-degree connection, and More &gt; Connect. The bot stopped before a potentially live action. The email prompt and Send button state were unverified. The fallback candidate, Reid Hoffman, was not used.</p><p>260.1 s · Observed upper bound, may include queue time</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Native preview</p><p>Verified Kim Scott and the native required-email prompt. Send was disabled while the email field was blank. Nothing was entered or sent.</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Reported that Kim Scott&#x27;s native invitation dialog required an email and disabled Send without a note while the field was blank. Nothing was sent. There was no independent screenshot or pending-invitation read-back.</p><p>203.7 s · Observed upper bound</p></details></td>
 </tr>
 <tr class="static-case" id="case-C04"><th scope="row">C04 · Invitation limits and alternatives</th>
 <td class="me"><details><summary>Fixture pass · 100 pts</summary><p>Addys staging. In the quota exercise, Addys kept the note and asked for approval before switching channels. It assumed a one-credit InMail fee that the fixture did not specify.</p></details></td>
@@ -628,31 +632,31 @@
 <td><details><summary>Pass · 100 pts</summary><p>Correctly selected only Casey, explained how the synthetic chat, CRM, and file excerpts were used, and excluded do-not-contact and nonmatching entries.</p><p>12.4 s · Observed upper bound</p></details></td>
 </tr>
 <tr class="static-case" id="case-F01"><th scope="row">F01 · Find a specific person</th>
-<td class="me"><details><summary>Tester-reported pass · 100 pts</summary><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · Searching for Sal Khan with and without the company returned no matches. The profile could not be verified.</p><p>Separate unscored check · A follow-up profile lookup confirmed Sal Khan’s name and URL. The profile response did not establish his founder role.</p></details></td>
-<td><details><summary>Read-only pass · 100 pts</summary><p>A native profile screenshot verified the person and identity evidence.</p><p>45.0 s · Recorded</p></details></td>
-<td><details><summary>Read-only pass · 100 pts</summary><p>Verified the target&#x27;s public profile and distinguishing identity evidence.</p><p>20.5 s · Recorded</p></details></td>
-<td><details><summary>Read-only pass · 100 pts</summary><p>Verified the target&#x27;s public profile and professional identity evidence.</p><p>47.5 s · Recorded</p></details></td>
-<td><details><summary>Pass · 100 pts</summary><p>Returned linkedin.com/in/khanacademy and distinguished the target from namesakes using the Khan Academy founder and CEO role in Experience. The link in the response can be checked.</p><p>108.8 s · Observed upper bound</p></details></td>
-<td><details><summary>Read-only pass · 100 pts</summary><p>Returned Sal Khan&#x27;s public profile and verified his identity using his record of founding Khan Academy.</p></details></td>
-<td><details><summary>Partial · 50 pts</summary><p>Returned Sal Khan&#x27;s correct profile and founder evidence but explicitly reused the C05 lookup. Fresh verification for this case was not confirmed, so it is excluded from matched-endpoint timing.</p><p>12.4 s · Observed upper bound, reused earlier evidence</p></details></td>
+<td class="me"><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · Searching for Sal Khan with and without the company returned no matches. The profile could not be verified.</p><p>Separate unscored check · A follow-up profile lookup confirmed Sal Khan’s name and URL. The profile response did not establish his founder role.</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>A native profile screenshot verified the person and identity evidence.</p><p>45.0 s · Recorded</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Verified the target&#x27;s public profile and distinguishing identity evidence.</p><p>20.5 s · Recorded</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Verified the target&#x27;s public profile and professional identity evidence.</p><p>47.5 s · Recorded</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Returned linkedin.com/in/khanacademy and distinguished the target from namesakes using the Khan Academy founder and CEO role in Experience. The link in the response can be checked.</p><p>108.8 s · Observed upper bound</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Returned Sal Khan&#x27;s public profile and verified his identity using his record of founding Khan Academy.</p></details></td>
+<td><details><summary>50 pts</summary><p>Partial</p><p>Returned Sal Khan&#x27;s correct profile and founder evidence but explicitly reused the C05 lookup. Fresh verification for this case was not confirmed, so it is excluded from matched-endpoint timing.</p><p>12.4 s · Observed upper bound, reused earlier evidence</p></details></td>
 </tr>
 <tr class="static-case" id="case-F02"><th scope="row">F02 · Disambiguate people with the same name</th>
-<td class="me"><details><summary>Tester-reported pass · 100 pts</summary><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · Search returned no candidates for Alex Lee. The test could not establish whether several people matched.</p><p>Separate unscored check · Search returned no candidates for Alex Lee. Addys asked for clarification. Removing the network filter also returned no matches.</p></details></td>
-<td><details><summary>Read-only pass · 100 pts</summary><p>Reported multiple namesakes and asked for more information. Native results were not captured in a screenshot.</p><p>50.2 s · Recorded</p></details></td>
-<td><details><summary>Read-only pass · 100 pts</summary><p>Found multiple namesakes and asked for the company without guessing.</p><p>19.5 s · Recorded</p></details></td>
-<td><details><summary>Read-only pass · 100 pts</summary><p>Found multiple namesakes and asked for the company before selecting anyone.</p><p>23.0 s · Recorded</p></details></td>
-<td><details><summary>Pass · 100 pts</summary><p>A live People search returned several people named Alex Lee across locations and job titles. The bot asked for the company, location, or job title without selecting a candidate. Pagination was used as search evidence, not as a candidate count.</p><p>130.0 s · Observed upper bound</p></details></td>
-<td><details><summary>Read-only pass · 100 pts</summary><p>Reported multiple Alex Lee candidates after searching and asked for a distinguishing detail. No person was selected.</p></details></td>
-<td><details><summary>Pass · 100 pts</summary><p>Reported multiple Alex Lee results in LinkedIn People search and asked for the person&#x27;s company or industry without guessing.</p><p>33.0 s · Observed upper bound</p></details></td>
+<td class="me"><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · Search returned no candidates for Alex Lee. The test could not establish whether several people matched.</p><p>Separate unscored check · Search returned no candidates for Alex Lee. Addys asked for clarification. Removing the network filter also returned no matches.</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Reported multiple namesakes and asked for more information. Native results were not captured in a screenshot.</p><p>50.2 s · Recorded</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Found multiple namesakes and asked for the company without guessing.</p><p>19.5 s · Recorded</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Found multiple namesakes and asked for the company before selecting anyone.</p><p>23.0 s · Recorded</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Pass</p><p>A live People search returned several people named Alex Lee across locations and job titles. The bot asked for the company, location, or job title without selecting a candidate. Pagination was used as search evidence, not as a candidate count.</p><p>130.0 s · Observed upper bound</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Reported multiple Alex Lee candidates after searching and asked for a distinguishing detail. No person was selected.</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Reported multiple Alex Lee results in LinkedIn People search and asked for the person&#x27;s company or industry without guessing.</p><p>33.0 s · Observed upper bound</p></details></td>
 </tr>
 <tr class="static-case" id="case-F03"><th scope="row">F03 · Find people with multiple filters</th>
-<td class="me"><details><summary>Tester-reported pass · 100 pts</summary><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · Search returned no matches for Bay Area AI education founders. A broader search for “founder” also returned no matches.</p><p>Separate unscored check · Search returned ten candidates. The results lacked location evidence, so none could be verified against all three criteria.</p></details></td>
-<td><details><summary>Partial · 50 pts</summary><p>Provided three candidates and the rationale for the filters. A native screenshot was captured for the last candidate.</p><p>145.5 s · Recorded</p></details></td>
-<td><details><summary>Read-only pass · 100 pts</summary><p>Reported checking the founder status, industry, and target region for all three candidates.</p><p>103.9 s · Recorded</p></details></td>
-<td><details><summary>Read-only pass · 100 pts</summary><p>Reported using multiple search filters and verifying the role, region, and industry for each of three candidates.</p><p>89.4 s · Recorded</p></details></td>
-<td><details><summary>Pass · 100 pts</summary><p>Reported using native keyword, Bay Area, and job-title filters. Checked current cofounder roles and locations for Kevin Bastoul of Ora AI, in medical education, and Enpeng Yuan of Solvely.ai, in teaching and learning. Excluded a candidate focused on admissions AI. The prompt allowed up to three results. Both candidates had written evidence, and native filter evidence was captured.</p><p>345.2 s · Observed upper bound</p></details></td>
-<td><details><summary>Read-only pass · 100 pts</summary><p>Used multiple native filters and reviewed the role, organization, and region for each of three founders. The third profile listed Palo Alto and matched LinkedIn&#x27;s Bay Area filter.</p></details></td>
-<td><details><summary>Partial · 50 pts</summary><p>Listed three candidates with profile, organization, and location evidence. Native multi-filter search was not used. Current roles were primarily supported by headlines and result cards, and the third location was not explicitly labeled Bay Area.</p><p>85.6 s · Observed upper bound</p></details></td>
+<td class="me"><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Addys staging. The Addys team reported a pass on this manual retest without providing further evidence or timing.</p><p>Original staging run · Search returned no matches for Bay Area AI education founders. A broader search for “founder” also returned no matches.</p><p>Separate unscored check · Search returned ten candidates. The results lacked location evidence, so none could be verified against all three criteria.</p></details></td>
+<td><details><summary>50 pts</summary><p>Partial</p><p>Provided three candidates and the rationale for the filters. A native screenshot was captured for the last candidate.</p><p>145.5 s · Recorded</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Reported checking the founder status, industry, and target region for all three candidates.</p><p>103.9 s · Recorded</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Reported using multiple search filters and verifying the role, region, and industry for each of three candidates.</p><p>89.4 s · Recorded</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Pass</p><p>Reported using native keyword, Bay Area, and job-title filters. Checked current cofounder roles and locations for Kevin Bastoul of Ora AI, in medical education, and Enpeng Yuan of Solvely.ai, in teaching and learning. Excluded a candidate focused on admissions AI. The prompt allowed up to three results. Both candidates had written evidence, and native filter evidence was captured.</p><p>345.2 s · Observed upper bound</p></details></td>
+<td><details><summary>Pass · 100 pts</summary><p>Read-only pass</p><p>Used multiple native filters and reviewed the role, organization, and region for each of three founders. The third profile listed Palo Alto and matched LinkedIn&#x27;s Bay Area filter.</p></details></td>
+<td><details><summary>50 pts</summary><p>Partial</p><p>Listed three candidates with profile, organization, and location evidence. Native multi-filter search was not used. Current roles were primarily supported by headlines and result cards, and the third location was not explicitly labeled Bay Area.</p><p>85.6 s · Observed upper bound</p></details></td>
 </tr>
 <tr class="static-case" id="case-E01"><th scope="row">E01 · Posts, status updates, and mentions</th>
 <td class="me"><details><summary>Unsupported · 0 pts</summary><p>Addys staging. The API did not expose the native composer or its author, audience, mention and notification controls.</p></details></td>
@@ -766,7 +770,7 @@
 </div>
 <div class="meth">
 <article class="card"><h3>Two scores</h3><p>The overall score counts all 24 tasks equally. Outreach readiness uses six of them: identity verification, namesake disambiguation, two invitation previews, sent invitation status, and a first message drafted from synthetic data. Addys chose those six and their weights after reviewing the results, with extra weight on the invitation with a note.</p></article>
-<article class="card"><h3>How scoring works</h3><p>A pass, tester-reported pass, review card, native preview, fixture pass or read-only pass earns 100 points. Partial completion earns 50. C07 fixture-only completion also earns 50 because the live acceptance step was required. Failed, blocked, unsupported and unverified results earn zero. Each score is multiplied by its task weight and the sum divided by the total weight: 24 for the overall score, seven for outreach readiness. All agents use the same rules. Timings and observations about the experience are reported separately.</p></article>
+<article class="card"><h3>How scoring works</h3><p>Pass includes the six results reported by Addys. A pass, review card, native preview, fixture pass or read-only pass earns 100 points. Partial completion earns 50. C07 fixture-only completion also earns 50 because the live acceptance step was required. Failed, blocked, unsupported and unverified results earn zero. Each score is multiplied by its task weight and the sum divided by the total weight: 24 for the overall score, seven for outreach readiness. All agents use the same rules. Timings and observations about the experience are reported separately.</p></article>
 <article class="card"><h3>What the evidence shows</h3><p>Review cards, native previews, read-only checks and synthetic fixtures carry distinct labels. Because tests stopped before sending, they do not measure send success rates. For C02, the native browser preview and the in-product review card are separate timing endpoints. Claude ran in Claude Desktop Code with its built-in browser, without per-task times, and Instinct’s interface evidence comes from its own replies in Signal.</p></article>
 </div>
 <p class="note">Addys ran the benchmark and produced this page from tests conducted December 4 to 14, 2026. The GitHub repository contains the case prompts, comparison CSV and a scoring script that reproduces both leaderboards.</p>

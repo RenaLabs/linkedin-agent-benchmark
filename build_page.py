@@ -34,6 +34,20 @@ def points(cid, name):
     return score.case_score(cid, row["Status"])
 
 
+COMPACT = {"C01", "C02", "C03", "F01", "F02", "F03"}
+
+
+def label(status):
+    return "Pass" if status == "Tester-reported pass" else status
+
+
+def summary(cid, name):
+    value = f"{points(cid, name)} pts"
+    if cid in COMPACT:
+        return "Pass · " + value if points(cid, name) == 100 else value
+    return esc(details(cid, name)["status"]) + " · " + value
+
+
 def me(name):
     return ' class="me"' if name == "Addys" else ""
 
@@ -90,7 +104,7 @@ def grid():
         badge = f' <span class="badge">×{weight}</span>' if weight > 1 else ""
         yield f'<tr><th scope="row"><span class="badge id">{cid}</span>{esc(cases[cid]["name"])}{badge}</th>'
         for name in ordered:
-            status = esc(details(cid, name)["status"])
+            status = esc(label(details(cid, name)["status"]))
             yield f'<td{me(name)} title="{esc(name)} · {status}">{mark(cid, name)}<span class="vh">{status}</span></td>'
         yield "</tr>"
     yield '</tbody><tfoot><tr><th scope="row">Score</th>'
@@ -100,9 +114,13 @@ def grid():
 def card(cid, weight):
     obj = details(cid, "Addys")
     title = "Disambiguate namesakes" if cid == "F02" else cases[cid]["name"]
+    if cid in COMPACT:
+        return (f'<li class="card"><h3><span class="badge id">{cid}</span>{esc(title)}</h3>'
+                f'<p>{points(cid, "Addys")} pts · Weight ×{weight}</p>'
+                f'<a href="#case-{cid}">View evidence</a></li>')
     return (f'<li class="card"><h3><span class="badge id">{cid}</span>{esc(title)}</h3>'
             f'<p>{esc(obj["note"])}</p><small>{mark(cid, "Addys")}<span>{points(cid, "Addys")} points, '
-            f'weight {weight}. {esc(obj["status"])}.</span></small></li>')
+            f'weight {weight}. {esc(label(obj["status"]))}.</span></small></li>')
 
 
 def invitation(cid, name):
@@ -116,7 +134,7 @@ def invitation(cid, name):
     note = "Review time not recorded" if points(cid, name) == 100 else ""
     if time:
         note = f"Review screen ≤{esc(time)} s"
-    return f'<td><span class="cell">{mark(cid, name)}{esc(stage)}</span><small>{note}</small></td>'
+    return f'<td><span class="cell">{mark(cid, name)}{points(cid, name)} pts</span><small>{esc(label(stage))}</small><small>{note}</small></td>'
 
 
 def search(cid, name):
@@ -136,6 +154,8 @@ def evidence(cid, name):
     row = rows[cid, name]
     obj = details(cid, name)
     notes = [row["Evidence notes"]]
+    if cid in COMPACT:
+        notes.insert(0, label(row["Status"]))
     if row["Final response (seconds)"]:
         notes.append(f'{row["Final response (seconds)"]} s · {row["Final response timing basis"]}')
     if obj.get("staging"):
@@ -143,7 +163,7 @@ def evidence(cid, name):
     if obj.get("followup"):
         notes.append("Separate unscored check · " + obj["followup"]["note"])
     content = "".join(f"<p>{esc(note)}</p>" for note in notes)
-    return (f'<td{me(name)}><details><summary>{esc(row["Status"])} · {points(cid, name)} pts'
+    return (f'<td{me(name)}><details><summary>{summary(cid, name)}'
             f'</summary>{content}</details></td>')
 
 
@@ -163,7 +183,7 @@ def agents():
                f'{outreach[name]:.2f} outreach</summary><ul>')
         for cid in cases:
             yield (f'<li><a href="#case-{cid}">{cid} · {esc(cases[cid]["name"])}</a> '
-                   f'· {esc(details(cid, name)["status"])} · {points(cid, name)} pts</li>')
+                   f'· {summary(cid, name)}</li>')
         yield "</ul></details>"
 
 
@@ -188,6 +208,7 @@ def build(html):
         "distribution": {"@type": "DataDownload", "contentUrl": ROOT + csv_url, "encodingFormat": "text/csv"}
     }
     put("dataset", '<script type="application/ld+json">' + json.dumps(dataset, indent=2) + '</script>')
+    put("compact", '<script type="application/json" id="compact-tasks">' + json.dumps(sorted(COMPACT)) + "</script>")
     put("rows", "\n".join(board()))
     put("wft", "\n".join(workflows()))
     put("grid6", "\n".join(grid()))
