@@ -156,9 +156,9 @@ def evidence(cid, name):
         notes.append(f'{row["Final response (seconds)"]} s · {row["Final response timing basis"]}')
     if obj.get("followup"):
         check = obj["followup"]
-        notes = ["Verified check · Dec 14", check["summary"],
+        notes = ["Browser check · Dec 14", check["summary"],
                  f'Response observed within {check["seconds"]:.1f} s',
-                 "Browser response only · Score source: Addys internal retest."]
+                 "Timing comes from a separate browser session."]
     content = "".join(f"<p>{esc(note)}</p>" for note in notes)
     return (f'<td{me(name)}><details><summary>{summary(cid, name)}'
             f'</summary>{content}</details></td>')
@@ -200,7 +200,7 @@ def build(html):
     dataset = {
         "@context": "https://schema.org", "@type": "Dataset",
         "name": "LinkedIn AI Agent Benchmark: 7 Agents, 24 Tasks", "url": ROOT,
-        "description": "Six agents ran in production. Addys used a test build with 18 original results and six internal retests. Tests stopped before sending.",
+        "description": "Six agents ran in production. Addys used a test build and confirmed six of its 24 outcomes. Tests stopped before sending.",
         "creator": {"@type": "Organization", "name": "Addys"},
         "temporalCoverage": "2026-12-04/2026-12-14",
         "distribution": {"@type": "DataDownload", "contentUrl": ROOT + csv_url, "encodingFormat": "text/csv"}

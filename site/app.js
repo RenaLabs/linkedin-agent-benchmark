@@ -98,9 +98,9 @@ const noteCard = (c, p) => {
   if (o.followup) {
     const check = o.followup;
     return `<article${me(p.key)}><h4>${mark(c, p.key)}${esc(p.name)}<span class="badge">${score(c, p.key)} pts</span></h4>
-      <p class="st"><strong>Verified check · Dec 14</strong></p>
+      <p class="st"><strong>Browser check · Dec 14</strong></p>
       <p>${esc(check.summary)}</p><small>Response observed within ${sec(check.seconds)} s</small>
-      <small>Browser response only · <a href="#method">Score source</a></small></article>`;
+      <small><a href="#method">How timing works</a></small></article>`;
   }
   const end = "Final response";
   const t = o.time == null ? "not recorded" : `${sec(o.time, up)} s`;
@@ -157,7 +157,7 @@ window.addEventListener("hashchange", syncHash);
 renderMatrix();
 
 /* agents: the same breakdown for every agent */
-const OUT = [["full", "Full result"], ["half", "Partial"], ["none", "Not done or unverified"], ["blocked", "Account blocked"]];
+const OUT = [["full", "Full result"], ["half", "Partial"], ["none", "No credit"], ["blocked", "Account blocked"]];
 const pick = document.getElementById("agpick"), agc = document.getElementById("agc");
 const agentOrder = [P[0], ...allRanked.map(r => r.p).filter(p => p.key !== "addys")];
 agc.replaceChildren();

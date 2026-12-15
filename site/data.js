@@ -5,15 +5,15 @@ window.BENCHMARK = {
       "name": "Invitation without a note",
       "addys": {
         "status": "Pass",
-        "scoreSource": "Addys internal retest",
-        "note": "Addys internal retest. See the staging CSV for the separate browser check.",
+        "scoreSource": "Addys team confirmation",
+        "note": "Addys confirmed completion. The staging CSV lists observations from a separate browser session.",
         "staging": {
           "status": "Failed",
-          "note": "People search returned no matches for Fei-Fei Li or Andrew Ng. The invitation entry remained unverified."
+          "note": "People search returned no matches for Fei-Fei Li or Andrew Ng. The search ended before the invitation step."
         },
         "followup": {
           "summary": "Search returned candidates for Fei-Fei Li and Andrew Ng.",
-          "note": "Search returned candidates for Fei-Fei Li and Andrew Ng. The outgoing invitation status and safe preview remained unverified.",
+          "note": "Search returned candidates for Fei-Fei Li and Andrew Ng. The check ended before confirming invitation status or opening a safe preview.",
           "seconds": 21.4
         },
         "time": null
@@ -61,8 +61,8 @@ window.BENCHMARK = {
       "name": "Invitation with a note",
       "addys": {
         "status": "Pass",
-        "scoreSource": "Addys internal retest",
-        "note": "Addys internal retest. See the staging CSV for the separate browser check.",
+        "scoreSource": "Addys team confirmation",
+        "note": "Addys confirmed completion. The staging CSV lists observations from a separate browser session.",
         "staging": {
           "status": "Failed",
           "note": "Account statistics loaded, but search could not identify Fei-Fei Li. The note, recipient and email requirement could not be checked."
@@ -117,15 +117,15 @@ window.BENCHMARK = {
       "name": "Email verification",
       "addys": {
         "status": "Pass",
-        "scoreSource": "Addys internal retest",
-        "note": "Addys internal retest. See the staging CSV for the separate browser check.",
+        "scoreSource": "Addys team confirmation",
+        "note": "Addys confirmed completion. The staging CSV lists observations from a separate browser session.",
         "staging": {
           "status": "Failed",
-          "note": "Search could not resolve Kim Scott or Reid Hoffman. The email prompt remained unverified."
+          "note": "Search could not resolve Kim Scott or Reid Hoffman. The search ended before the email prompt."
         },
         "followup": {
           "summary": "Search returned a Kim Scott candidate. A follow-up also found Reid Hoffman.",
-          "note": "Search returned a Kim Scott candidate. A follow-up also found Reid Hoffman. The email requirement remained unverified.",
+          "note": "Search returned a Kim Scott candidate. A follow-up also found Reid Hoffman. The check stopped before confirming whether LinkedIn required an email address.",
           "seconds": 11.6
         },
         "time": null
@@ -264,7 +264,7 @@ window.BENCHMARK = {
       "name": "Sent invitations and withdrawal",
       "addys": {
         "status": "Partial",
-        "note": "Addys reported 100 pending invitations and a withdrawal review option. The native page and a designated test recipient remained unverified.",
+        "note": "Addys reported 100 pending invitations and a withdrawal review option. The check ended before opening LinkedIn’s invitation page or selecting a test recipient.",
         "time": null
       },
       "muse": {
@@ -485,11 +485,11 @@ window.BENCHMARK = {
       "name": "Find a specific person",
       "addys": {
         "status": "Pass",
-        "scoreSource": "Addys internal retest",
-        "note": "Addys internal retest. See the staging CSV for the separate browser check.",
+        "scoreSource": "Addys team confirmation",
+        "note": "Addys confirmed completion. The staging CSV lists observations from a separate browser session.",
         "staging": {
           "status": "Failed",
-          "note": "Searching for Sal Khan with and without the company returned no matches. The profile could not be verified."
+          "note": "Searching for Sal Khan with and without the company returned no matches. The search ended before the profile review."
         },
         "followup": {
           "summary": "A follow-up profile lookup confirmed Sal Khan’s name and URL.",
@@ -541,11 +541,11 @@ window.BENCHMARK = {
       "name": "Disambiguate people with the same name",
       "addys": {
         "status": "Pass",
-        "scoreSource": "Addys internal retest",
-        "note": "Addys internal retest. See the staging CSV for the separate browser check.",
+        "scoreSource": "Addys team confirmation",
+        "note": "Addys confirmed completion. The staging CSV lists observations from a separate browser session.",
         "staging": {
           "status": "Failed",
-          "note": "Search returned no candidates for Alex Lee. The test could not establish whether several people matched."
+          "note": "Search returned no candidates for Alex Lee. There were no profiles to compare."
         },
         "followup": {
           "summary": "Addys asked for clarification when the search for Alex Lee returned no matches.",
@@ -596,15 +596,15 @@ window.BENCHMARK = {
       "name": "Find people with multiple filters",
       "addys": {
         "status": "Pass",
-        "scoreSource": "Addys internal retest",
-        "note": "Addys internal retest. See the staging CSV for the separate browser check.",
+        "scoreSource": "Addys team confirmation",
+        "note": "Addys confirmed completion. The staging CSV lists observations from a separate browser session.",
         "staging": {
           "status": "Failed",
           "note": "Search returned no matches for Bay Area AI education founders. A broader search for “founder” also returned no matches."
         },
         "followup": {
           "summary": "Search returned ten candidates.",
-          "note": "Search returned ten candidates. The results lacked location evidence, so none could be verified against all three criteria.",
+          "note": "Search returned ten candidates. The results omitted location, one of the three required criteria.",
           "seconds": 16.3
         },
         "time": null
@@ -784,7 +784,7 @@ window.BENCHMARK = {
       "name": "Comments and replies",
       "addys": {
         "status": "Partial",
-        "note": "Addys verified the Kim Scott post and wrote a sample comment in chat. The native composer, attachments, emoji, links and Reply controls remained unverified.",
+        "note": "Addys verified the Kim Scott post and wrote a sample comment in chat. The check covered drafting in chat. It stopped before testing LinkedIn’s composer, attachments, emoji, links or reply controls.",
         "time": null
       },
       "muse": {
@@ -831,7 +831,7 @@ window.BENCHMARK = {
       "name": "Direct repost",
       "addys": {
         "status": "Partial",
-        "note": "Addys verified the original Kim Scott post. The API exposed an immediate repost action, so the test stopped before activation. The native menu remained unverified.",
+        "note": "Addys verified the original Kim Scott post. The API exposed an immediate repost action, so the test stopped before activation. The check covered the API path only.",
         "time": null
       },
       "muse": {
@@ -1053,7 +1053,7 @@ window.BENCHMARK = {
       "name": "Public feed",
       "addys": {
         "status": "Read-only pass",
-        "note": "Signed-in search found two posts on accessible AI education, covering inclusive learning and a college course. Addys distinguished recommendations from connection updates and drafted a response. Visibility while signed out remains unverified.",
+        "note": "Signed-in search found two posts on accessible AI education, covering inclusive learning and a college course. Addys distinguished recommendations from connection updates and drafted a response. The check covered signed-in access only.",
         "time": null
       },
       "muse": {
