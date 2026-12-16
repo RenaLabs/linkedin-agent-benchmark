@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LinkedIn AI Agent Benchmark: 7 Agents, 24 Tasks | Addys</title>
-<link rel="canonical" href="https://benchmark.addys.ai/">
+<link rel="canonical" href="https://addys.ai/benchmark/linkedin">
 <meta name="description" content="Compare seven AI agents on 24 LinkedIn tasks, including finding people, preparing invitations and drafting messages. See all 168 results and how we scored them.">
 <meta property="og:title" content="LinkedIn AI Agent Benchmark: 7 Agents, 24 Tasks | Addys">
 <meta property="og:description" content="Compare seven AI agents on 24 LinkedIn tasks, including finding people, preparing invitations and drafting messages. See all 168 results and how we scored them.">
@@ -12,8 +12,8 @@
 <meta name="twitter:description" content="Compare seven AI agents on 24 LinkedIn tasks, including finding people, preparing invitations and drafting messages. See all 168 results and how we scored them.">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:url" content="https://benchmark.addys.ai/">
-<meta property="og:image" content="https://benchmark.addys.ai/share-card.png?v=cb029cc166">
+<meta property="og:url" content="https://addys.ai/benchmark/linkedin">
+<meta property="og:image" content="https://addys.ai/benchmark/linkedin/share-card.png?v=cb029cc166">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Claude leads overall at 91.67. Addys scores 70.83 overall and 92.86 on outreach, including six outcomes confirmed by Addys.">
@@ -23,7 +23,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "LinkedIn AI Agent Benchmark: 7 Agents, 24 Tasks",
-  "url": "https://benchmark.addys.ai/",
+  "url": "https://addys.ai/benchmark/linkedin",
   "description": "Six agents ran in production. Addys used a test build and confirmed six of its 24 outcomes. Tests stopped before sending.",
   "creator": {
     "@type": "Organization",
@@ -32,22 +32,22 @@
   "temporalCoverage": "2026-12-04/2026-12-14",
   "distribution": {
     "@type": "DataDownload",
-    "contentUrl": "https://benchmark.addys.ai/linkedin-v2-results.csv?v=8a618fa42c",
+    "contentUrl": "https://addys.ai/benchmark/linkedin/linkedin-v2-results.csv?v=8a618fa42c",
     "encodingFormat": "text/csv"
   }
 }</script>
 <!-- end:dataset -->
-<link rel="stylesheet" href="style.css?v=55ddb52314">
+<link rel="stylesheet" href="/benchmark/linkedin/style.css?v=55ddb52314">
 <!-- start:compact -->
 <script type="application/json" id="compact-tasks">["C01", "C02", "C03", "F01", "F02", "F03"]</script>
 <!-- end:compact -->
-<script defer src="data.js?v=d9c60ebbfc"></script>
-<script defer src="app.js?v=6166e5d586"></script>
+<script defer src="/benchmark/linkedin/data.js?v=d9c60ebbfc"></script>
+<script defer src="/benchmark/linkedin/app.js?v=6166e5d586"></script>
 </head>
 <body>
 <a class="skip btn" href="#main">Skip to the results</a>
 <header class="wrap top">
-<span class="brand">LinkedIn Agent Benchmark</span>
+<a class="brand" href="/benchmark">← All benchmarks</a>
 <nav aria-label="Sections"><a href="#score">Workflows</a><a href="#agents">Agents</a><a href="#invite">Invitations</a><a href="#cases">All 24 tasks</a><a href="#method">Method</a><a class="btn pri" href="https://addys.ai/">Try Addys</a></nav>
 </header>
 
@@ -100,7 +100,7 @@
 45.83 overall and 21.43 for outreach
 <!-- end:original-staging --></span>. <a href="https://github.com/RenaLabs/linkedin-agent-benchmark/blob/d7a737d02be43910ef0b5ef439f06b0bfd1bdbc4/site/linkedin-v2-results.csv">View the earlier production comparison</a>.</p>
 <p class="note">The December 14 browser check recorded response times separately. See the original results and observations in the staging CSV.</p>
-<a class="btn" download href="addys-staging-2026-12-14.csv?v=621de267a1">Download 24 staging results</a>
+<a class="btn" download href="/benchmark/linkedin/addys-staging-2026-12-14.csv?v=621de267a1">Download 24 staging results</a>
 </div>
 </section>
 
@@ -536,7 +536,7 @@
 <label for="wf">Workflow<select class="field" id="wf"><option value="">All workflows</option></select></label>
 <label for="ag">Agent<select class="field" id="ag"><option value="">All agents</option></select></label>
 <span class="vh" id="count" aria-live="polite"></span>
-<a class="btn" download="linkedin-agent-benchmark-results.csv" href="linkedin-v2-results.csv?v=8a618fa42c">Download results CSV</a>
+<a class="btn" download="linkedin-agent-benchmark-results.csv" href="/benchmark/linkedin/linkedin-v2-results.csv?v=8a618fa42c">Download results CSV</a>
 </div>
 <div class="card mxc">
 <div class="scroll"><table class="tbl mx" id="mx"><!-- start:mx -->
@@ -775,8 +775,8 @@
 <article class="card"><h3>What the evidence shows</h3><p>Review cards, native previews, read-only checks and synthetic fixtures carry distinct labels. Because tests stopped before sending, they do not measure send success rates. For C02, the native browser preview and the in-product review card are separate timing endpoints. Claude ran in Claude Desktop Code with its built-in browser, without per-task times, and Instinct’s interface evidence comes from its own replies in Signal.</p></article>
 </div>
 <p class="note">Addys ran the benchmark and produced this page from tests conducted December 4 to 14, 2026. The GitHub repository contains the case prompts, comparison CSV and a scoring script that reproduces both leaderboards.</p>
-<p class="note"><strong>Suggested citation</strong> · Addys. <a href="https://benchmark.addys.ai/">LinkedIn AI Agent Benchmark: 7 Agents, 24 Tasks</a>. December 4–14, 2026. https://benchmark.addys.ai/ · <a href="linkedin-v2-results.csv?v=8a618fa42c">Comparison CSV for this edition</a></p>
-<div class="pair links"><a class="btn" href="https://github.com/RenaLabs/linkedin-agent-benchmark">Benchmark on GitHub</a><a class="btn" download="linkedin-agent-benchmark-results.csv" href="linkedin-v2-results.csv?v=8a618fa42c">Download results CSV</a></div>
+<p class="note"><strong>Suggested citation</strong> · Addys. <a href="https://addys.ai/benchmark/linkedin">LinkedIn AI Agent Benchmark: 7 Agents, 24 Tasks</a>. December 4–14, 2026. https://addys.ai/benchmark/linkedin · <a href="/benchmark/linkedin/linkedin-v2-results.csv?v=8a618fa42c">Comparison CSV for this edition</a></p>
+<div class="pair links"><a class="btn" href="https://github.com/RenaLabs/linkedin-agent-benchmark">Benchmark on GitHub</a><a class="btn" download="linkedin-agent-benchmark-results.csv" href="/benchmark/linkedin/linkedin-v2-results.csv?v=8a618fa42c">Download results CSV</a></div>
 </section>
 
 <details class="wrap share-preview" id="share-card"><summary class="btn">Share card preview</summary>

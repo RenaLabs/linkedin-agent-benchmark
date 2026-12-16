@@ -1,6 +1,6 @@
 # LinkedIn Agent Benchmark
 
-Addys tested seven agents across 24 LinkedIn tasks on December 4–14, 2026. The overall leaderboard weights all 24 cases equally. The outreach readiness leaderboard uses six of those cases. [View the interactive benchmark](https://benchmark.addys.ai/).
+Addys tested seven agents across 24 LinkedIn tasks on December 4–14, 2026. The overall leaderboard weights all 24 cases equally. The outreach readiness leaderboard uses six of those cases. [View the interactive benchmark](https://addys.ai/benchmark/linkedin).
 
 The Addys scores combine 18 original staging results with six passes confirmed by the Addys team (C01–C03 and F01–F03). Other agents retain their production scores.
 
@@ -41,4 +41,13 @@ Addys chose the six cases and weights after reviewing the results. Multiply each
 
 After changing the data, run `python3 build_page.py` and `python3 build_page.py --check` to regenerate the static report and validate the scores, sources and observations.
 
-To view the site locally, run `python3 -m http.server 8000 --directory site` and open `http://localhost:8000`.
+The website serves this report at `/benchmark/linkedin`. The landing site routes the page and its assets to the `reports/linkedin/` prefix in the benchmark distribution. Publish the contents of `site/` there, with the HTML last.
+
+To preview the static report locally, run these commands from the repository root and visit [the local report](http://localhost:8000/benchmark/linkedin/).
+
+```sh
+preview=$(mktemp -d)
+mkdir -p "$preview/benchmark"
+ln -s "$PWD/site" "$preview/benchmark/linkedin"
+python3 -m http.server 8000 --bind 127.0.0.1 --directory "$preview"
+```

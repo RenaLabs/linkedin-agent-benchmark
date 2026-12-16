@@ -11,7 +11,7 @@ import score
 
 SITE = Path(__file__).parent / "site"
 PAGE = SITE / "index.html"
-ROOT = "https://benchmark.addys.ai/"
+ROOT = "https://addys.ai/benchmark/linkedin"
 KEYS = {"Addys": "addys", "Muse": "muse", "ChatGPT Work": "chatgpt", "Dots": "dots",
         "Grok Bot": "grok", "Claude": "claude", "Instinct": "instinct"}
 overall, outreach = score.leaderboards()
@@ -196,14 +196,14 @@ def build(html):
                   "linkedin-v2-results.csv", "addys-staging-2026-12-14.csv"):
         version = hashlib.sha256((SITE / asset).read_bytes()).hexdigest()[:10]
         html = re.sub(re.escape(asset) + r"\?v=\w+", f"{asset}?v={version}", html)
-    csv_url = re.search(r'href="(linkedin-v2-results.csv\?v=\w+)"', html)[1]
+    csv_url = re.search(r'href="/benchmark/linkedin/(linkedin-v2-results.csv\?v=\w+)"', html)[1]
     dataset = {
         "@context": "https://schema.org", "@type": "Dataset",
         "name": "LinkedIn AI Agent Benchmark: 7 Agents, 24 Tasks", "url": ROOT,
         "description": "Six agents ran in production. Addys used a test build and confirmed six of its 24 outcomes. Tests stopped before sending.",
         "creator": {"@type": "Organization", "name": "Addys"},
         "temporalCoverage": "2026-12-04/2026-12-14",
-        "distribution": {"@type": "DataDownload", "contentUrl": ROOT + csv_url, "encodingFormat": "text/csv"}
+        "distribution": {"@type": "DataDownload", "contentUrl": ROOT + "/" + csv_url, "encodingFormat": "text/csv"}
     }
     put("dataset", '<script type="application/ld+json">' + json.dumps(dataset, indent=2) + '</script>')
     put("compact", '<script type="application/json" id="compact-tasks">' + json.dumps(sorted(COMPACT)) + "</script>")
