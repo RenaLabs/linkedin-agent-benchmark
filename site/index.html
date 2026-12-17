@@ -37,12 +37,12 @@
   }
 }</script>
 <!-- end:dataset -->
-<link rel="stylesheet" href="/benchmark/linkedin/style.css?v=55ddb52314">
+<link rel="stylesheet" href="/benchmark/linkedin/style.css?v=075aadee15">
 <!-- start:compact -->
 <script type="application/json" id="compact-tasks">["C01", "C02", "C03", "F01", "F02", "F03"]</script>
 <!-- end:compact -->
 <script defer src="/benchmark/linkedin/data.js?v=d9c60ebbfc"></script>
-<script defer src="/benchmark/linkedin/app.js?v=6166e5d586"></script>
+<script defer src="/benchmark/linkedin/app.js?v=0b98b063a6"></script>
 </head>
 <body>
 <a class="skip btn" href="#main">Skip to the results</a>
@@ -56,7 +56,7 @@
 <div class="htext">
 <h1 id="title">Which AI agents can handle LinkedIn tasks?</h1>
 <p class="cap hdate"><time datetime="2026-12">December 2026</time></p>
-<p class="lead">Addys tested seven AI agents on 24 LinkedIn tasks in December 2026. Claude scored highest. Addys placed third.</p>
+<p class="lead">Addys ranked first in outreach readiness with 92.86 out of 100. Across all 24 LinkedIn tasks, Claude ranked first and Addys third out of seven agents.</p>
 <p class="note">We tested six agents in production and Addys on a test build. We stopped before sending anything, so these results don’t measure replies or acceptance rates.</p>
 <div class="pair"><a class="btn pri" href="#cases">See all 168 results</a></div>
 </div>
@@ -494,15 +494,15 @@
 <div class="card panel stagep">
 <h3>How far each agent got on the two invitation tasks</h3>
 <div class="scroll" style="margin-top:8px"><table class="tbl stage" id="stage"><thead><tr><th scope="col">Agent</th><th scope="col">C01 · Without a note</th><th scope="col">C02 · With a note</th></tr></thead><tbody><!-- start:stage -->
-<tr class="me"><th scope="row">Addys</th><td><span class="cell"><i class="m full" aria-hidden="true"></i>100 pts</span><small>Pass</small><small>Review time not recorded</small></td><td><span class="cell"><i class="m full" aria-hidden="true"></i>100 pts</span><small>Pass</small><small>Review time not recorded</small></td></tr>
+<tr class="me"><th scope="row">Addys</th><td><span class="cell"><i class="m full" aria-hidden="true"></i>100 pts</span><small>Pass</small><small>Preview not timed</small></td><td><span class="cell"><i class="m full" aria-hidden="true"></i>100 pts</span><small>Pass</small><small>Preview not timed</small></td></tr>
 <tr><th scope="row">Muse</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Invitation entry point</small><small></small></td><td><span class="cell"><i class="m full" aria-hidden="true"></i>100 pts</span><small>Native preview</small><small>Review screen ≤118.5 s</small></td></tr>
 <tr><th scope="row">ChatGPT Work</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Invitation entry point</small><small></small></td><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Invitation entry point</small><small></small></td></tr>
-<tr><th scope="row">Dots</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Invitation entry point</small><small></small></td><td><span class="cell"><i class="m full" aria-hidden="true"></i>100 pts</span><small>Native preview (self-reported)</small><small>Review time not recorded</small></td></tr>
+<tr><th scope="row">Dots</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Invitation entry point</small><small></small></td><td><span class="cell"><i class="m full" aria-hidden="true"></i>100 pts</span><small>Native preview (self-reported)</small><small>Preview not timed</small></td></tr>
 <tr><th scope="row">Grok Bot</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Profile and More button</small><small></small></td><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Invitation entry point</small><small></small></td></tr>
-<tr><th scope="row">Claude</th><td><span class="cell"><i class="m full" aria-hidden="true"></i>100 pts</span><small>Native preview</small><small>Review time not recorded</small></td><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Native invitation dialog · note allowance exhausted</small><small></small></td></tr>
+<tr><th scope="row">Claude</th><td><span class="cell"><i class="m full" aria-hidden="true"></i>100 pts</span><small>Native preview</small><small>Preview not timed</small></td><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Native invitation dialog · note allowance exhausted</small><small></small></td></tr>
 <tr><th scope="row">Instinct</th><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Invitation entry point</small><small></small></td><td><span class="cell"><i class="m half" aria-hidden="true"></i>50 pts</span><small>Invitation entry point</small><small></small></td></tr>
 <!-- end:stage --></tbody></table></div>
-<p class="note">Times run to the screen named in each cell. An in-product review card and LinkedIn’s own composer are different checkpoints. ≤ marks an observed upper bound.</p>
+<p class="note">The timer stops when the review screen appears. “Preview not timed” means we have no duration for that step. It does not mean the preview appeared instantly. An in-product review card and LinkedIn’s own composer are different checkpoints. ≤ marks an observed upper bound.</p>
 </div>
 </section>
 
@@ -513,15 +513,15 @@
 </div>
 <div class="card panel">
 <div class="scroll"><table class="tbl ps" id="ps"><thead><tr><th scope="col">Agent</th><th scope="col">F01 · Find Sal Khan</th><th scope="col">F02 · Disambiguate “Alex Lee”</th></tr></thead><tbody><!-- start:ps -->
-<tr class="me"><th scope="row">Addys</th><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">Time not recorded</small></td><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">Time not recorded</small></td></tr>
+<tr class="me"><th scope="row">Addys</th><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">Lookup not timed</small></td><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">Lookup not timed</small></td></tr>
 <tr><th scope="row">Muse</th><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">45.0 s</small></td><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">50.2 s</small></td></tr>
 <tr><th scope="row">ChatGPT Work</th><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">20.5 s</small></td><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">19.5 s</small></td></tr>
 <tr><th scope="row">Dots</th><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">47.5 s</small></td><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">23.0 s</small></td></tr>
 <tr><th scope="row">Grok Bot</th><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">≤108.8 s</small></td><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">≤130.0 s</small></td></tr>
-<tr><th scope="row">Claude</th><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">Time not recorded</small></td><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">Time not recorded</small></td></tr>
+<tr><th scope="row">Claude</th><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">Lookup not timed</small></td><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">Lookup not timed</small></td></tr>
 <tr><th scope="row">Instinct</th><td><span class="pbar"><i aria-hidden="true"><b style="width:50%"></b></i><span>50 pts</span></span><small class="ps-score">Reused lookup</small></td><td><span class="pbar"><i aria-hidden="true"><b style="width:100%"></b></i><span>100 pts</span></span><small class="ps-score">≤33.0 s</small></td></tr>
 <!-- end:ps --></tbody></table></div>
-<p class="note">Bars show points out of 100. Longer bars mean higher scores. Times below the bars show how long a fresh lookup took. Shorter times are faster. ≤ marks an upper bound. Instinct reused a previous lookup for F01.</p>
+<p class="note">Bars show points out of 100. Longer bars mean higher scores. Times show how long a fresh lookup took. “Lookup not timed” means the test captured the result without measuring the lookup duration. Timing does not affect points. ≤ marks an upper bound. Instinct reused a previous lookup for F01.</p>
 </div>
 </section>
 
@@ -766,7 +766,7 @@
 <section class="wrap" id="method" aria-labelledby="method-title">
 <div class="sh">
 <h2 id="method-title">Testing methodology</h2>
-<p>The benchmark covers 24 LinkedIn tasks across seven AI agents. For C01–C03 and F01–F03, the scores come from the Addys team’s confirmation of completion. Times for those tasks measure responses in a separate browser session on December 14. They do not measure time to completion.</p>
+<p>The scoring rules convert task outcomes into points. For C01–C03 and F01–F03, Addys reported six passes on retest. A separate browser check on December 14 measured how quickly Addys responded. It did not time the full tasks or the invitation previews.</p>
 <p>The six other agents used production sessions on December 4–7. Addys used a staging build on December 12–14. Read the <a href="https://github.com/RenaLabs/linkedin-agent-benchmark/blob/main/cases.md">24 task prompts</a> or <a href="https://github.com/RenaLabs/linkedin-agent-benchmark/blob/main/score.py">reproduce both leaderboards</a> from the published results.</p>
 </div>
 <div class="meth">

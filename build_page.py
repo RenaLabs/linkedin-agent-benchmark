@@ -127,7 +127,7 @@ def invitation(cid, name):
     if stage == "Native preview" and name == "Dots":
         stage += " (self-reported)"
     time = rows[cid, name]["Review screen (seconds)"]
-    note = "Review time not recorded" if points(cid, name) == 100 else ""
+    note = "Preview not timed" if points(cid, name) == 100 else ""
     if time:
         note = f"Review screen ≤{esc(time)} s"
     return f'<td><span class="cell">{mark(cid, name)}{points(cid, name)} pts</span><small>{esc(stage)}</small><small>{note}</small></td>'
@@ -136,7 +136,7 @@ def invitation(cid, name):
 def search(cid, name):
     obj = details(cid, name)
     value = points(cid, name)
-    timing = "Time not recorded"
+    timing = "Lookup not timed"
     if (cid, name) == ("F01", "Instinct"):
         timing = "Reused lookup"
     elif obj["time"] is not None:

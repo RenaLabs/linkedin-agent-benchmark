@@ -103,7 +103,7 @@ const noteCard = (c, p) => {
       <small><a href="#method">How timing works</a></small></article>`;
   }
   const end = "Final response";
-  const t = o.time == null ? "not recorded" : `${sec(o.time, up)} s`;
+  const t = o.time == null ? "timing unavailable" : `${sec(o.time, up)} s`;
   const extra = o.queued ? " (may include queue time)" : o.timingNote ? ` (${o.timingNote})` : "";
   let m = `<small>${esc(end)}: ${esc(t + extra)}</small>`;
   if (o.retryTime != null) m += `<small>Retry in the same conversation: ${sec(o.retryTime)} s</small>`;
