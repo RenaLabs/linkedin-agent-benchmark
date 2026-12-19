@@ -65,9 +65,9 @@ def product_row(name, cells):
 
 
 def board():
-    for name in ordered:
-        value = outreach[name]
-        rank = 1 + sum(v > value for v in outreach.values())
+    for name in ranked:
+        value = overall[name]
+        rank = 1 + sum(v > value for v in overall.values())
         style = " me" if name == "Addys" else ""
         yield (f'<li class="row{style}"><span class="rk">{rank}</span><span class="nm">{esc(name)}</span>'
                f'<span class="tr" aria-hidden="true" style="--w:{value}%"><span class="br"></span></span>'
@@ -200,9 +200,9 @@ def build(html):
     dataset = {
         "@context": "https://schema.org", "@type": "Dataset",
         "name": "LinkedIn AI Agent Benchmark: 7 Agents, 24 Tasks", "url": ROOT,
-        "description": "Six agents ran in production. Addys used a test build and confirmed six of its 24 outcomes. Tests stopped before sending.",
+        "description": "All seven agents ran in production. Both rankings exclude staging and team confirmations. Tests stopped before sending.",
         "creator": {"@type": "Organization", "name": "Addys"},
-        "temporalCoverage": "2026-12-04/2026-12-14",
+        "temporalCoverage": "2026-12-04/2026-12-07",
         "distribution": {"@type": "DataDownload", "contentUrl": ROOT + "/" + csv_url, "encodingFormat": "text/csv"}
     }
     put("dataset", '<script type="application/ld+json">' + json.dumps(dataset, indent=2) + '</script>')
@@ -217,7 +217,8 @@ def build(html):
     put("agc", "\n".join(agents()))
     put("share-scores", "\n".join(product_row(n, [f"<td>{overall[n]:.2f}</td><td>{outreach[n]:.2f}</td>"])
                                   .replace('class="me"', 'class="share-addys"') for n in ranked))
-    staging = {i: score.case_score(i, c["addys"].get("staging", c["addys"])["status"]) for i, c in cases.items()}
+    with (SITE / "addys-staging-2026-12-14.csv").open(encoding="utf-8-sig", newline="") as f:
+        staging = {r["Case ID"]: int(r["Original points"]) for r in csv.DictReader(f)}
     weighted = sum(staging[i] * w for i, w in score.WEIGHTS.items()) / sum(score.WEIGHTS.values())
     put("original-staging", f"{sum(staging.values()) / len(staging):.2f} overall and {weighted:.2f} for outreach")
     put("staging-scores", "\n".join(
@@ -233,20 +234,16 @@ def validate(html):
     if len(staging_rows) != 24 or {r["Case ID"] for r in staging_rows} != set(cases):
         raise ValueError("Expected all 24 Addys staging cases")
     for r in staging_rows:
-        cid = r["Case ID"]
-        obj = details(cid, "Addys")
-        row = rows[cid, "Addys"]
-        if (r["Latest status"] != obj["status"] or int(r["Latest points"]) != points(cid, "Addys")
-                or r["Score source"] != row["Score source"]
-                or r["Score source"] != obj.get("scoreSource", "Original staging run")):
-            raise ValueError(f"Addys score or source mismatch for {cid}")
-        if cid in COMPACT:
-            obs = obj["followup"]
-            if (r["Browser check date"] != "2026-12-14"
-                    or r["Second account observation (unscored)"] != obs["note"]
-                    or float(r["Second account response upper bound (seconds)"]) != obs["seconds"]
-                    or row["Final response (seconds)"] or row["Evidence notes"] != obj["note"]):
-                raise ValueError(f"Check separate observations for {cid}")
+        if score.case_score(r["Case ID"], r["Original status"]) != int(r["Original points"]):
+            raise ValueError("Original staging score mismatch")
+    for (cid, name), row in rows.items():
+        if row["Score source"] != "Production run":
+            raise ValueError(f"Unexpected source for {cid} / {name}")
+        if name == "Addys":
+            obj = details(cid, name)
+            if (obj["note"] != row["Evidence notes"] or obj["time"] != float(row["Final response (seconds)"])
+                    or obj["scoreSource"] != row["Score source"] or "followup" in obj):
+                raise ValueError(f"Production evidence mismatch for {cid}")
     ids = re.findall(r'\sid="([^"]+)"', html)
     if len(ids) != len(set(ids)) or len([i for i in ids if i.startswith("case-")]) != 24:
         raise ValueError("Invalid anchors")

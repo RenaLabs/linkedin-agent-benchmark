@@ -18,7 +18,7 @@ const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;
 const sec = (v, up) => v == null ? "—" : `${up ? "≤" : ""}${v.toFixed(1)}`;
 const weight = id => id === "C02" ? 2 : 1;
 const score = (c, k) => {
-  const s = k === "staging" ? (c.addys.staging ?? c.addys).status : c[k].status;
+  const s = c[k].status;
   if (c.id === "C07" && s === "Fixture pass") return 50;
   if (FULL.has(s)) return 100;
   return s === "Partial" ? 50 : 0;
@@ -66,10 +66,10 @@ function pager(el, total, cur, label) {
   el.innerHTML = `<div class="pg"><span>${from}–${to} of ${total}</span><nav aria-label="${label} pages">${arrow(-1, cur === 0, "Previous page")}${pageItems(cur, pages).map(p => p === "gap" ? `<span class="gap" aria-hidden="true">…</span>` : `<button type="button" class="btn sm${p === cur ? " pri" : ""}" data-page="${p}" aria-label="Page ${p + 1}"${p === cur ? ' aria-current="page"' : ""}>${p + 1}</button>`).join("")}${arrow(1, cur >= pages - 1, "Next page")}</nav></div>`;
 }
 
-/* leaderboard: outreach first, overall one click away */
+/* leaderboard: overall first */
 const allRanked = rankBy(all), sixRanked = rankBy(six);
 const BOARD = {
-  all: { list: allRanked, title: "Overall score", cap: "Out of 100, with all 24 tasks weighted equally.", foot: 'Addys earned 14 full results and six partial results. Four tasks were unsupported. <a href="#agent-addys">See the Addys breakdown</a>.' },
+  all: { list: allRanked, title: "Overall score", cap: "Out of 100, with all 24 tasks weighted equally.", foot: 'All seven agents used production versions. <a href="#agent-addys">See the Addys breakdown</a>.' },
   six: { list: sixRanked, title: "Outreach readiness score", cap: "Six tasks, scored out of 100.", foot: 'Addys selected these six tasks after reviewing the results and counted the invitation with a note twice. <a href="#score">See how this score is built</a>.' }
 };
 const rowsEl = document.getElementById("rows"), seg = document.querySelector(".seg");
@@ -83,7 +83,7 @@ function renderBoard(mode) {
   seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.mode === mode)));
 }
 seg.addEventListener("click", e => { const b = e.target.closest("button[data-mode]"); if (b) renderBoard(b.dataset.mode); });
-renderBoard("six");
+renderBoard("all");
 const SHORT = { F02: "Disambiguate namesakes" };
 const short = c => SHORT[c.id] || c.name;
 /* all tasks */
@@ -95,18 +95,12 @@ B.groups.forEach(g => wf.add(new Option(g, g)));
 P.forEach(p => ag.add(new Option(p.name, p.key)));
 const noteCard = (c, p) => {
   const o = c[p.key], up = p.key === "grok" || o.timeUpper;
-  if (o.followup) {
-    const check = o.followup;
-    return `<article${me(p.key)}><h4>${mark(c, p.key)}${esc(p.name)}<span class="badge">${score(c, p.key)} pts</span></h4>
-      <p class="st"><strong>Browser check · Dec 14</strong></p>
-      <p>${esc(check.summary)}</p><small>Response observed within ${sec(check.seconds)} s</small>
-      <small><a href="#method">How timing works</a></small></article>`;
-  }
   const end = "Final response";
   const t = o.time == null ? "timing unavailable" : `${sec(o.time, up)} s`;
   const extra = o.queued ? " (may include queue time)" : o.timingNote ? ` (${o.timingNote})` : "";
   let m = `<small>${esc(end)}: ${esc(t + extra)}</small>`;
   if (o.retryTime != null) m += `<small>Retry in the same conversation: ${sec(o.retryTime)} s</small>`;
+  if (c.id === "C01" && p.key === "addys") m += "<small>Review screen: 212.0 s including a retry</small>";
   if (c.id === "C02" && p.review != null) m += `<small>Review screen: ${sec(p.review, true)} s</small>`;
   return `<article${me(p.key)}><h4>${mark(c, p.key)}${esc(p.name)}<span class="badge">${score(c, p.key)} pts</span></h4><p class="st">${esc(o.status)}</p><p>${esc(o.note)}</p>${o.depth ? `<small>Evidence: ${esc(o.depth)}</small>` : ""}${m}${o.publicUrl ? `<a href="${esc(o.publicUrl)}" rel="noopener">View public evidence</a>` : ""}</article>`;
 };
